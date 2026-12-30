@@ -36,7 +36,7 @@ def build(out=None, demo=False, root=ROOT):
     payload={'meta':status,'articles':records}
     (out/'data'/'catalog.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     shutil.copyfile(root/'data'/'regulations.json',out/'data'/'regulations.json')
-    for f in ['style.css','app.js']:
+    for f in ['style.css','crimson.css','app.js']:
         shutil.copyfile(root/'assets'/f,out/'assets'/f)
     shutil.copyfile(root/'index.html',out/'index.html')
     (out/'.nojekyll').write_text('',encoding='utf-8')
@@ -44,9 +44,11 @@ def build(out=None, demo=False, root=ROOT):
     if demo:
         html=(root/'index.html').read_text(encoding='utf-8')
         css=(root/'assets'/'style.css').read_text(encoding='utf-8')
+        crimson=(root/'assets'/'crimson.css').read_text(encoding='utf-8')
         js=(root/'assets'/'app.js').read_text(encoding='utf-8')
         regs=json.loads((root/'data'/'regulations.json').read_text(encoding='utf-8'))
         html=html.replace('<link rel="stylesheet" href="./assets/style.css" />',f'<style>\n{css}\n</style>')
+        html=html.replace('<link rel="stylesheet" href="./assets/crimson.css" />',f'<style>\n{crimson}\n</style>')
         safe_catalog=json.dumps(payload,ensure_ascii=False).replace('</','<\\/')
         safe_regs=json.dumps(regs,ensure_ascii=False).replace('</','<\\/')
         html=html.replace('<script defer src="./assets/app.js"></script>',f'<script>window.__ESG_DEMO_CATALOG__={safe_catalog};window.__ESG_DEMO_REGULATIONS__={safe_regs};</script>\n<script>\n{js}\n</script>')
