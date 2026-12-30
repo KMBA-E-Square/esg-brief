@@ -111,6 +111,33 @@
     const regs=state.regs.filter(r=>(area==='all'||r.jurisdiction===area)&&(step==='all'||r.status_key===step)&&(!q||[r.name,r.short_name,r.changes,r.scope,r.latest_note].join(' ').toLocaleLowerCase().includes(q)));
     $('#regulationCards').innerHTML=regs.length?regs.map(regHtml).join(''):'<div class="empty">해당 조건에 맞는 검증된 규제 현황이 없습니다.</div>';
   }
+  function renderDaily(){
+    const day=yesterdayKst();
+    const dateToday=todayKst();
+    const todayObj=new Date(dateToday+'T00:00:00Z');
+    const weekday=new Intl.DateTimeFormat('ko-KR',{timeZone:'UTC',weekday:'long'}).format(todayObj);
+    $('#heroDate').textContent=dateText(dateToday);
+    $('#heroWeekday').textContent=weekday+' · KST';
+    $('#digestDate').textContent=dateText(day)+' · 한국시간(KST) 발행일 기준';
+    const live=state.records.filter(r=>recordDay(r)===day&&!r.curated)
+      .sort((a,b)=>(b.published_at||'').localeCompare(a.published_at||''));
+    const status=$('#digestStatus');
+    if(live.length){
+      status.textContent=live.length+'건 등록 · 최신순';
+      $('#dailyDigest').innerHTML=live.slice(0,6).map((r,i)=>{
+        const title=r.title_ko&&r.title_ko!==r.title?r.title_ko:r.title;
+        const summary=r.summary?'<p class="daily-preview">'+esc(r.summary.slice(0,160))+'</p>':'';
+        return '<a class="daily-row" href="'+esc(safeUrl(r.url))+'" target="_blank" rel="noopener noreferrer"><span class="daily-number">'+String(i+1).padStart(2,'0')+'</span><div class="daily-details"><div class="daily-row-top"><span class="daily-type">'+esc(labels[r.kind]||'')+'</span><span class="daily-publisher">'+esc(r.publisher||'발행처 미확인')+'</span></div><div class="daily-title">'+esc(title)+'</div>'+summary+'</div><span class="daily-arrow" aria-hidden="true">↗</span></a>';
+      }).join('')+(live.length>6?'<div class="digest-preview-head">표시된 6건 외 '+(live.length-6)+'건은 아래 아카이브에서 확인할 수 있습니다.</div>':'');
+      return;
+    }
+    status.textContent=state.metadata.updated_at?'해당 날짜 신규 게시 없음':'정기 수집 데이터 미확인';
+    const recent=[...state.records].filter(r=>r.curated&&safeUrl(r.url))
+      .sort((a,b)=>(recordDay(b)||'').localeCompare(recordDay(a)||'')).slice(0,3);
+    const message='<div class="digest-empty"><span class="digest-empty-icon" aria-hidden="true">i</span><div><strong>'+esc(dateText(day))+' 발행 자료가 아직 게시되지 않았습니다.</strong><p>현재 확인 가능한 자료는 초기 참고 아카이브입니다. 정기 수집 및 한국어 AI 요약의 실제 운영은 별도로 검증 중이며, 기존 자료를 오늘의 뉴스로 표시하지 않습니다.</p><a href="#archive">전체 아카이브에서 지난 자료 보기 →</a></div></div>';
+    const refs=recent.length?'<div class="digest-preview-head"><strong>기존 참고 자료 미리보기</strong><span>오늘의 주요 이슈가 아닙니다</span></div>'+recent.map(r=>'<a class="reference-row" href="'+esc(safeUrl(r.url))+'" target="_blank" rel="noopener noreferrer"><span class="reference-kind">'+esc(labels[r.kind]||'자료')+'</span><span class="reference-title">'+esc(r.title_ko||r.title)+'</span><time class="reference-date">'+esc(dateText(recordDay(r)))+'</time></a>').join(''):'';
+    $('#dailyDigest').innerHTML=message+refs;
+  }
   function render(){
     $('#regTracker').hidden=state.active!=='regulation';$('#researchTools').hidden=state.active!=='research';
     $('#customDates').hidden=$('#dateRange').value!=='custom';
@@ -171,6 +198,13 @@
     const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=u;a.download='ESG_Issue_Brief_'+todayKst()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
   });
+  document.querySelectorAll('[data-jump-tab]').forEach(button=>button.addEventListener('click',()=>{
+    const target=$('#tabs [data-tab="'+button.dataset.jumpTab+'"]');
+    if(target)target.click();
+    $('#archive').scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+  const detail=$('.filter-more');
+  if(detail&&window.matchMedia('(max-width: 600px)').matches)detail.open=false;
   const getCatalog=window.__ESG_DEMO_CATALOG__?Promise.resolve(window.__ESG_DEMO_CATALOG__):fetch('./data/catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();});
   const getRegs=window.__ESG_DEMO_REGULATIONS__?Promise.resolve(window.__ESG_DEMO_REGULATIONS__):fetch('./data/regulations.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();});
   Promise.allSettled([getCatalog,getRegs]).then(([a,b])=>{
@@ -184,6 +218,6 @@
     if(b.status==='fulfilled'){
       state.regs=b.value.regulations||[];$('#regReviewed').textContent='수동 검증일 '+dateText(b.value.reviewed_at);
     }else{$('#regReviewed').textContent='규제 자료 로드 실패';}
-    updateCounts();render();
+    updateCounts();renderDaily();render();
   });
 })();
