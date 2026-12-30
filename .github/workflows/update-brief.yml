@@ -15,6 +15,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: kmba-esg-brief-pages
@@ -24,9 +26,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    permissions:
-      contents: write
-      pages: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,5 +44,41 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
-          MAX_AI_SUMMARIES: 10
-          DISCOVERY_LOOKBACK_DAYS: 4
+          MAX_AI_SUMMARIES: '10'
+          DISCOVERY_LOOKBACK_DAYS: '4'
+        run: python scripts/collect.py
+      - name: Warn operator if collection failed
+        if: steps.collector.outcome == 'failure'
+        run: |
+          echo '⚠️ Collector failed. Existing archives remain intact. Investigate the collector log.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Build the searchable static site
+        run: python scripts/build_site.py
+      - name: Commit archival changes
+        if: steps.collector.outcome == 'success'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/archive data/collection_status.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'archive: ESG daily issue brief [skip ci]'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
