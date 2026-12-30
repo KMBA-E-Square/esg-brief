@@ -38,7 +38,7 @@ def build(out=None, demo=False, root=ROOT):
     payload={'meta':status,'articles':records}
     (out/'data'/'catalog.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     shutil.copyfile(root/'data'/'regulations.json',out/'data'/'regulations.json')
-    for f in ['style.css','crimson.css','app.js']:
+    for f in ['style.css','crimson.css','app.js','roles.js']:
         shutil.copyfile(root/'assets'/f,out/'assets'/f)
     site_info=build_social(out,(root/'index.html').read_text(encoding='utf-8'),records)
     print(f"Share previews: {site_info['days']} dated pages; latest: {site_info['latest_day']}")
