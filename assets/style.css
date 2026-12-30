@@ -88,3 +88,46 @@
  .detail-title{font-size:21px}
  .detail-section p{font-size:12.5px}
 }
+
+/* v6.3 — comfortable type, legible cards and persistent search affordances */
+:root{--muted:#665B61}
+.brief-context{font-size:12.5px;color:#675660;font-weight:650;margin:-5px 0 13px;line-height:1.5}
+.filter-notice{color:#6c5964;background:#faf3f6;border:1px solid #eee1e6;padding:10px 12px;border-radius:7px;font-size:12px;line-height:1.6;margin:0 0 12px}
+.search-explainer{font-size:12px;color:#6a5d64;margin:0 0 12px;line-height:1.5}
+.item-meta.card-bottom{color:#635960}
+.card-date,.small-note{color:#665a61}
+.section-heading .count{color:#65585f}
+.page-sub{color:#655961}
+.bottom-nav a:not([aria-current=page]){color:#655960}
+.item-summary{color:#665a61;line-height:1.55}
+.empty{color:#6b6067}
+.detail-back{margin-bottom:17px;display:inline-block;line-height:1.6}
+.detail-section h2{font-size:14px}
+.detail-section p{font-size:14.5px}
+.detail-meta{font-size:12px;color:#635860}
+.detail-original{font-size:12.5px;color:#6a5f65}
+.about-section .detail-pair span{color:#51474e}
+.filter-toggle{font-size:12px}
+@media(max-width:600px){
+  .item-heading{font-size:15px;line-height:1.46;letter-spacing:-.026em}
+  .item-meta.card-bottom{font-size:11.5px;line-height:1.45;gap:6px 9px;margin-top:9px}
+  .card-date{font-size:11.5px}
+  .item-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;font-size:12.5px;line-height:1.5;margin-top:7px}
+  .item-card{padding:15px 14px}
+  .detail-title{font-size:23px}
+  .detail-section p{font-size:15px;line-height:1.8}
+  .detail-section h2{font-size:14px}
+  .detail-meta{font-size:12px}
+  .small-note{font-size:12px;line-height:1.55}
+  .page-title{font-size:25px}
+  .page-sub{font-size:13px}
+  .count{font-size:12px;color:#625860}
+  .bottom-nav a{font-size:11.5px}
+  .esg-topic{font-size:11px;height:23px}
+  .esg-pillar{font-size:11px;height:23px;min-width:25px}
+  .pillar-label{font-size:12px;color:#5e555c}
+  .segment button{font-size:12px}
+  .filter-grid label{font-size:11.5px}
+  .filters select{font-size:12.5px}
+  .export-option{display:none}
+}
