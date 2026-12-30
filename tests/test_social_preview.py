@@ -1,0 +1,27 @@
+import sys, unittest, tempfile
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
+from social_preview import latest_briefs, build_social
+
+class SocialPreviewTests(unittest.TestCase):
+    def test_legacy_examples_are_not_dated_briefings(self):
+        items=[{"id":"old","date":"2026-12-28","curated":True,"title":"Example"}]
+        self.assertEqual(latest_briefs(items),{})
+    def test_valid_daily_group(self):
+        items=[{"id":"one","date":"2026-12-29","daily_brief":True,
+                "curated":True,"title":"Renewable electricity","esg_pillars":["E"],"esg_topics":["에너지"]}]
+        self.assertIn("2026-12-29",latest_briefs(items))
+    def test_dated_page_has_absolute_og_tags_and_png(self):
+        rows=[{"id":"one","date":"2026-12-29","daily_brief":True,
+                "curated":True,"title_ko":"태양광 사업","esg_pillars":["E"],"esg_topics":["에너지"]}]
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)
+            result=build_social(out,"<html><head><title>Old</title></head><body></body></html>",rows)
+            self.assertEqual(result["latest_day"],"2026-12-29")
+            page=(out/"brief/2026-12-29/index.html").read_text(encoding="utf-8")
+            self.assertIn('og:title" content="E-SQUARE Issue Brief | 2026.12.29"',page)
+            self.assertIn('og:image" content="https://',page)
+            self.assertTrue((out/"share/2026-12-29.png").exists())
+            root=(out/"index.html").read_text(encoding="utf-8")
+            self.assertIn("2026.12.29",root)
+if __name__=="__main__": unittest.main()

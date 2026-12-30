@@ -84,7 +84,7 @@
       (rows.length>6?'<a href="#/daily/'+esc(lastDay)+'" class="view-all">이 날짜 전체 '+rows.length+'건 보기 ›</a>':''):
       '<div class="notice"><strong>아직 등록된 일일 브리핑이 없습니다.</strong><p>확인된 자료가 쌓이면 최근 브리핑부터 표시됩니다.</p></div>';
     return '<div class="home-cover"><div class="cover-label">KOREA UNIVERSITY MBA · E-SQUARE</div><h1>ESG Issue Brief</h1><p class="home-date">'+(lastDay?'최근 브리핑  '+esc(niceDate(lastDay)):'일일 브리핑 준비 중')+'</p></div>'+
-      '<div class="section-heading"><h2>'+esc(niceDate(lastDay||yesterdayDay))+' 브리핑</h2><span class="count">'+rows.length+'건</span></div>'+
+      '<div class="section-heading"><h2>'+esc(niceDate(lastDay||yesterdayDay))+' 브리핑</h2><span class="section-actions"><span class="count">'+rows.length+'건</span>'+(lastDay?'<button type="button" class="share-brief-btn" data-share-day="'+esc(lastDay)+'">↗ 공유</button>':'')+'</span></div>'+
       note+daily+
       '<a class="archive-jump" href="#/briefings"><span><strong>날짜별 브리핑</strong><small>이전 날짜의 이슈 살펴보기</small></span><b aria-hidden="true">›</b></a>';
   }
@@ -112,7 +112,7 @@
     const intro=manual?'<p class="small-note">2026.12.29 자료는 공식 원문을 확인해 수동으로 편집한 브리핑입니다. 자동 수집 결과로 표시하지 않습니다. 일부 해외 발표는 현지 발행일 기준입니다.</p>':'';
     return '<a class="detail-back" href="#/briefings">‹ 날짜별 브리핑</a>'+
       sectionTitle('DAILY BRIEF',niceDate(day)+' 브리핑')+
-      '<div class="toolbar"><span class="count">'+rows.length+'건</span><a class="view-all" href="#/search">전체 검색 ›</a></div>'+
+      '<div class="toolbar"><span class="count">'+rows.length+'건</span><div class="section-actions"><button type="button" class="share-brief-btn" data-share-day="'+esc(day)+'">↗ 공유</button><a class="view-all" href="#/search">전체 검색 ›</a></div></div>'+
       (rows.length?'<div class="cards">'+rows.map((r,i)=>articleCard(r,i,{number:true})).join('')+'</div>':empty('이 날짜의 브리핑은 없습니다','다른 날짜를 선택해 주세요.'))+
       intro;
   }
@@ -377,6 +377,7 @@
     if(article||rule){if(!['article','rule'].includes(route().page))state.lastList=location.hash||'#/home';}
     const b=e.target.closest('button');
     if(!b)return;
+    if(b.hasAttribute('data-share-day')){shareBrief(b.dataset.shareDay,b);return;}
     if(b.hasAttribute('data-open-date')){const v=$('#briefDate')?.value;if(v)go('#/daily/'+v);return;}
     if(b.hasAttribute('data-group')){state.group=b.dataset.group;state.visible=12;render();return;}
     if(b.hasAttribute('data-reg-mode')){state.regMode=b.dataset.regMode;state.visible=12;render();return;}
@@ -430,6 +431,25 @@
     }).join(','))].join('\r\n');
     const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=u;a.download='KMBA_ESG_'+kstDate()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+  }
+  function shareBrief(day, button){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return;
+    const shareUrl=new URL('./brief/'+day+'/',window.location.href).href;
+    const title='E-SQUARE Issue Brief | '+niceDate(day);
+    const fallback=()=>{
+      if(navigator.clipboard?.writeText){
+        navigator.clipboard.writeText(shareUrl).then(()=>{
+          button.textContent='✓ 링크 복사됨';
+          setTimeout(()=>{if(button.isConnected)button.textContent='↗ 공유';},2200);
+        }).catch(()=>window.prompt('공유 링크를 복사해 주세요',shareUrl));
+      }else{
+        window.prompt('공유 링크를 복사해 주세요',shareUrl);
+      }
+    };
+    if(navigator.share){
+      navigator.share({title,text:title,url:shareUrl})
+        .catch(e=>{if(e?.name!=='AbortError')fallback();});
+    }else fallback();
   }
   const json=async path=>{
     const response=await fetch(path,{cache:'no-store'});

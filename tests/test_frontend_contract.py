@@ -43,8 +43,8 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn('history.scrollRestoration', self.app)
 
     def test_mobile_uses_versioned_assets(self):
-        self.assertIn('style.css?v=6.3', self.html)
-        self.assertIn('app.js?v=6.3', self.html)
+        self.assertIn('style.css?v=6.4', self.html)
+        self.assertIn('app.js?v=6.4', self.html)
 
 if __name__ == '__main__':
     unittest.main()

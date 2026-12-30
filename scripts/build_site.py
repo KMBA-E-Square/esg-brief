@@ -8,6 +8,7 @@ from pathlib import Path
 from collections import Counter
 from datetime import datetime, timezone
 from taxonomy import enrich_records
+from social_preview import build_social
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -39,7 +40,8 @@ def build(out=None, demo=False, root=ROOT):
     shutil.copyfile(root/'data'/'regulations.json',out/'data'/'regulations.json')
     for f in ['style.css','crimson.css','app.js']:
         shutil.copyfile(root/'assets'/f,out/'assets'/f)
-    shutil.copyfile(root/'index.html',out/'index.html')
+    site_info=build_social(out,(root/'index.html').read_text(encoding='utf-8'),records)
+    print(f"Share previews: {site_info['days']} dated pages; latest: {site_info['latest_day']}")
     (out/'.nojekyll').write_text('',encoding='utf-8')
     # Self-contained, local file:// compatible standalone demo with realistic archived content.
     if demo:
