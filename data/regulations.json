@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-12-29",
+  "reviewed_at": "2026-12-30",
   "review_note": "수동 검증된 핵심 규제 현황입니다. 신규 기사 발견만으로 법적 단계·시행일을 자동 변경하지 않습니다.",
   "regulations": [
     {
@@ -149,6 +149,140 @@
       "esg_topics": [
         "배터리",
         "공급망"
+      ]
+    },
+    {
+      "id": "us-sec-climate-disclosure-2026",
+      "name": "미국 SEC 기후 관련 공시 규칙 · 철회안",
+      "short_name": "SEC Climate Disclosure",
+      "jurisdiction": "미국",
+      "jurisdiction_level": "연방",
+      "type": "증권 공시 규제 · 규칙 철회안",
+      "status": "2024 규칙 효력 정지 · 철회안 제안",
+      "status_key": "stayed",
+      "published_at": "2026-05-29",
+      "effective_at": "",
+      "applies_from": "",
+      "effective_label": "2024.04.04 기존 규칙 효력 정지",
+      "application_label": "2026.05.29 철회 제안 · 최종 철회 여부 확인 필요",
+      "scope": "SEC 등록·신고 대상 기업의 기후 관련 공시(규칙이 효력을 갖는 경우)",
+      "changes": "SEC는 2024년 제정한 기후 관련 공시 규칙의 전면 철회를 2026년 5월 29일 제안했다. 제안은 확정된 철회가 아니며 기존 규칙은 소송에 따른 효력 정지 상태이다.",
+      "latest_note": "2025년 3월 SEC는 해당 규칙에 대한 소송상 방어를 중단했고 2025년 9월 법원은 관련 소송 심리를 유예했다. 2026년 제안과 규칙의 최종 폐지를 구분해야 한다.",
+      "official_url": "https://www.sec.gov/newsroom/press-releases/2026-49-sec-proposes-rescission-climate-related-disclosure-rules",
+      "source": "U.S. SEC",
+      "verified_at": "2026-12-30",
+      "history": [
+        {
+          "date": "2024-03-06",
+          "label": "SEC 기후공시 규칙 채택"
+        },
+        {
+          "date": "2024-04-04",
+          "label": "기존 규칙 효력 정지"
+        },
+        {
+          "date": "2025-03-27",
+          "label": "SEC, 규칙의 소송상 방어 중단"
+        },
+        {
+          "date": "2025-09-12",
+          "label": "연방항소법원 관련 소송 심리 유예"
+        },
+        {
+          "date": "2026-05-29",
+          "label": "기존 규칙 전면 철회안 제안"
+        }
+      ],
+      "esg_pillars": [
+        "ESG"
+      ],
+      "esg_topics": [
+        "공시·기준",
+        "기후·탄소"
+      ]
+    },
+    {
+      "id": "us-ca-sb253-2026",
+      "name": "미국 캘리포니아 기업 온실가스 배출량 공시법 (SB 253)",
+      "short_name": "California SB 253",
+      "jurisdiction": "미국",
+      "jurisdiction_level": "캘리포니아",
+      "type": "주(州) 온실가스 공시법",
+      "status": "2026 첫 보고 시행 · 후속 요건 정비",
+      "status_key": "effective",
+      "published_at": "2023-10-07",
+      "effective_at": "",
+      "applies_from": "2026",
+      "effective_label": "2026년 Scope 1·2 첫 보고",
+      "application_label": "2026.11.10 첫 보고 기한 · 2027년 이후 세부 요구는 후속 공지 확인",
+      "scope": "캘리포니아에서 사업하며 연매출 10억 달러를 초과하는 규정상 대상 기업",
+      "changes": "캘리포니아의 기업 온실가스 공시법으로 Scope 1·2·3 배출량 보고 체계를 규정한다. CARB는 2026년 첫 Scope 1·2 보고를 진행했으며, 2027년 이후 보고 요건에 대한 후속 규정과 2026년 12월 집행 공지를 안내하고 있다.",
+      "latest_note": "미국 연방 SEC 기후공시 규칙과는 독립된 캘리포니아 주법이다. 2027년 이후 제출·집행 범위는 CARB의 최신 규제 및 집행 공지를 직접 확인해야 한다.",
+      "official_url": "https://ww2.arb.ca.gov/our-work/programs/corporate-ghg-reporting/corporate-disclosure-climate-data",
+      "source": "California Air Resources Board (CARB)",
+      "verified_at": "2026-12-30",
+      "history": [
+        {
+          "date": "2023-10-07",
+          "label": "캘리포니아 SB 253 제정"
+        },
+        {
+          "date": "2026-11-10",
+          "label": "2026년 Scope 1·2 첫 배출량 보고 기한"
+        },
+        {
+          "date": "2026-12",
+          "label": "2027년 이후 적용에 관한 집행 공지(2026년 12월, 날짜 세부 확인 필요)"
+        }
+      ],
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "기후·탄소",
+        "공시·기준"
+      ]
+    },
+    {
+      "id": "us-ca-sb261-2026",
+      "name": "미국 캘리포니아 기후 관련 재무위험 공시법 (SB 261)",
+      "short_name": "California SB 261",
+      "jurisdiction": "미국",
+      "jurisdiction_level": "캘리포니아",
+      "type": "주(州) 기후 관련 재무위험 보고",
+      "status": "법원 명령에 따른 집행 중단",
+      "status_key": "stayed",
+      "published_at": "2023-10-07",
+      "effective_at": "",
+      "applies_from": "",
+      "effective_label": "2025.11.18 관련 집행금지 명령",
+      "application_label": "2026.01.01 법정 보고 기한 미집행 · 자발적 제출 가능",
+      "scope": "캘리포니아에서 사업하며 연매출 5억 달러를 초과하는 규정상 대상 기업",
+      "changes": "SB 261은 기후 관련 재무위험을 정기적으로 공개하도록 하는 법률이지만, 관련 법원의 집행금지 명령으로 CARB는 2026년 1월 1일 기한 미준수에 대해 집행하지 않는다고 밝혔다. 현재는 자발적 보고 제출 창구가 운영된다.",
+      "latest_note": "‘법률 폐지’가 아니라 ‘소송에 따른 집행 중단’ 상태다. 향후 보고 일정은 소송 결과와 CARB 후속 안내를 확인해야 한다.",
+      "official_url": "https://ww2.arb.ca.gov/our-work/programs/corporate-ghg-reporting/climate-related-financial-risk",
+      "source": "California Air Resources Board (CARB)",
+      "verified_at": "2026-12-30",
+      "history": [
+        {
+          "date": "2023-10-07",
+          "label": "캘리포니아 SB 261 제정"
+        },
+        {
+          "date": "2025-11-18",
+          "label": "제9연방항소법원 집행금지 명령"
+        },
+        {
+          "date": "2026-01-01",
+          "label": "기존 법정 보고 기한 · CARB 미집행 공지"
+        }
+      ],
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "기후·탄소",
+        "공시·기준"
       ]
     }
   ]

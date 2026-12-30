@@ -2,8 +2,14 @@
   'use strict';
   const $ = (selector, root=document) => root.querySelector(selector);
   const app = $('#app');
-  const labels = {news:'뉴스',regulation:'규제·기준',research:'리포트'};
+  const labels = {news:'뉴스',regulation:'규제·기준',research:'인사이트'};
   const groups = {McKinsey:'MBB',BCG:'MBB',Bain:'MBB',Deloitte:'Big4',PwC:'Big4',KPMG:'Big4',EY:'Big4',Kearney:'Other','Frost & Sullivan':'Other'};
+  const editorialSources=new Set(['Harvard Business Review','MIT Sloan Management Review','Stanford Social Innovation Review']);
+  const researchInstitutions=new Set(['IEA','OECD','World Economic Forum','World Bank','World Resources Institute','UN Global Compact']);
+  const researchType=r=>r.source_group==='경영·학술 매체'||editorialSources.has(r.publisher)?'editorial':
+    r.source_group==='국제기구·연구기관'||researchInstitutions.has(r.publisher)?'institutional':'consulting';
+  const researchMatch=(r,group)=>group==='all'||group===researchType(r)||
+    (researchType(r)==='consulting'&&groupOf(r)===group);
   const storeKey='kmba-esg-bookmarks-v4';
   const state={
     articles:[],regs:[],meta:{},reviewedAt:'',loaded:false,error:'',
@@ -64,7 +70,7 @@
       '<span class="card-chevron" aria-hidden="true">›</span></a>';
   };
   const ruleCard=r=>'<a href="'+ruleHref(r)+'" class="item-card" data-rule-id="'+esc(r.id)+'"><div class="item-body">'+tagsFor(r)+
-    '<div class="item-heading">'+esc(r.name)+'</div><div class="item-meta card-bottom"><span class="content-kind">'+esc(r.jurisdiction)+'</span><span>'+esc(r.status)+'</span></div>'+
+    '<div class="item-heading">'+esc(r.name)+'</div><div class="item-meta card-bottom"><span class="content-kind">'+esc(r.jurisdiction)+'</span>'+(r.jurisdiction_level?'<span>'+esc(r.jurisdiction_level)+'</span>':'')+'<span>'+esc(r.status)+'</span></div>'+
     '<div class="card-date">적용: '+esc(r.application_label||'확인 필요')+'</div></div><span class="card-chevron" aria-hidden="true">›</span></a>';
   const shortList=(items,option={})=>items.length?'<div class="cards">'+items.map((r,i)=>articleCard(r,i,option)).join('')+'</div>':empty('등록된 자료가 없습니다','다른 카테고리를 확인해 주세요.');
   function listPage(page, title,overline,rows){
@@ -131,7 +137,8 @@
     const available=state.regs.filter(r=>state.region==='all'||r.jurisdiction===state.region);
     const filter='<div class="toolbar"><div class="segment"><button class="'+(state.region==='all'?'active':'')+'" data-region="all">전체</button>'+
       '<button class="'+(state.region==='한국'?'active':'')+'" data-region="한국">한국</button>'+
-      '<button class="'+(state.region==='EU'?'active':'')+'" data-region="EU">EU</button></div><span class="count">'+available.length+'건</span></div>';
+      '<button class="'+(state.region==='EU'?'active':'')+'" data-region="EU">EU</button>'+
+      '<button class="'+(state.region==='미국'?'active':'')+'" data-region="미국">미국</button></div><span class="count">'+available.length+'건</span></div>';
     return sectionTitle('REGULATION','규제·기준')+t+filter+
       (available.length?'<div class="cards">'+available.map(ruleCard).join('')+'</div>':empty('등록된 규제 현황이 없습니다','조건을 바꿔 주세요.'))+
       '<p class="small-note">진행 상태·적용일은 수동 검증된 자료이며 신규 기사만으로 자동 확정하지 않습니다. 최종 검증: '+esc(niceDate(state.reviewedAt))+'</p>';
@@ -142,13 +149,16 @@
       (rows.length>state.visible?'<button class="list-more" data-load-more>더 보기</button>':'');
   }
   function reportPage(){
-    const rows=sorted(state.articles.filter(r=>r.kind==='research'&&(state.group==='all'||groupOf(r)===state.group)));
-    const options=[['all','전체'],['MBB','MBB'],['Big4','Big4'],['Other','Kearney · Frost 등']];
-    return sectionTitle('INSIGHTS','컨설팅 리포트')+
-      '<div class="toolbar"><div class="segment">'+options.map(([k,v])=>'<button data-group="'+esc(k)+'" class="'+(state.group===k?'active':'')+'">'+esc(v)+'</button>').join('')+'</div></div>'+
-      listContent(rows,'리포트');
+    const all=state.articles.filter(r=>r.kind==='research');
+    const rows=sorted(all.filter(r=>researchMatch(r,state.group)));
+    const options=[['all','전체'],['consulting','컨설팅'],['editorial','경영·학술'],['institutional','국제기구·연구기관'],['MBB','MBB'],['Big4','Big4'],['Other','기타 컨설팅']];
+    return sectionTitle('INSIGHTS','인사이트·리서치')+
+      '<div class="toolbar"><div class="segment" aria-label="인사이트 자료 발행기관별 필터">'+options.map(([k,v])=>
+        '<button data-group="'+esc(k)+'" class="'+(state.group===k?'active':'')+'" aria-pressed="'+(state.group===k)+'">'+esc(v)+'</button>').join('')+'</div></div>'+
+      '<p class="research-note">컨설팅 · 경영·학술 매체 · 국제기구의 공개 자료를 함께 찾습니다. 유료 자료는 원문 접근이 제한될 수 있습니다.</p>'+
+      listContent(rows,'인사이트·리서치');
   }
-  const searchPresets=[['all','전체'],['news','뉴스'],['regulation','규제'],['research','리포트']];
+  const searchPresets=[['all','전체'],['news','뉴스'],['regulation','규제'],['research','인사이트']];
   const pillarPresets=[['all','전체 분야'],['E','E 환경'],['S','S 사회'],['G','G 지배구조'],['ESG','ESG 공통']];
   const searchable=()=>[
     ...state.articles,
@@ -256,7 +266,7 @@
   function ruleDetail(id){
     const r=state.regs.find(a=>a.id===id);
     if(!r)return sectionTitle('REGULATION','규제 항목을 찾을 수 없습니다')+'<a href="#/regulations" class="outline-link">규제 목록</a>';
-    const pairs=[['관할',r.jurisdiction],['현재 단계',r.status],['진행·시행',r.effective_label],['적용 일정',r.application_label],['적용 대상',r.scope]];
+    const pairs=[['관할',r.jurisdiction],...(r.jurisdiction_level?[['관할 구분',r.jurisdiction_level]]:[]),['현재 단계',r.status],['진행·시행',r.effective_label],['적용 일정',r.application_label],['적용 대상',r.scope]];
     const history=(r.history||[]).map(x=>'<div class="history-row"><time>'+esc(niceDate(x.date))+'</time><span>'+esc(x.label)+'</span></div>').join('');
     return '<a href="'+esc(state.lastList||'#/regulations')+'" class="detail-back">‹ 목록으로</a>'+
       '<div class="detail-head"><div class="detail-tags"><span class="detail-tag">'+esc(r.jurisdiction)+'</span><span class="detail-tag verified">'+esc(r.status)+'</span></div>'+
@@ -278,9 +288,26 @@
       empty('저장한 자료가 없습니다','뉴스·리포트 또는 규제 상세 화면에서 별표를 누르면 여기에 저장됩니다.'));
   }
   const sourceGroups=[
-    ['규제·기준',[['금융위원회','https://www.fsc.go.kr/'],['EFRAG','https://www.efrag.org/'],['EU Commission','https://finance.ec.europa.eu/'],['IFRS / ISSB','https://www.ifrs.org/']]],
-    ['컨설팅·전략',[['McKinsey','https://www.mckinsey.com/'],['BCG','https://www.bcg.com/'],['Bain','https://www.bain.com/'],['Kearney','https://www.kearney.com/'],['Frost & Sullivan','https://www.frost.com/']]],
-    ['Big4',[['Deloitte','https://www.deloitte.com/'],['PwC','https://www.pwc.com/'],['KPMG','https://kpmg.com/'],['EY','https://www.ey.com/']]]
+    ['규제·공식 기관',[
+      ['금융위원회','https://www.fsc.go.kr/'],['EFRAG','https://www.efrag.org/'],
+      ['EU Commission','https://finance.ec.europa.eu/'],['IFRS / ISSB','https://www.ifrs.org/'],
+      ['U.S. SEC','https://www.sec.gov/'],['California CARB','https://ww2.arb.ca.gov/'],
+      ['U.S. EPA','https://www.epa.gov/'],['U.S. Department of Labor','https://www.dol.gov/']]],
+    ['컨설팅',[
+      ['McKinsey','https://www.mckinsey.com/'],['BCG','https://www.bcg.com/'],
+      ['Bain','https://www.bain.com/'],['Deloitte','https://www.deloitte.com/'],
+      ['PwC','https://www.pwc.com/'],['KPMG','https://kpmg.com/'],
+      ['EY','https://www.ey.com/'],['Kearney','https://www.kearney.com/'],
+      ['Frost & Sullivan','https://www.frost.com/']]],
+    ['경영·학술 매체',[
+      ['Harvard Business Review','https://hbr.org/'],
+      ['MIT Sloan Management Review','https://sloanreview.mit.edu/'],
+      ['Stanford Social Innovation Review','https://ssir.org/']]],
+    ['국제기구·연구기관',[
+      ['IEA','https://www.iea.org/reports/'],['OECD','https://www.oecd.org/'],
+      ['World Economic Forum','https://www.weforum.org/publications/'],
+      ['World Bank','https://www.worldbank.org/'],['WRI','https://www.wri.org/research/'],
+      ['UN Global Compact','https://unglobalcompact.org/']]]
   ];
   function aboutPage(){
     const m=state.meta||{};

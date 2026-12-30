@@ -196,5 +196,149 @@
     "topic": "기타",
     "limit": 12,
     "allow_ai": false
+  },
+  {
+    "kind": "regulation",
+    "publisher": "U.S. SEC",
+    "query": "site:sec.gov (\"climate disclosure\" OR \"climate-related disclosure\" OR \"corporate governance\" OR \"shareholder rights\")",
+    "locale": "en",
+    "topic": "공시",
+    "limit": 10,
+    "allow_ai": false
+  },
+  {
+    "kind": "regulation",
+    "publisher": "California CARB",
+    "query": "site:ww2.arb.ca.gov (\"SB 253\" OR \"SB 261\" OR \"corporate greenhouse gas reporting\" OR \"climate-related financial risk\")",
+    "locale": "en",
+    "topic": "공시",
+    "limit": 12,
+    "allow_ai": false
+  },
+  {
+    "kind": "regulation",
+    "publisher": "U.S. EPA",
+    "query": "site:epa.gov (\"greenhouse gas reporting\" OR \"methane rule\" OR \"environmental regulation\" OR \"emission standards\")",
+    "locale": "en",
+    "topic": "환경",
+    "limit": 8,
+    "allow_ai": false
+  },
+  {
+    "kind": "regulation",
+    "publisher": "U.S. Department of Labor",
+    "query": "site:dol.gov (\"worker safety\" OR \"occupational safety\" OR \"labor rights\" OR \"wage rules\")",
+    "locale": "en",
+    "topic": "사회",
+    "limit": 8,
+    "allow_ai": false
+  },
+  {
+    "kind": "news",
+    "publisher": "인권·노동 ESG",
+    "query": "(\"human rights due diligence\" OR \"labor rights\" OR \"workplace safety\" OR \"human capital disclosure\" OR \"supply chain labor\")",
+    "locale": "en",
+    "topic": "사회",
+    "limit": 15,
+    "allow_ai": false
+  },
+  {
+    "kind": "news",
+    "publisher": "이사회·지배구조 ESG",
+    "query": "(\"board accountability\" OR \"corporate governance reform\" OR \"shareholder rights\" OR \"executive compensation disclosure\")",
+    "locale": "en",
+    "topic": "지배구조",
+    "limit": 12,
+    "allow_ai": false
+  },
+  {
+    "kind": "research",
+    "publisher": "Harvard Business Review",
+    "query": "site:hbr.org (sustainability OR decarbonization OR \"human capital\" OR \"corporate governance\" OR \"climate strategy\")",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 10,
+    "allow_ai": false,
+    "source_group": "경영·학술 매체"
+  },
+  {
+    "kind": "research",
+    "publisher": "MIT Sloan Management Review",
+    "query": "site:sloanreview.mit.edu (sustainability OR climate OR \"responsible AI\" OR \"human capital\" OR governance)",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 10,
+    "allow_ai": false,
+    "source_group": "경영·학술 매체"
+  },
+  {
+    "kind": "research",
+    "publisher": "Stanford Social Innovation Review",
+    "query": "site:ssir.org (sustainability OR climate OR social impact OR worker OR governance)",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 10,
+    "allow_ai": false,
+    "source_group": "경영·학술 매체"
+  },
+  {
+    "kind": "research",
+    "publisher": "IEA",
+    "query": "site:iea.org/reports (\"energy\" OR \"renewables\" OR \"emissions\" OR \"climate\")",
+    "locale": "en",
+    "topic": "환경",
+    "limit": 12,
+    "allow_ai": false,
+    "source_group": "국제기구·연구기관"
+  },
+  {
+    "kind": "research",
+    "publisher": "OECD",
+    "query": "site:oecd.org (\"responsible business conduct\" OR \"corporate governance\" OR \"climate policy\" OR \"sustainable finance\") report",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 10,
+    "allow_ai": false,
+    "source_group": "국제기구·연구기관"
+  },
+  {
+    "kind": "research",
+    "publisher": "World Economic Forum",
+    "query": "site:weforum.org/publications (\"sustainability\" OR \"climate\" OR \"future of jobs\" OR \"global risks\")",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 10,
+    "allow_ai": false,
+    "source_group": "국제기구·연구기관"
+  },
+  {
+    "kind": "research",
+    "publisher": "World Bank",
+    "query": "site:worldbank.org (\"climate\" OR \"social protection\" OR \"sustainable development\") research report",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 10,
+    "allow_ai": false,
+    "source_group": "국제기구·연구기관"
+  },
+  {
+    "kind": "research",
+    "publisher": "World Resources Institute",
+    "query": "site:wri.org/research (climate OR energy OR forests OR sustainability)",
+    "locale": "en",
+    "topic": "환경",
+    "limit": 10,
+    "allow_ai": false,
+    "source_group": "국제기구·연구기관"
+  },
+  {
+    "kind": "research",
+    "publisher": "UN Global Compact",
+    "query": "site:unglobalcompact.org (\"human rights\" OR \"sustainable business\" OR \"corporate governance\") report",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 10,
+    "allow_ai": false,
+    "source_group": "국제기구·연구기관"
   }
 ]

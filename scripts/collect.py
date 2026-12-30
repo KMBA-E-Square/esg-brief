@@ -131,6 +131,7 @@ def discover(config, session, now):
           'stage':'원문 검증 전' if config['kind']=='regulation' else '',
           'link_type':'검색 피드 경유' if 'news.google.com' in (urlsplit(url).hostname or '') else '원문 링크',
           'curated':False,'discovered_at':now.isoformat(timespec='seconds'),
+          'source_group':config.get('source_group',''),
           'issue_group':'', 'ai_status':'pending',
           'ai_permitted':bool(config.get('allow_ai',False)),
           'ai_allowed_hosts':config.get('ai_allowed_hosts',[]),

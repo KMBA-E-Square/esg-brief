@@ -138,3 +138,14 @@
 .share-brief-btn:hover{background:#f9edf2}
 .share-brief-btn:focus-visible{outline:3px solid #ce899e}
 @media(max-width:600px){.share-brief-btn{font-size:12px;min-height:37px;padding:8px 10px}.section-actions{gap:9px}}
+
+/* v6.5: research coverage and jurisdiction filters without clutter. */
+.research-note{margin:0 0 14px;font-size:12.5px;color:#635960;line-height:1.6}
+.toolbar .segment{max-width:100%;padding-bottom:3px}
+.toolbar .segment button{flex-shrink:0}
+@media(max-width:600px){
+  .research-note{font-size:12.5px;line-height:1.6;margin-bottom:12px}
+  .toolbar{align-items:flex-start}
+  .toolbar .segment{gap:6px}
+  .toolbar .segment button{min-height:39px}
+}
