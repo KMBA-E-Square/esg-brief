@@ -1,0 +1,49 @@
+name: ESG Brief | Daily collect + Publish Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_collection:
+        type: boolean
+        description: 'Collect new public sources before publishing?'
+        default: true
+  schedule:
+    # Asia/Seoul 05:00 = UTC 20:00 on the preceding calendar day.
+    - cron: '0 20 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kmba-esg-brief-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install packages
+        run: pip install -r requirements.txt
+      - name: Test collector, archiver and builder
+        run: python -m unittest discover -s tests -p 'test_*.py'
+      - name: Discover new materials and summarize public article bodies
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_collection)
+        id: collector
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          MAX_AI_SUMMARIES: 10
+          DISCOVERY_LOOKBACK_DAYS: 4
