@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from collections import Counter
 from datetime import datetime, timezone
+from taxonomy import enrich_records
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -27,7 +28,7 @@ def build(out=None, demo=False, root=ROOT):
     out.mkdir(exist_ok=True,parents=True)
     (out/'assets').mkdir(exist_ok=True)
     (out/'data').mkdir(exist_ok=True)
-    records=load_all(root)
+    records=enrich_records(load_all(root))
     status_path=root/'data'/'collection_status.json'
     status=(json.loads(status_path.read_text(encoding='utf-8')) if status_path.exists() else {
       'updated_at':'','target_date_kst':'','collection_state':'초기 참고 데이터 · 실제 수집 미실행',

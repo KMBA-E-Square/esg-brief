@@ -9,7 +9,7 @@
     articles:[],regs:[],meta:{},reviewedAt:'',loaded:false,error:'',
     saved:new Set(),lastList:'#/home', visible:12,
     group:'all', regMode:'tracker', region:'all',
-    search:{q:'',kind:'all',period:'all',topic:'all',publisher:'all',from:'',to:'',open:false}
+    search:{q:'',kind:'all',pillar:'all',period:'all',topic:'all',publisher:'all',from:'',to:'',open:false}
   };
   try { state.saved = new Set(JSON.parse(localStorage.getItem(storeKey)||'[]')); } catch (_) {}
   const esc = value => String(value??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -43,6 +43,12 @@
   };
   const groupOf = r=>groups[r.publisher]||'Other';
   const category=kind=>labels[kind]||'자료';
+  const tagsFor=(r,mode='card')=>{
+    const ps=Array.isArray(r.esg_pillars)&&r.esg_pillars.length?r.esg_pillars:['ESG'];
+    const ts=Array.isArray(r.esg_topics)&&r.esg_topics.length?r.esg_topics:['주제 미분류'];
+    return '<div class="esg-tags">'+ps.slice(0,2).map(x=>'<span class="esg-pillar pillar-'+esc(x.toLowerCase())+'">'+esc(x)+'</span>').join('')+
+      ts.slice(0,mode==='card'?2:4).map(x=>'<span class="esg-topic">'+esc(x)+'</span>').join('')+'</div>';
+  };
   const go=path=>{if(location.hash===path)render();else location.hash=path;};
   const navigateBack=(fallback)=>{const path=state.lastList&&state.lastList!=='#/article'&&state.lastList!=='#/rule'?state.lastList:fallback;go(path)};
   const sectionTitle=(overline,title,subtitle='')=>'<div class="page-heading"><div><div class="page-overline">'+esc(overline)+'</div><h1 class="page-title">'+esc(title)+'</h1>'+(subtitle?'<p class="page-sub">'+esc(subtitle)+'</p>':'')+'</div></div>';
@@ -50,12 +56,16 @@
   const link=(url,title='원문 보기')=>safeUrl(url)?'<a class="primary-link" href="'+esc(safeUrl(url))+'" target="_blank" rel="noopener noreferrer">'+esc(title)+' ↗</a>':'';
   const articleCard=(r,i,opts={})=>{
     const n=opts.number?'<span class="index">'+String(i+1).padStart(2,'0')+'</span>':'';
-    const kind='<span class="kind-label">'+esc(category(r.kind))+'</span>';
-    const ref=r.daily_brief?'<span class="reference-label">원문 확인 브리핑</span>':(r.curated?'<span class="reference-label">기존 참고자료</span>':'');
+    const ref=r.daily_brief?'<span class="reference-label">원문 확인</span>':(r.curated?'<span class="reference-label">기존 자료</span>':'');
     const summary=r.summary?'<p class="item-summary">'+esc(r.summary)+'</p>':'';
-    return '<a href="'+articleHref(r)+'" class="item-card" data-article-id="'+esc(r.id)+'">'+n+'<div class="item-body"><div class="item-meta">'+kind+'<span>'+esc(r.publisher||'발행처 미확인')+'</span>'+ref+'</div><div class="item-heading">'+esc(recordTitle(r))+'</div>'+summary+'<div class="card-date">'+esc(niceDate(recordDay(r)))+'</div></div><span class="card-chevron" aria-hidden="true">›</span></a>';
+    return '<a href="'+articleHref(r)+'" class="item-card" data-article-id="'+esc(r.id)+'">'+n+
+      '<div class="item-body">'+tagsFor(r)+'<div class="item-heading">'+esc(recordTitle(r))+'</div>'+summary+
+      '<div class="item-meta card-bottom"><span class="content-kind">'+esc(category(r.kind))+'</span><span>'+esc(r.publisher||'발행처 미확인')+'</span><span>'+esc(niceDate(recordDay(r)))+'</span>'+ref+'</div></div>'+
+      '<span class="card-chevron" aria-hidden="true">›</span></a>';
   };
-  const ruleCard=r=>'<a href="'+ruleHref(r)+'" class="item-card" data-rule-id="'+esc(r.id)+'"><div class="item-body"><div class="item-meta"><span class="kind-label">'+esc(r.jurisdiction)+'</span><span>'+esc(r.status)+'</span></div><div class="item-heading">'+esc(r.name)+'</div><p class="item-summary">'+esc(r.changes||'')+'</p><div class="card-date">적용: '+esc(r.application_label||'확인 필요')+'</div></div><span class="card-chevron" aria-hidden="true">›</span></a>';
+  const ruleCard=r=>'<a href="'+ruleHref(r)+'" class="item-card" data-rule-id="'+esc(r.id)+'"><div class="item-body">'+tagsFor(r)+
+    '<div class="item-heading">'+esc(r.name)+'</div><div class="item-meta card-bottom"><span class="content-kind">'+esc(r.jurisdiction)+'</span><span>'+esc(r.status)+'</span></div>'+
+    '<div class="card-date">적용: '+esc(r.application_label||'확인 필요')+'</div></div><span class="card-chevron" aria-hidden="true">›</span></a>';
   const shortList=(items,option={})=>items.length?'<div class="cards">'+items.map((r,i)=>articleCard(r,i,option)).join('')+'</div>':empty('등록된 자료가 없습니다','다른 카테고리를 확인해 주세요.');
   function listPage(page, title,overline,rows){
     return sectionTitle(overline,title)+
@@ -72,10 +82,6 @@
       '<div class="notice"><strong>전날 발행 자료가 아직 등록되지 않았습니다.</strong><p>최초 자동 수집 결과를 확인한 뒤 이곳에 브리핑이 표시됩니다. 이전 자료를 최신 소식으로 표시하지 않습니다.</p></div>';
     
     return '<div class="home-cover"><div class="cover-label">KOREA UNIVERSITY MBA · E-SQUARE</div><h1>ESG Issue Brief</h1><p>매일 오전 5시(KST) 수집 예정</p><p class="home-date">'+esc(niceDate(kstDate()))+'</p></div>'+
-      '<div class="home-shortcuts">'+
-      '<a class="shortcut" href="#/news"><span class="shortcut-icon">▤</span><strong>ESG 뉴스</strong><span>기사 보기 ›</span></a>'+
-      '<a class="shortcut" href="#/regulations"><span class="shortcut-icon">§</span><strong>규제·기준</strong><span>현황 보기 ›</span></a>'+
-      '<a class="shortcut" href="#/reports"><span class="shortcut-icon">▣</span><strong>리포트</strong><span>자료 보기 ›</span></a></div>'+
       '<div class="section-heading"><h2>'+esc(niceDate(day))+' 브리핑</h2><span class="count">'+current.length+'건</span></div>'+daily+
       '<a class="archive-jump" href="#/briefings"><span><strong>날짜별 브리핑</strong><small>이전 날짜의 주요 이슈 모아보기</small></span><b aria-hidden="true">›</b></a>'+
       '<div class="status-inline"><span class="dot"></span><span>'+esc(last)+'</span></div>';
@@ -141,6 +147,11 @@
       listContent(rows,'리포트');
   }
   const searchPresets=[['all','전체'],['news','뉴스'],['regulation','규제'],['research','리포트']];
+  const pillarPresets=[['all','전체 분야'],['E','E'],['S','S'],['G','G'],['ESG','ESG 공통']];
+  const topicOptions=()=>{
+    const topics=[...new Set(state.articles.flatMap(r=>r.esg_topics||[]))].sort((a,b)=>a.localeCompare(b,'ko'));
+    return '<option value="all">전체 주제</option>'+topics.map(t=>'<option value="'+esc(t)+'" '+(qs().topic===t?'selected':'')+'>'+esc(t)+'</option>').join('');
+  };
   const qs=()=>state.search;
   const filterOptions=(rows,field,initial)=>'<option value="all">'+esc(initial)+'</option>'+
     [...new Set(rows.map(r=>r[field]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko')).map(v=>'<option value="'+esc(v)+'" '+(qs()[field]===v?'selected':'')+'>'+esc(v)+'</option>').join('');
@@ -154,9 +165,10 @@
     }
     return sorted(state.articles.filter(r=>{
       if(f.kind!=='all'&&r.kind!==f.kind)return false;
-      if(f.topic!=='all'&&r.topic!==f.topic)return false;
+      if(f.pillar!=='all'&&!(r.esg_pillars||[]).includes(f.pillar))return false;
+      if(f.topic!=='all'&&!(r.esg_topics||[]).includes(f.topic))return false;
       if(f.publisher!=='all'&&r.publisher!==f.publisher)return false;
-      if(q&&!([r.title,r.title_ko,r.summary,r.implication,r.publisher,r.topic,r.stage,r.scope,...(r.keywords||[])].join(' ').toLocaleLowerCase().includes(q)))return false;
+      if(q&&!([r.title,r.title_ko,r.summary,r.implication,r.publisher,r.topic,r.stage,r.scope,...(r.esg_pillars||[]),...(r.esg_topics||[]),...(r.keywords||[])].join(' ').toLocaleLowerCase().includes(q)))return false;
       const day=recordDay(r);
       if(cutoff&&(!day||day<cutoff))return false;
       if(f.period==='custom'){
@@ -178,9 +190,9 @@
     const f=qs();
     const labelsForPeriod=[['all','전체 기간'],['7','최근 7일'],['30','최근 30일'],['90','최근 90일'],['365','최근 1년'],['custom','날짜 직접 선택']];
     const opts=(arr,selected)=>arr.map(([k,v])=>'<option value="'+esc(k)+'" '+(selected===k?'selected':'')+'>'+esc(v)+'</option>').join('');
-    const filters='<details id="filterDetails" class="filters" '+(f.open?'open':'')+'><summary class="filter-toggle">상세 필터 · 날짜 / 주제 / 발행처</summary>'+
+    const filters='<details id="filterDetails" class="filters" '+(f.open?'open':'')+'><summary class="filter-toggle">세부 필터 · 주제 / 날짜 / 발행처</summary>'+
       '<div class="filter-grid" style="margin-top:13px"><label>기간<select data-filter="period">'+opts(labelsForPeriod,f.period)+'</select></label>'+
-      '<label>주제<select data-filter="topic">'+filterOptions(state.articles,'topic','전체 주제')+'</select></label>'+
+      '<label>주제<select data-filter="topic">'+topicOptions()+'</select></label>'+
       '<label>발행처<select data-filter="publisher">'+filterOptions(state.articles,'publisher','전체 발행처')+'</select></label>'+
       '<label>정렬<select disabled aria-label="정렬"> <option>최신순</option></select></label></div>'+
       (f.period==='custom'?'<div class="filter-grid" style="margin-top:11px"><label>시작일<input type="date" data-filter="from" value="'+esc(f.from)+'"></label><label>종료일<input type="date" data-filter="to" value="'+esc(f.to)+'"></label></div>':'')+
@@ -189,6 +201,7 @@
       '<div class="search-bar"><span class="search-glyph" aria-hidden="true">⌕</span><input id="globalSearch" type="search" autocomplete="off" placeholder="ESRS, CBAM, 공급망 등" aria-label="자료 검색" value="'+esc(f.q)+'">'+
       '<button class="clear-btn" title="검색어 지우기" data-clear>×</button></div>'+
       '<div class="toolbar"><div class="segment">'+searchPresets.map(([k,v])=>'<button data-search-kind="'+k+'" class="'+(f.kind===k?'active':'')+'">'+v+'</button>').join('')+'</div></div>'+
+      '<div class="pillar-selector"><span class="pillar-label">ESG 분야</span><div class="segment">'+pillarPresets.map(([k,v])=>'<button data-search-pillar="'+k+'" class="pillar-filter '+(f.pillar===k?'active':'')+'" aria-pressed="'+(f.pillar===k)+'">'+v+'</button>').join('')+'</div></div>'+
       filters+'<section id="resultsArea" aria-live="polite">'+searchResults()+'</section>';
   }
   function provenance(r){
@@ -206,11 +219,11 @@
     const title=recordTitle(r);
     const showOriginal= r.title_ko&&r.title_ko!==r.title&&r.title;
     return '<a href="'+esc(back)+'" class="detail-back" data-back="1">‹ 목록으로</a>'+
-      '<section class="detail-head"><div class="detail-tags"><span class="detail-tag">'+esc(category(r.kind))+'</span>'+
+      '<section class="detail-head">'+tagsFor(r,'detail')+'<div class="detail-tags"><span class="detail-tag">'+esc(category(r.kind))+'</span>'+
       (r.topic?'<span class="detail-tag">'+esc(r.topic)+'</span>':'')+(r.daily_brief?'<span class="detail-tag">12.29 편집 브리핑</span>':(r.curated?'<span class="detail-tag">초기 참고자료</span>':''))+'</div>'+
       '<h1 class="detail-title">'+esc(title)+'</h1>'+(showOriginal?'<p class="detail-original">'+esc(r.title)+'</p>':'')+
       '<div class="detail-meta"><span>'+esc(r.publisher||'발행처 미확인')+'</span><span>'+esc(niceDate(recordDay(r)))+'</span></div>'+ (r.date_note?'<p class="small-note">'+esc(r.date_note)+'</p>':'')+'</section>'+
-      '<div class="detail-section"><h2>핵심 내용</h2><p>'+esc(r.summary||'공개 원문에 근거한 한국어 요약이 아직 제공되지 않았습니다.')+'</p><div class="small-note" style="margin-top:12px">'+esc(provenance(r))+'</div></div>'+
+      '<div class="detail-section"><h2>핵심 내용</h2><p>'+esc(r.summary||'공개 원문에 근거한 한국어 요약이 아직 제공되지 않았습니다.')+'</p><div class="small-note" style="margin-top:12px">'+esc(provenance(r))+(r.taxonomy_status==='auto'?' · 주제 자동 분류':'')+'</div></div>'+
       (r.implication?'<div class="detail-section"><h2>주요 시사점</h2><p>'+esc(r.implication)+'</p></div>':'')+
       (r.stage?'<div class="detail-section"><h2>관련 단계</h2><p>'+esc(r.stage)+'</p></div>':'')+
       '<div class="detail-actions">'+link(r.url)+
@@ -224,7 +237,7 @@
     const history=(r.history||[]).map(x=>'<div class="history-row"><time>'+esc(niceDate(x.date))+'</time><span>'+esc(x.label)+'</span></div>').join('');
     return '<a href="#/regulations" class="detail-back">‹ 규제 목록으로</a>'+
       '<div class="detail-head"><div class="detail-tags"><span class="detail-tag">'+esc(r.jurisdiction)+'</span><span class="detail-tag verified">'+esc(r.status)+'</span></div>'+
-      '<h1 class="detail-title">'+esc(r.name)+'</h1><div class="detail-meta">검증: '+esc(niceDate(r.verified_at||state.reviewedAt))+' · '+esc(r.source||'공식 원문')+'</div></div>'+
+      tagsFor(r,'detail')+'<h1 class="detail-title">'+esc(r.name)+'</h1><div class="detail-meta">검증: '+esc(niceDate(r.verified_at||state.reviewedAt))+' · '+esc(r.source||'공식 원문')+'</div></div>'+
       '<div class="detail-section"><h2>적용 정보</h2><div class="detail-list">'+pairs.map(([a,b])=>'<div class="detail-pair"><b>'+esc(a)+'</b><span>'+esc(b||'확인 필요')+'</span></div>').join('')+'</div></div>'+
       '<div class="detail-section"><h2>주요 변경사항</h2><p>'+esc(r.changes||'')+'</p></div>'+
       (r.latest_note?'<div class="detail-section"><h2>확인 사항</h2><p>'+esc(r.latest_note)+'</p></div>':'')+
@@ -294,12 +307,13 @@
     if(b.hasAttribute('data-reg-mode')){state.regMode=b.dataset.regMode;state.visible=12;render();return;}
     if(b.hasAttribute('data-region')){state.region=b.dataset.region;render();return;}
     if(b.hasAttribute('data-search-kind')){state.search.kind=b.dataset.searchKind;state.visible=12;render();return;}
+    if(b.hasAttribute('data-search-pillar')){state.search.pillar=b.dataset.searchPillar;state.visible=12;render();return;}
     if(b.hasAttribute('data-load-more')){const y=window.scrollY;state.visible+=12;render();window.scrollTo(0,y);return;}
     if(b.hasAttribute('data-clear')){
       state.search.q='';state.visible=12;const input=$('#globalSearch');if(input)input.value='';renderSearchResultsOnly();input?.focus();return;
     }
     if(b.hasAttribute('data-reset')){
-      state.search={...state.search,kind:'all',period:'all',topic:'all',publisher:'all',from:'',to:''};
+      state.search={...state.search,kind:'all',pillar:'all',period:'all',topic:'all',publisher:'all',from:'',to:''};
       state.visible=12;render();return;
     }
     if(b.hasAttribute('data-bookmark')){
@@ -326,7 +340,7 @@
   },true);
   function renderSearchResultsOnly(){const area=$('#resultsArea');if(area)area.innerHTML=searchResults();}
   function exportResults(){
-    const fields=['date_kst','kind','topic','publisher','title_ko','title','summary','summary_type','url'];
+    const fields=['date_kst','kind','esg_pillars','esg_topics','topic','publisher','title_ko','title','summary','summary_type','url'];
     const rows=matchedSearch();
     const csv=[fields.join(','),...rows.map(r=>fields.map(k=>{
       let s=String(r[k]??'');
