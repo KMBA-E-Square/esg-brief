@@ -1,0 +1,120 @@
+/* KMBA E-SQUARE student-led editorial redesign, Korea University-inspired crimson. Not an official university logo. */
+:root{--ink:#2c2428;--muted:#746c70;--line:#eadfdf;--accent:#8b1538;--accent-soft:#f8e9ee;--canvas:#f9f7f5;--card:#fffefd;--blue:#68617c;--gold:#a27b50}
+body{background:var(--canvas);color:var(--ink);font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.page-shell{max-width:1250px;padding:0 32px}
+.topbar{height:89px;border-bottom:1px solid #eadfe0;position:relative}
+.topbar:before{content:'';position:absolute;left:0;bottom:-1px;width:94px;height:3px;background:var(--accent)}
+.brand{gap:13px}
+.brandmark{width:51px;height:52px;display:grid;place-items:center;border-radius:3px;background:var(--accent);color:#fff;font-family:Georgia,'Times New Roman',serif;font-size:27px;font-weight:700;letter-spacing:-.08em;padding-right:3px}
+.brandtext{font-size:14px;letter-spacing:.14em;color:#2b2126;font-weight:800;gap:5px}
+.brandtext-sub{font-size:10px;letter-spacing:.2em;color:var(--accent);font-weight:800}
+.topright{font-size:10px;letter-spacing:.12em;color:#82757a}
+.topright-dot,.small-dot{background:var(--accent)}
+.masthead{margin:20px 0 22px;min-height:305px;border-radius:6px;padding:52px 58px;background:linear-gradient(106deg,#5e112b 0%,#841637 55%,#a42b4b 100%);box-shadow:0 12px 28px rgba(75,19,38,.09)}
+.masthead:before{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.13);pointer-events:none;border-radius:6px}
+.masthead:after{content:'';height:4px;background:#d9bea0;position:absolute;left:58px;bottom:0;width:98px}
+.eyebrow{color:#f4cbd6;letter-spacing:.17em;font-size:10px}
+.eyebrow-line{background:#e7b6c2;width:35px}
+.masthead h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.045em;font-weight:700;font-size:clamp(44px,5.2vw,65px);margin:18px 0 15px;line-height:1.05}
+.masthead h1 span{color:#f6e4db}
+.masthead p{font-size:14px;color:#f6e5e7;line-height:1.9;max-width:680px}
+.masthead-meta{color:#e8c3ce;font-size:11px;margin-top:22px}
+.masthead-ornament{top:-88px;right:-100px;width:490px;height:490px;opacity:1}
+.masthead-ornament:before{content:'K';position:absolute;top:122px;left:145px;font:normal 330px/1 Georgia,'Times New Roman',serif;letter-spacing:-.1em;color:rgba(255,255,255,.075)}
+.ring{border-color:rgba(255,255,255,.21)}
+.r1{inset:22px}.r2{inset:67px}.r3{inset:112px}.r4{inset:157px}
+.ornament-dot{background:#edb8c6;top:118px;left:96px;width:10px;height:10px}
+.stats{gap:12px;margin-bottom:42px}
+.stat{background:#fffefd;border:1px solid var(--line);border-top:3px solid var(--accent);padding:20px 23px 19px;border-radius:5px;box-shadow:none;min-height:120px}
+.stat-caption{color:#8e717c;font-size:10px;letter-spacing:.13em}
+.stat strong{color:#521e34;font-family:Georgia,'Times New Roman',serif;font-size:31px;font-weight:700;line-height:1.3}
+.stat-note{color:#93858a}
+.section-kicker{color:var(--accent);letter-spacing:.18em}
+.section-heading h2,.source-intro h2,.operations-title h2{color:#33262d;letter-spacing:-.045em}
+.archive-actions{margin:9px 0 19px}
+.quick-day{background:#fff8f8;border:1px solid #ead4db;color:#8c2447;border-radius:5px;font-weight:700}
+.quick-day:hover{background:#faedf1}
+.quick-day.active{background:var(--accent);border-color:var(--accent);color:white}
+.archive-helper{color:#93858d}
+.tabs{border-bottom:1px solid #dfcdd3;gap:3px}
+.tab{color:#82757b;font-weight:700;padding:15px 17px}
+.tab.active,.tab.active span{color:var(--accent);border-color:var(--accent)}
+.tab:hover{color:#76203f}
+.filters{border:1px solid #e9dddf;border-radius:6px;background:#fffefd;padding:23px 24px;box-shadow:0 2px 10px rgba(52,30,37,.025)}
+.search-wrap{height:50px;background:#fff;border:1px solid #dfd4d8;border-radius:5px;color:#9d818c}
+.search-wrap:focus-within{border-color:#a54565;box-shadow:0 0 0 3px #f8e7ee}
+.search-wrap input{color:#3b2630;font-size:13px}
+.reset{background:#fbf8f8;border-color:#e9dee0;border-radius:5px;color:#7c6670}
+.filter-group label{color:#7e6771}
+.filter-group select,.tracker-filters select,.custom-dates input{border-color:#e1d7db;border-radius:5px;color:#51434a}
+.filter-group select:focus{border-color:#9e3356}
+.toggle-row{color:#74646b}.toggle-row input{accent-color:var(--accent)}
+.export-link{color:var(--accent)}
+.result-bar>span{color:#3b2730}.result-hint{color:#918189}
+.article{background:#fffefd;border:1px solid #eadfe1;border-radius:6px;box-shadow:none;padding:23px 24px 21px}
+.article:hover{border-color:#d8b4c2;box-shadow:0 8px 23px rgba(103,31,55,.065)}
+.article-title{color:#2d2027}.article-summary{color:#756e72}
+.article-meta{color:#96878d}.article-meta .source{color:#775268}
+.pill{background:#f7e7ed;color:#8e2445;border-radius:3px}
+.pill.regulation{background:#f2e6f2;color:#764578}
+.pill.research{background:#f7efdf;color:#8b673f}
+.topic-pill{background:#f6f2f1;color:#786b72}
+.stage-pill{background:#faf2e4;color:#99743d}
+.visit,.translate-link{border-radius:4px;border-color:#e2c9d3;font-weight:750}
+.visit{background:#fff7fa;color:var(--accent)}.visit:hover{background:#fbe9ef}
+.translate-link{background:#f7f4f6;color:#695a66;border-color:#e9dfe6}
+.translate-link:hover{background:#efe7ed}
+.save-btn{border-radius:4px;border-color:#e9dcdf}
+.save-btn.saved{background:#fbf1dd;color:#a37838}
+.article .summary-provenance{background:#f8edf1;color:#88526a;border-radius:3px}
+.article .summary-provenance.no-ai{background:#f4f1f1;color:#7f7779}
+.article .implication{border-left-color:#b66d8a;color:#694251}
+.article .related-news summary,.article .related-news a{color:#87425f}
+.pagination button{border-color:#e6d9de;border-radius:4px;color:#715663}
+.pagination button.active{background:var(--accent);border-color:var(--accent)}
+.tracker{background:#fcf9fa;border-color:#e8dce1;border-radius:6px}
+.tracker-head h3{color:#34252c}.tracker-head p,.tracker-note{color:#7b6f76}
+.reviewed{background:#f7e6ec;color:#8d3d58}
+.reg-card{background:#fffefd;border-color:#e8dce1;border-radius:5px}
+.reg-jurisdiction{background:#f4edf0;color:#87445e}
+.reg-status.effective{background:#edf4ee;color:#567357}
+.reg-status.roadmap{background:#f9efdf;color:#8e652f}
+.reg-status.scheduled{background:#f1eef7;color:#6e5987}
+.reg-details strong{color:#493c42}.reg-changes{background:#faf6f5;color:#6c6266;border-radius:4px}
+.reg-history{border-color:#efe5e8}.reg-history time{color:#82415b}
+.reg-footer{border-color:#efe5e7}
+.research-tools{border-color:#e8dce1;border-radius:6px}
+.group-chip{border-color:#e3d7db;color:#785864}
+.group-chip.selected{background:var(--accent);border-color:var(--accent)}
+.operations{border-color:#e8dce0}
+.health-box{border-color:#e6dade;border-radius:5px;background:#fffefd}
+.health-box strong{color:#6e2440}
+.source-hub{border-color:#e5d9dd}
+.source-group{border-color:#e9dfe2;border-radius:5px}
+.source-group h3{color:#4e2939}
+.source-links a{background:#fcf8f9;border-color:#e9dae0;border-radius:4px;color:#765565}
+.source-links a:hover{border-color:#c987a3;color:var(--accent)}
+footer{border-color:#e6dce0;color:#877c80}footer strong{color:var(--accent)}
+@media(max-width:860px){
+.page-shell{padding:0 20px}.masthead{padding:44px 35px}.masthead:after{left:35px}
+.masthead-ornament{right:-240px}.stats{gap:9px}
+}
+@media(max-width:560px){
+.page-shell{padding:0 15px}.topbar{height:75px}
+.brandmark{width:43px;height:44px;font-size:23px}
+.brandtext{font-size:11px;letter-spacing:.12em}
+.brandtext-sub{font-size:9px;letter-spacing:.13em}
+.topright{font-size:0}.topright-dot{width:7px;height:7px}
+.masthead{min-height:256px;padding:30px 23px;border-radius:5px;margin:12px 0 13px}
+.masthead:after{left:23px;width:70px}
+.masthead h1{font-size:43px;line-height:1.05;margin:18px 0 12px}
+.masthead p{font-size:12px;line-height:1.65}.masthead-meta{font-size:10px;gap:7px}
+.masthead-ornament{right:-310px;opacity:.55}
+.stat{min-height:105px;padding:16px 14px;border-top-width:2px}
+.stat strong{font-size:25px}.stat-caption{font-size:9px}
+.tabs{margin:0 -15px;padding:0 15px;background:var(--canvas)}
+.tab.active{border-color:var(--accent)}
+.filters{padding:14px;border-radius:5px}.search-wrap{height:45px}
+.article{padding:17px 15px;border-radius:5px}.article-title{font-size:15px}
+.source-group{border-radius:5px}.tracker{border-radius:5px}
+}
