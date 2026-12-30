@@ -1,0 +1,16 @@
+{
+  "updated_at": "2026-12-31T05:36:43+09:00",
+  "target_date_kst": "2026-12-30",
+  "collection_state": "일부 출처 오류",
+  "feed_success": 32,
+  "feed_total": 34,
+  "new_records": 120,
+  "total_records": 133,
+  "ai_summaries_this_run": 0,
+  "ai_enabled": false,
+  "errors": [
+    "U.S. Department of Labor: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Adol.gov+%28%22worker+",
+    "인권·노동 ESG: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22human+rights+due+dilig"
+  ],
+  "notes": "검색 피드는 원문 발행시각과 무관하게 검색 노출이 늦을 수 있습니다."
+}
