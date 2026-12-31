@@ -83,6 +83,65 @@
       ],
       "daily_brief": false,
       "source_group": "국제기구·연구기관"
+    },
+    {
+      "id": "verified-20261123-unfccc-cop31",
+      "date": "2026-11-23",
+      "publisher": "UNFCCC",
+      "title": "COP31 delivers important progress across negotiations and Action Agenda, but fails to agree Presidency-Led Decision",
+      "title_ko": "UNFCCC, COP31 공정전환·전기화 진전 발표…포괄적 결정문 합의는 불발",
+      "url": "https://unfccc.int/news/cop31-delivers-important-progress-across-negotiations-and-action-agenda-advancing-implementation-but",
+      "summary": "UNFCCC는 COP31에서 공정전환과 전기화, 개발도상국 기후기술 지원 등 일부 협상과 실행 의제에 진전이 있었지만 의장국 주도 포괄적 결정문에는 합의하지 못했다고 밝혔다. 국가별 기후공약 이행과 투명성 보고를 강화하는 논의는 계속 이어진다.",
+      "implication": "기업은 국제 기후협상의 최종 합의와 개별 실행 이니셔티브를 구분하고, 전력 전환·공급망 전기화 관련 협력 방향을 점검할 수 있다.",
+      "esg_pillars": [
+        "E",
+        "S"
+      ],
+      "esg_topics": [
+        "기후·탄소",
+        "에너지",
+        "인권·노동"
+      ],
+      "date_kst": "2026-11-23",
+      "kind": "regulation",
+      "policy_category": "international",
+      "source_group": "국제기구",
+      "curated": true,
+      "review_status": "approved",
+      "source_checked": true,
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "verified_at": "2026-12-31",
+      "daily_brief": false
+    },
+    {
+      "id": "verified-20261118-ilo-decent-work",
+      "date": "2026-11-18",
+      "publisher": "ILO",
+      "title": "Decision concerning the draft global road map on the transition to formality for decent work, 2027–32",
+      "title_ko": "ILO, 2027~2032년 양질의 일자리·공식 고용 전환 로드맵 지지",
+      "url": "https://www.ilo.org/resource/record-decisions/gb/gb358/decision-concerning-draft-global-road-map-transition-formality-decent-work",
+      "summary": "ILO 이사회는 비공식 경제의 노동자를 공식 고용과 양질의 일자리로 전환하기 위한 2027~2032년 글로벌 로드맵 초안을 지지했다. 이행 과정에서 정책 조율·재정적 영향을 고려하고 중간점검 및 독립평가를 실시하도록 요청했다.",
+      "implication": "인권·노동 실사와 공급망 고용 조건 관리에서 국제 노동정책의 중장기 방향을 참고할 수 있다. 기업에 즉시 직접 적용되는 법률은 아니다.",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "인권·노동",
+        "인적자본",
+        "공급망"
+      ],
+      "date_kst": "2026-11-18",
+      "kind": "regulation",
+      "policy_category": "international",
+      "source_group": "국제기구",
+      "curated": true,
+      "review_status": "approved",
+      "source_checked": true,
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "verified_at": "2026-12-31",
+      "daily_brief": false
     }
   ]
 }
