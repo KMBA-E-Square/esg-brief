@@ -44,6 +44,11 @@
       ],
       "esg_topics": [
         "공시·기준"
+      ],
+      "related_articles": [
+        "seed-esrs-20260921",
+        "seed-eu-20260703",
+        "seed-efrag-20251203"
       ]
     },
     {
@@ -76,6 +81,9 @@
       ],
       "esg_topics": [
         "공시·기준"
+      ],
+      "related_articles": [
+        "seed-fsc-20260708"
       ]
     },
     {
@@ -316,6 +324,9 @@
       "esg_topics": [
         "공시·기준",
         "공급망"
+      ],
+      "related_articles": [
+        "review-2026-eu-omnibus-i"
       ]
     },
     {
@@ -349,6 +360,9 @@
       "esg_topics": [
         "생물다양성",
         "공급망"
+      ],
+      "related_articles": [
+        "review-2026-uk-deforestation-plan"
       ]
     },
     {
@@ -391,6 +405,9 @@
         "자원순환",
         "공급망",
         "환경 일반"
+      ],
+      "related_articles": [
+        "review-2026-european-commission-20260811"
       ]
     }
   ]

@@ -17,7 +17,8 @@
       "verified_at": "2026-12-29",
       "summary_type": "curated",
       "summary_basis": "manually_checked",
-      "issue_group": "seed-esrs-20260921"
+      "issue_group": "seed-esrs-20260921",
+      "implication": "EU에 공시 의무가 있는 법인을 둔 기업은 2027 회계연도 자료 수집 전에 개정 항목과 기존 데이터의 차이를 정리하고, 2026 회계연도 경과규정 적용 여부를 정해야 한다."
     },
     {
       "id": "review-2026-bcg-climate-ops",
