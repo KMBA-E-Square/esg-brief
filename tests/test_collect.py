@@ -14,6 +14,12 @@ class FeedTests(unittest.TestCase):
  def test_morning_cutoff_kst(self):
   self.assertEqual(collect.morning_cutoff(datetime(2026,12,31,6,5,tzinfo=collect.KST)).isoformat(),'2026-12-31T06:00:00+09:00')
   self.assertEqual(collect.morning_cutoff(datetime(2026,12,31,5,59,tzinfo=collect.KST)).isoformat(),'2026-12-30T06:00:00+09:00')
+ def test_unknown_rss_pubdate_is_not_assigned_to_morning_edition(self):
+  rss=b'<rss><channel><item><title>Climate update</title><link>https://example.org/news</link></item></channel></rss>'
+  resp=Mock(status_code=200,content=rss);resp.raise_for_status=Mock()
+  session=Mock();session.get.return_value=resp
+  feed={'query':'ESG','publisher':'example','kind':'news'}
+  self.assertEqual(collect.discover(feed,session,datetime(2026,12,31,6,tzinfo=collect.KST)),[])
  def test_url_safe(self):
   self.assertEqual(collect.safe_url('javascript:alert(1)'),'')
   self.assertEqual(collect.safe_url('https://a.test/x?utm_source=x&y=2'),'https://a.test/x?y=2')

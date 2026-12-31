@@ -45,6 +45,17 @@ def build(out=None, demo=False, root=ROOT):
     public_meta=dict(status)
     public_meta.update(review_stats)
     public_meta['total_records']=len(records)
+    # RSS discovery never implies approval: distinguish visible and pending per 06:00 date.
+    target=status.get('target_date_kst') or ''
+    accepted_ids={str(r.get('id')) for r in records}
+    public_meta['daily_verified_count_for_target']=sum(
+      r.get('kind')=='news' and r.get('daily_brief') is True
+      and (r.get('date_kst') or r.get('date'))==target for r in records
+    )
+    public_meta['daily_unreviewed_count_for_target']=sum(
+      r.get('kind')=='news' and (r.get('date_kst') or r.get('date'))==target
+      and str(r.get('id')) not in accepted_ids for r in raw_records
+    )
     payload={'meta':public_meta,'articles':records}
     (out/'data'/'catalog.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     shutil.copyfile(root/'data'/'regulations.json',out/'data'/'regulations.json')

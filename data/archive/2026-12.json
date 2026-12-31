@@ -3530,7 +3530,7 @@
         "인적자본",
         "지역사회"
       ],
-      "date_note": "원문 현지 발행일 12월 30일 · 한국시간 12월 31일 03:16 수집피드 게시 기준",
+      "date_note": "세계은행 공식 발표일 12월 22일 · ESG News 보도일 12월 30일",
       "curated": true,
       "source_checked": true,
       "review_status": "approved",
@@ -3538,7 +3538,8 @@
       "summary_type": "curated",
       "summary_basis": "source_checked",
       "daily_brief": true,
-      "briefing_cutoff_kst": "2026-12-31T06:00:00+09:00"
+      "briefing_cutoff_kst": "2026-12-31T06:00:00+09:00",
+      "event_date": "2026-12-22"
     },
     {
       "id": "verified-20261231-papua-lng",
@@ -3567,7 +3568,8 @@
       "summary_type": "curated",
       "summary_basis": "source_checked",
       "daily_brief": true,
-      "briefing_cutoff_kst": "2026-12-31T06:00:00+09:00"
+      "briefing_cutoff_kst": "2026-12-31T06:00:00+09:00",
+      "event_date": "2026-12-17"
     },
     {
       "id": "verified-20261210-un-water",

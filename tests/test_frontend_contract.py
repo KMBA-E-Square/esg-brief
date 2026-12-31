@@ -52,9 +52,20 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn('id="reportYear"', self.app)
         self.assertIn("consultingFirm:'all', reportYear:'all'", self.app)
 
+    def test_role_before_articles_and_share_only_in_detail(self):
+        home=self.app.split('function homePage(){',1)[1].split('function availableBriefDates(){',1)[0]
+        daily=self.app.split('function dailyPage(day){',1)[1].split('const weekStart=',1)[0]
+        self.assertIn('return roleControls(rows)+',home)
+        self.assertIn('roleControls(rows)+',daily)
+        self.assertNotIn('shareBriefButton(',home)
+        self.assertNotIn('shareBriefButton(',daily)
+        self.assertIn('data-share-article',self.app)
+        self.assertIn('daily_unreviewed_count_for_target',self.app)
+        self.assertIn('const today=briefingDate()',self.app)
+
     def test_mobile_uses_versioned_assets(self):
-        self.assertIn('style.css?v=7.2', self.html)
-        self.assertIn('app.js?v=7.2', self.html)
+        self.assertIn('style.css?v=7.3', self.html)
+        self.assertIn('app.js?v=7.3', self.html)
 
 if __name__ == '__main__':
     unittest.main()

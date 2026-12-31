@@ -120,9 +120,9 @@ def discover(config, session, now, cutoff=None):
         url = safe_url(e.findtext('link') or '')
         if not url: continue
         published_at, date_kst, original_ts = parse_pubdate(e.findtext('pubDate'))
-        if published_at:
-            published=datetime.fromisoformat(published_at)
-            if published < earliest or published > latest: continue
+        if not published_at: continue  # Undated RSS items cannot be assigned to a 06:00 KST edition.
+        published=datetime.fromisoformat(published_at)
+        if published < earliest or published > latest: continue
         # A feed's own publisher may differ from the company cited by a search query.
         publisher = (source or config['publisher']) if config['kind']=='news' else config['publisher']
         out.append({

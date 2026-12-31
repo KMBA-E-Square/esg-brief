@@ -55,7 +55,27 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           MAX_AI_SUMMARIES: '10'
           DISCOVERY_LOOKBACK_DAYS: '4'
+          REQUEST_GAP_SECONDS: '1.1'
         run: python scripts/collect.py
+      - name: Record morning publication gate and pending review counts
+        if: steps.collector.outcome == 'success'
+        run: |
+          python - <<'PYTHONSCRIPT'
+          import json, os
+          from pathlib import Path
+          s=json.loads(Path('data/collection_status.json').read_text(encoding='utf-8'))
+          lines=[
+            '### ESG 오전 6시 수집 및 공개 검수',
+            f"- 대상일: {s.get('target_date_kst','미확인')} (KST 오전 6시 이전 발표 자료)",
+            f"- 원시자료 발견: {s.get('new_records',0)}건 (공개 기사 건수와 다름)",
+            f"- 확인된 출처: {s.get('feed_success',0)}/{s.get('feed_total',0)}",
+            '- 검수되지 않은 기사와 요약 없는 자료는 공개하지 않습니다.',
+          ]
+          if not s.get('ai_enabled'):
+            lines.append('- AI 한국어 초안 생성: 비활성 또는 API 키 미설정. 자동 게시 보장 불가.')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+            f.write('\n'.join(lines)+'\n')
+          PYTHONSCRIPT
       - name: Warn operator if collection failed
         if: steps.collector.outcome == 'failure'
         run: |

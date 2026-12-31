@@ -70,7 +70,7 @@
     return '<section class="role-picker" aria-label="관심 직무 다중 선택">'+
       '<details class="role-multi" id="roleMulti"><summary class="role-summary"><span class="role-summary-label">관심 직무</span>'+
       '<span class="role-summary-value">'+esc(title)+'</span><span class="role-summary-caret" aria-hidden="true">⌄</span></summary>'+
-      '<p class="role-hint">고른 직무와 관련된 기사를 위에 먼저 보여드립니다.</p><div class="role-options" role="group" aria-label="관심 직무 목록">'+
+      '<p class="role-hint">고른 직무와 관련된 기사를 먼저 보여드립니다.</p><div class="role-options" role="group" aria-label="관심 직무 목록">'+
       roles.roles.filter(r=>r.id!=='all').map(item=>
       '<label class="role-option'+(selected.includes(item.id)?' selected':'')+'"><input type="checkbox" data-interest-role="'+esc(item.id)+'" '+
       (selected.includes(item.id)?'checked':'')+'><span>'+esc(item.label)+'</span></label>').join('')+
@@ -103,14 +103,20 @@
     const lastDay=eligible.length?recordDay(eligible[0]):'';
     const rows=lastDay?eligible.filter(r=>recordDay(r)===lastDay):[];
     const ranked=roleRank(rows);
-    const note=!lastDay?'':lastDay===latestAllowed?'':'<p class="brief-context">오늘 브리핑은 아직 올라오지 않아 '+esc(niceDate(lastDay))+' 브리핑을 보여드립니다.</p>';
+    const note=!lastDay?'':lastDay===latestAllowed?'':'<p class="brief-context">'+esc(niceDate(latestAllowed))+' 기준 새로 검수된 기사 없음 · '+esc(niceDate(lastDay))+' 최근 브리핑을 보여드립니다.</p>';
+    const morning=state.meta.target_date_kst===latestAllowed;
+    const morningMessage=morning
+      ?'<span class="morning-state">● '+esc(niceDate(latestAllowed))+' 오전 6시 자료 수집 기록 확인 · 검수 완료 '+Number(state.meta.daily_verified_count_for_target||0)+'건 · 검수 대기 '+Number(state.meta.daily_unreviewed_count_for_target||0)+'건</span>'
+      :'<span class="morning-state pending">○ '+esc(niceDate(latestAllowed))+' 오전 6시 수집 기록 미확인 · 신규 기사는 검수 후 공개</span>';
+    const heading=lastDay&&lastDay!==latestAllowed?niceDate(lastDay)+' 최근 ESG 브리핑':niceDate(lastDay||latestAllowed)+' ESG 브리핑';
     const daily=rows.length?'<div class="cards">'+ranked.slice(0,7).map((r,i)=>articleCard(r,i,{showRole:true})).join('')+'</div>'+
       (rows.length>7?'<a href="#/daily/'+esc(lastDay)+'" class="view-all">이 날짜 전체 '+rows.length+'건 보기 ›</a>':''):
       empty('아직 등록된 일일 브리핑이 없습니다','새 브리핑이 올라오면 이곳에 표시됩니다.');
-    return '<div class="section-heading"><h2>'+esc(niceDate(lastDay||latestAllowed))+' ESG 브리핑</h2>'+
-      '<span class="section-actions"><span class="count">'+rows.length+'건</span>'+
-      (lastDay?shareBriefButton(lastDay):'')+'</span></div>'+
-      '<p class="morning-byline">매일 오전 6시 기준 · 운영진 확인 후 게시</p>'+note+daily+(rows.length?roleControls(rows):'')+
+    return roleControls(rows)+
+      '<div class="section-heading"><h2>'+esc(heading)+'</h2>'+
+      '<span class="section-actions"><span class="count">'+rows.length+'건</span></span></div>'+
+      '<p class="morning-byline">매일 오전 6시(KST) 발행 기준 · 검수된 한국어 요약만 게시</p>'+
+      morningMessage+note+daily+
       '<a class="archive-jump" href="#/briefings"><span><strong>날짜별 브리핑</strong><small>다른 날의 주요 이슈 보기</small></span><b aria-hidden="true">›</b></a>';
   }
   function availableBriefDates(){
@@ -138,9 +144,10 @@
     const intro=manual?'<p class="small-note">운영진이 확인한 자료만 게시합니다. 해외 자료는 현지 발행일과 브리핑 날짜가 다를 수 있습니다.</p>':'';
     return '<a class="detail-back" href="#/briefings">‹ 날짜별 브리핑</a>'+
       sectionTitle('DAILY BRIEF',niceDate(day)+' 브리핑')+
-      '<div class="toolbar"><span class="count">'+rows.length+'건</span><div class="section-actions">'+(rows.length?shareBriefButton(day):'')+'</div></div>'+
-      (rows.length?'<div class="cards">'+ranked.map((r,i)=>articleCard(r,i,{showRole:true})).join('')+'</div>':empty('이 날짜의 브리핑은 없습니다','다른 날짜를 선택해 주세요.'))+
-      (rows.length?roleControls(rows):'')+intro;
+      roleControls(rows)+
+      '<div class="toolbar"><span class="count">'+rows.length+'건</span></div>'+
+      (rows.length?'<div class="cards">'+ranked.map((r,i)=>articleCard(r,i,{showRole:true})).join('')+'</div>':empty('이 날짜에 검수된 브리핑이 없습니다','새 자료가 수집되어도 검수 승인 전에는 목록에 표시되지 않습니다.'))+
+      intro;
   }
   const weekStart=day=>{
     const d=new Date(day+'T00:00:00Z');
@@ -155,10 +162,10 @@
   const weekNames=['월','화','수','목','금','토','일'];
   function newsPage(){
     const firstDay='2026-12-29';
-    const today=kstDate();
+    const today=briefingDate();
     const all=sorted(state.articles.filter(r=>r.kind==='news'&&/^\d{4}-\d{2}-\d{2}$/.test(recordDay(r))&&recordDay(r)>=firstDay&&recordDay(r)<=today));
-    const mostRecent=all[0]?recordDay(all[0]):briefingDate();
-    if(!state.newsDay||state.newsDay<firstDay||state.newsDay>today)state.newsDay=mostRecent;
+    const currentBrief=briefingDate();
+    if(!state.newsDay||state.newsDay<firstDay||state.newsDay>today)state.newsDay=currentBrief;
     const day=state.newsDay;
     const rows=all.filter(r=>recordDay(r)===day);
     const anchor=state.newsWeekAnchor||weekStart(day);
@@ -174,12 +181,12 @@
     const navigator='<div class="news-date-nav"><button type="button" data-week-shift="-7" aria-label="지난주 보기"'+(anchor<=firstWeek?' disabled':'')+'>‹</button>'+
       '<span>'+esc(niceDate(anchor))+' ~ '+esc(niceDate(shiftDay(anchor,6)))+'</span>'+
       '<button type="button" data-week-shift="7" aria-label="다음주 보기"'+(anchor>=currentWeek?' disabled':'')+'>›</button></div>';
-    return sectionTitle('NEWS','ESG 뉴스','매일 오전 6시까지 확인한 국내외 소식')+navigator+
+    return sectionTitle('NEWS','ESG 뉴스','매일 오전 6시(KST)까지 발행된 기사 가운데 원문·요약을 검수한 소식')+navigator+
       '<div class="news-calendar" aria-label="요일과 날짜 선택">'+dates+'</div>'+
       '<label class="news-direct-date">날짜 직접 선택 <input type="date" id="newsDatePicker" value="'+esc(day)+
       '" min="'+firstDay+'" max="'+esc(today)+'"></label>'+
       '<div class="toolbar"><strong class="news-day-title">'+esc(niceDate(day))+' · '+rows.length+'건</strong></div>'+
-      (rows.length?shortList(rows):empty('선택한 날짜에 등록된 뉴스가 없습니다','점 표시가 있는 날짜를 선택하거나 다른 주를 살펴보세요.'));
+      (rows.length?shortList(rows):empty('이 날짜에 검수된 뉴스가 없습니다','자료를 수집했더라도 원문 확인·한국어 요약 검수를 마쳐야 공개됩니다. 다른 날짜도 살펴보세요.'));
   }
   const policyClass=r=>{
     if(r.policy_category)return r.policy_category;
@@ -342,7 +349,7 @@
     return '<a href="'+esc(back)+'" class="detail-back" data-back="1">‹ 목록으로</a>'+
       '<section class="detail-head">'+tagsFor(r,'detail')+'<div class="detail-tags"><span class="detail-tag">'+esc(category(r.kind))+'</span></div>'+
       '<h1 class="detail-title">'+esc(title)+'</h1>'+(showOriginal?'<p class="detail-original">'+esc(r.title)+'</p>':'')+
-      '<div class="detail-meta"><span>'+esc(r.publisher||'발행처 미확인')+'</span><span>'+esc(niceDate(recordDay(r)))+'</span></div>'+ (dateNote(r)?'<p class="small-note">'+esc(dateNote(r))+'</p>':'')+'</section>'+
+      '<div class="detail-meta"><span>'+esc(r.publisher||'발행처 미확인')+'</span><span>브리핑 기준일 '+esc(niceDate(recordDay(r)))+'</span>'+(r.event_date?'<span>사건·공식 발표일 '+esc(niceDate(r.event_date))+'</span>':'')+'</div>'+ (dateNote(r)?'<p class="small-note">'+esc(dateNote(r))+'</p>':'')+'</section>'+
       '<div class="detail-section"><h2>핵심 내용</h2><p>'+esc(r.summary||'한국어 요약을 준비하고 있습니다.')+'</p><div class="small-note" style="margin-top:12px">'+esc(provenance(r))+'</div></div>'+
       (r.implication?'<div class="detail-section"><h2>주요 시사점</h2><p>'+esc(r.implication)+'</p></div>':'')+
       (r.stage?'<div class="detail-section"><h2>관련 단계</h2><p>'+esc(r.stage)+'</p></div>':'')+
