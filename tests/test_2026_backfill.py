@@ -23,11 +23,12 @@ class BackfillTests(unittest.TestCase):
   self.assertGreaterEqual(len(research),12)
   self.assertIn('2026-01',months)
   self.assertIn('2026-12',months)
+  self.assertEqual(months,{f'2026-{m:02d}' for m in range(1,13)})
   self.assertTrue(all(r.get('daily_brief') is not True for r in research))
 
  def test_regulation_sources_have_status_review(self):
   doc=json.loads((ROOT/'data/regulations.json').read_text(encoding='utf-8'))
-  self.assertGreaterEqual(len(doc['regulations']),9)
+  self.assertGreaterEqual(len(doc['regulations']),10)
   self.assertTrue(all(r.get('source') and r.get('status') and r.get('official_url') for r in doc['regulations']))
 
 if __name__=='__main__':unittest.main()
