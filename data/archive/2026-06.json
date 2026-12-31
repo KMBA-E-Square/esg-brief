@@ -1,0 +1,61 @@
+{
+  "month": "2026-06",
+  "articles": [
+    {
+      "id": "review-2026-uk-deforestation-plan",
+      "kind": "regulation",
+      "publisher": "UK DEFRA",
+      "title": "UK government proposes deforestation due diligence measures",
+      "title_ko": "영국, 산림훼손 연계 상품 공급망 실사 규제 추진 발표",
+      "date": "2026-06-23",
+      "date_kst": "2026-06-23",
+      "published_at": "2026-06-23T12:00:00+09:00",
+      "url": "https://www.gov.uk/government/news/government-steps-up-action-to-tackle-illegal-deforestation",
+      "summary": "영국 정부는 대두·팜유·코코아 등 상품의 불법 산림훼손 연계를 줄이기 위한 공급망 실사 규정 도입을 추진한다고 발표했다. 잉글랜드·스코틀랜드·웨일스의 세부 의무화는 협의·입법을 거쳐야 하며 발표 자체가 시행 확정은 아니다.",
+      "implication": "영국 대상 농산물·소비재 공급망에 대해 원산지 추적과 규제 협의 현황을 함께 점검할 필요가 있다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "생물다양성",
+        "공급망"
+      ],
+      "daily_brief": false,
+      "stage": "공식 정책·규정 발표 (법적 단계는 원문 참조)"
+    },
+    {
+      "id": "review-2026-iea-hydrogen",
+      "kind": "research",
+      "publisher": "IEA",
+      "title": "Global Hydrogen Review 2026",
+      "title_ko": "IEA, 저탄소 수소 생산·공급망 현황 분석",
+      "date": "2026-06-18",
+      "date_kst": "2026-06-18",
+      "published_at": "2026-06-18T12:00:00+09:00",
+      "url": "https://www.iea.org/reports/global-hydrogen-review-2026",
+      "summary": "IEA는 수소의 생산·수요, 인프라, 투자·정책 및 무역 현황을 평가하고 저배출 수소 비용 수용성과 2030년 시장 확대 가능성을 검토한다. 아프리카 수소 기반 제품 공급망의 기회와 과제도 다룬다.",
+      "implication": "수소 공급 계약은 정책 인센티브뿐 아니라 프로젝트 가동 가능성과 인프라·비용을 검토해야 한다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지",
+        "공급망"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
+    }
+  ]
+}

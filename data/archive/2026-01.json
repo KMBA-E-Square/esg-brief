@@ -1,0 +1,33 @@
+{
+  "month": "2026-01",
+  "articles": [
+    {
+      "id": "review-2026-wef-global-risks",
+      "kind": "research",
+      "publisher": "World Economic Forum",
+      "title": "The Global Risks Report 2026",
+      "title_ko": "WEF, 2026 글로벌 리스크 보고서 발표",
+      "date": "2026-01-14",
+      "date_kst": "2026-01-14",
+      "published_at": "2026-01-14T12:00:00+09:00",
+      "url": "https://www.weforum.org/publications/global-risks-report-2026",
+      "summary": "WEF는 1,300명 이상 전문가 인식을 바탕으로 2026년 당면 위험과 2028년·2036년까지의 위험 전망을 비교했다. 지정학·경제 갈등, 극단적 기상, 사회적 양극화와 허위정보를 서로 연관된 위험으로 다룬다.",
+      "implication": "경영전략과 공급망·조직 위험을 한 영역의 ESG 이슈로만 보지 않고 교차 위험으로 검토할 필요가 있다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "ESG"
+      ],
+      "esg_topics": [
+        "주요 동향",
+        "거버넌스"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
+    }
+  ]
+}

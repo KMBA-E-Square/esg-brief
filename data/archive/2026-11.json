@@ -1,0 +1,88 @@
+{
+  "month": "2026-11",
+  "articles": [
+    {
+      "id": "review-2026-iea-efficiency",
+      "kind": "research",
+      "publisher": "IEA",
+      "title": "Energy Efficiency 2026",
+      "title_ko": "IEA, 에너지 효율화 동향과 산업별 정책 분석",
+      "date": "2026-11-23",
+      "date_kst": "2026-11-23",
+      "published_at": "2026-11-23T12:00:00+09:00",
+      "url": "https://www.iea.org/reports/energy-efficiency-2026",
+      "summary": "IEA는 세계 에너지 효율 향상, 에너지 원단위, 투자·고용 및 주요 정책을 평가한다. 산업·건물·운송 부문별 전기화와 효율 개선이 에너지 비용과 소비에 미치는 영향을 살핀다.",
+      "implication": "생산·시설 부서는 배출 감축과 에너지 비용 절감의 공통 수단으로 효율 투자 우선순위를 평가할 수 있다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지",
+        "기후·탄소"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
+    },
+    {
+      "id": "review-2026-iea-weo",
+      "kind": "research",
+      "publisher": "IEA",
+      "title": "World Energy Outlook 2026",
+      "title_ko": "IEA, 세계 에너지 전망 2026 발표",
+      "date": "2026-11-19",
+      "date_kst": "2026-11-19",
+      "published_at": "2026-11-19T12:00:00+09:00",
+      "url": "https://www.iea.org/reports/world-energy-outlook-2026",
+      "summary": "IEA는 최신 에너지 데이터와 시나리오 모형을 사용해 연료별·지역별 에너지 전환, 공급안보, 비용 및 배출 경로를 비교한다. 중동 지역 공급 차질 등 에너지 시장의 불확실성이 의사결정에 미치는 영향을 반영했다.",
+      "implication": "경영진은 단일 예측치가 아닌 시나리오별 가격·수급·탄소 위험을 검토할 필요가 있다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지",
+        "기후·탄소"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
+    },
+    {
+      "id": "review-2026-iea-renewables",
+      "kind": "research",
+      "publisher": "IEA",
+      "title": "Renewables 2026",
+      "title_ko": "IEA, 2031년까지의 재생에너지 시장 전망 발표",
+      "date": "2026-11-06",
+      "date_kst": "2026-11-06",
+      "published_at": "2026-11-06T12:00:00+09:00",
+      "url": "https://www.iea.org/reports/renewables-2026",
+      "summary": "IEA는 태양광·풍력·수력·지열·바이오에너지 등 주요 재생에너지의 2031년까지 보급 전망과 정책·시장 변화를 분석한다. 기술별 제조업 여건과 투자·에너지 안보의 영향을 함께 검토한다.",
+      "implication": "재생에너지 투자와 조달 계획은 기술별 정책 위험과 설치·제조 여건 차이를 함께 고려해야 한다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
+    }
+  ]
+}

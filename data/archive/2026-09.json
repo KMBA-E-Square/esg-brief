@@ -18,6 +18,34 @@
       "summary_type": "curated",
       "summary_basis": "manually_checked",
       "issue_group": "seed-esrs-20260921"
+    },
+    {
+      "id": "review-2026-bcg-climate-ops",
+      "kind": "research",
+      "publisher": "BCG",
+      "title": "Six Lessons from Six Years of Climate Action at BCG",
+      "title_ko": "BCG, 탄소감축과 사업 성장을 병행한 운영 사례 분석",
+      "date": "2026-09-14",
+      "date_kst": "2026-09-14",
+      "published_at": "2026-09-14T12:00:00+09:00",
+      "url": "https://www.bcg.com/publications/2026/how-bcg-cut-emissions-while-growing-revenue",
+      "summary": "BCG는 자사 탄소감축 실행 과정에서 책임체계, 탄소예산, 출장 배출량 관리, 전력 조달과 공급망 협업 등 운영상 교훈을 제시했다. 회사는 2018년 대비 절대 배출량을 3분의 1 이상 줄이면서 매출은 거의 두 배로 늘었다고 발표했다.",
+      "implication": "기업 탄소목표를 조직별 책임·예산·운영지표에 반영하는 실제 실행 사례로 참고할 수 있다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "기후·탄소",
+        "지속가능경영"
+      ],
+      "daily_brief": false,
+      "source_group": "컨설팅"
     }
   ]
 }

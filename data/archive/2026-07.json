@@ -2,6 +2,34 @@
   "month": "2026-07",
   "articles": [
     {
+      "id": "review-2026-iea-minerals",
+      "kind": "research",
+      "publisher": "IEA",
+      "title": "Global Critical Minerals Outlook 2026",
+      "title_ko": "IEA, 2026 핵심광물 시장·공급망 리스크 전망",
+      "date": "2026-07-16",
+      "date_kst": "2026-07-16",
+      "published_at": "2026-07-16T12:00:00+09:00",
+      "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2026",
+      "summary": "IEA는 핵심광물의 수급, 투자, 기술 트렌드와 공급망 안보를 분석한다. 에너지 전환뿐 아니라 첨단제조·AI 등 분야에서 광물의 전략적 중요성과 공급 다변화 정책을 함께 검토한다.",
+      "implication": "구매·공급망 조직은 핵심광물의 공급처 편중과 정제·가공 병목을 별도 위험으로 관리해야 한다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "핵심광물",
+        "공급망"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
+    },
+    {
       "id": "seed-fsc-20260708",
       "kind": "regulation",
       "title": "지속가능성(ESG) 공시 제도화 방안 최종안 발표",
@@ -18,6 +46,34 @@
       "summary_type": "curated",
       "summary_basis": "manually_checked",
       "issue_group": "seed-fsc-20260708"
+    },
+    {
+      "id": "review-2026-oecd-employment",
+      "kind": "research",
+      "publisher": "OECD",
+      "title": "OECD Employment Outlook 2026",
+      "title_ko": "OECD, 고용 격차와 노동시장·인적자본 전망 분석",
+      "date": "2026-07-07",
+      "date_kst": "2026-07-07",
+      "published_at": "2026-07-07T12:00:00+09:00",
+      "url": "https://www.oecd.org/en/publications/oecd-employment-outlook-2026_7e710f54-en.html",
+      "summary": "OECD는 지역별 고용·소득 격차와 임금 회복, AI 및 무역 변화가 노동시장에 미치는 영향을 다룬다. 기술·훈련, 직무전환 및 경쟁금지 약정이 노동 이동성과 기회에 미치는 영향도 살펴본다.",
+      "implication": "인사·조직 분야에서는 고용의 질과 역량전환, 지역별 채용 기회 차이를 지속가능경영의 사회적 이슈로 살펴볼 수 있다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "인권·노동",
+        "인적자본"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
     },
     {
       "id": "seed-eu-20260703",

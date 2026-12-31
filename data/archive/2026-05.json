@@ -1,0 +1,61 @@
+{
+  "month": "2026-05",
+  "articles": [
+    {
+      "id": "review-2026-iea-investment",
+      "kind": "research",
+      "publisher": "IEA",
+      "title": "World Energy Investment 2026",
+      "title_ko": "IEA, 세계 에너지 투자 2026 전망 발표",
+      "date": "2026-05-28",
+      "date_kst": "2026-05-28",
+      "published_at": "2026-05-28T12:00:00+09:00",
+      "url": "https://www.iea.org/reports/world-energy-investment-2026",
+      "summary": "IEA는 에너지 부문별 투자 자본 흐름과 2026년 투자 추정치를 검토한다. 에너지 안보와 경제적 불확실성이 청정에너지·전력 인프라·연료 투자의 방향에 미치는 영향을 분석한다.",
+      "implication": "재무·전략 부서는 에너지 투자 판단 시 공급 안정성·탄소위험·자본비용을 함께 고려할 필요가 있다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지",
+        "기후·탄소"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
+    },
+    {
+      "id": "review-2026-iea-global-ev",
+      "kind": "research",
+      "publisher": "IEA",
+      "title": "Global EV Outlook 2026",
+      "title_ko": "IEA, 2026 글로벌 전기차·배터리 시장 전망",
+      "date": "2026-05-20",
+      "date_kst": "2026-05-20",
+      "published_at": "2026-05-20T12:00:00+09:00",
+      "url": "https://www.iea.org/reports/global-ev-outlook-2026",
+      "summary": "IEA는 전기차 판매·충전망·배터리 수요와 주요 시장의 정책 변화를 분석했다. 2026년 초 시장 데이터와 중동발 에너지 위기가 전기차 경제성 및 시장에 미칠 가능성도 검토한다.",
+      "implication": "자동차·배터리 분야는 정책과 가격, 충전 인프라, 공급망을 통합해서 검토할 필요가 있다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "배터리",
+        "에너지"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
+    }
+  ]
+}

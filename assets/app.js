@@ -11,16 +11,21 @@
   const researchMatch=(r,group)=>group==='all'||group===researchType(r)||
     (researchType(r)==='consulting'&&groupOf(r)===group);
   const storeKey='kmba-esg-bookmarks-v4';
-  const roleStoreKey='kmba-esg-interest-role-v1';
+  const roleStoreKey='kmba-esg-interest-roles-v2';
+  const legacyRoleKey='kmba-esg-interest-role-v1';
   const roles=window.ESGRole;
   const state={
     articles:[],regs:[],meta:{},reviewedAt:'',loaded:false,error:'',
     saved:new Set(),lastList:'#/home', visible:12, positions:{}, currentRoute:'',
-    group:'all', regMode:'tracker', region:'all', role:'all',
+    group:'all', consultingSub:'all', regMode:'tracker', region:'all', selectedRoles:[], newsDay:'', newsWeekAnchor:'',
     search:{q:'',kind:'all',pillar:'all',period:'all',topic:'all',publisher:'all',from:'',to:'',open:false}
   };
   try { state.saved = new Set(JSON.parse(localStorage.getItem(storeKey)||'[]')); } catch (_) {}
-  try { state.role = roles.roleId(localStorage.getItem(roleStoreKey)||'all'); } catch (_) { state.role='all'; }
+  try {
+    const stored=localStorage.getItem(roleStoreKey);
+    state.selectedRoles=stored!==null?roles.normalize(JSON.parse(stored)):
+      roles.normalize(localStorage.getItem(legacyRoleKey)||'all');
+  } catch (_) { state.selectedRoles=[]; }
   const esc = value => String(value??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl = value => {try {const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:'';} catch(_){return '';}};
   const niceDate = value => value ? String(value).replaceAll('-','.') : '날짜 미확인';
@@ -58,21 +63,20 @@
     return '<div class="esg-tags">'+ps.slice(0,2).map(x=>'<span class="esg-pillar pillar-'+esc(x.toLowerCase())+'">'+esc(x)+'</span>').join('')+
       ts.slice(0,mode==='card'?2:4).map(x=>'<span class="esg-topic">'+esc(x)+'</span>').join('')+'</div>';
   };
-  const isRelevant=r=>roles.match(r,state.role).matched;
-  const roleRank=rows=>roles.rank(rows,state.role);
-  const roleStatus=rows=>{
-    if(state.role==='all')return '모든 ESG 이슈 표시 · 기본순';
-    const n=roles.count(rows,state.role);
-    return n?'관련 '+n+'건 우선 · 다른 기사도 모두 표시':'이 목록에서 관련 주제 없음 · 전체 자료는 그대로 표시';
+  const isRelevant=r=>roles.match(r,state.selectedRoles).matched;
+  const roleRank=rows=>roles.rank(rows,state.selectedRoles);
+  const roleControls=rows=>{
+    const selected=state.selectedRoles;
+    const title=selected.length?selected.map(x=>roles.label(x)).join(' · '):'전체 직무';
+    return '<section class="role-picker" aria-label="관심 직무 다중 선택">'+
+      '<details class="role-multi" id="roleMulti"><summary class="role-summary"><span class="role-summary-label">관심 직무</span>'+
+      '<span class="role-summary-value">'+esc(title)+'</span><span class="role-summary-caret" aria-hidden="true">⌄</span></summary>'+
+      '<div class="role-options" role="group" aria-label="관심 직무 목록">'+
+      roles.roles.filter(r=>r.id!=='all').map(item=>
+      '<label class="role-option'+(selected.includes(item.id)?' selected':'')+'"><input type="checkbox" data-interest-role="'+esc(item.id)+'" '+
+      (selected.includes(item.id)?'checked':'')+'><span>'+esc(item.label)+'</span></label>').join('')+
+      '</div><button type="button" class="role-reset" data-role-reset>전체 직무로 보기</button></details></section>';
   };
-  const roleControls=rows=>
-    '<section class="role-picker" aria-label="직무별 ESG 맞춤 정렬">'+
-      '<div class="role-picker-line"><div class="role-picker-heading"><span class="role-picker-icon" aria-hidden="true">✦</span>'+
-      '<label for="interestRole">내 관심 직무</label></div>'+
-      '<select id="interestRole" aria-label="관심 직무 선택">'+roles.roles.map(item=>
-      '<option value="'+esc(item.id)+'" '+(state.role===item.id?'selected':'')+'>'+esc(item.label)+'</option>').join('')+'</select></div>'+
-      '<p class="role-picker-note" id="roleStatus">'+esc(roleStatus(rows))+'</p>'+
-    '</section>';
   const go=path=>{if(location.hash===path)render();else location.hash=path;};
   const navigateBack=(fallback)=>{const path=state.lastList&&state.lastList!=='#/article'&&state.lastList!=='#/rule'?state.lastList:fallback;go(path)};
   const sectionTitle=(overline,title,subtitle='')=>'<div class="page-heading"><div><div class="page-overline">'+esc(overline)+'</div><h1 class="page-title">'+esc(title)+'</h1>'+(subtitle?'<p class="page-sub">'+esc(subtitle)+'</p>':'')+'</div></div>';
@@ -104,20 +108,21 @@
       (rows.length>state.visible?'<button class="list-more" data-load-more>더 보기 ('+(rows.length-state.visible)+'건 남음)</button>':'');
   }
   function homePage(){
-    const yesterdayDay=yesterday();
-    const eligible=sorted(state.articles.filter(r=>r.daily_brief===true&&/^\d{4}-\d{2}-\d{2}$/.test(recordDay(r))&&recordDay(r)<=yesterdayDay));
+    const latestAllowed=yesterday();
+    const eligible=sorted(state.articles.filter(r=>r.daily_brief===true&&/^\d{4}-\d{2}-\d{2}$/.test(recordDay(r))&&recordDay(r)<=latestAllowed));
     const lastDay=eligible.length?recordDay(eligible[0]):'';
     const rows=lastDay?eligible.filter(r=>recordDay(r)===lastDay):[];
     const ranked=roleRank(rows);
-    const hasYesterday=lastDay===yesterdayDay;
-    const note=!lastDay?'':'<p class="brief-context">'+(hasYesterday?'한국시간 발행일 기준':'최신 등록 브리핑 · '+esc(niceDate(lastDay))+' 이후 신규 등록 없음')+'</p>';
-    const daily=rows.length?'<div class="cards">'+ranked.slice(0,6).map((r,i)=>articleCard(r,i,{showRole:true})).join('')+'</div>'+
-      (rows.length>6?'<a href="#/daily/'+esc(lastDay)+'" class="view-all">이 날짜 전체 '+rows.length+'건 보기 ›</a>':''):
-      '<div class="notice"><strong>아직 등록된 일일 브리핑이 없습니다.</strong><p>확인된 자료가 쌓이면 최근 브리핑부터 표시됩니다.</p></div>';
-    return '<div class="home-cover"><div class="cover-label">KOREA UNIVERSITY MBA · E-SQUARE</div><h1>ESG Issue Brief</h1><p class="cover-intro">국내외 ESG 뉴스·규제·인사이트를 한국어로 요약합니다.</p><p class="home-date">'+(lastDay?'최근 브리핑  '+esc(niceDate(lastDay)):'일일 브리핑 준비 중')+'</p></div>'+roleControls(rows)+
-      '<div class="section-heading"><h2>'+esc(niceDate(lastDay||yesterdayDay))+' 브리핑</h2><span class="section-actions"><span class="count">'+rows.length+'건</span>'+(lastDay?'<button type="button" class="share-brief-btn" data-share-day="'+esc(lastDay)+'">↗ 공유</button>':'')+'</span></div>'+
+    const note=!lastDay?'':lastDay===latestAllowed?'':'<p class="brief-context">최근 발행 브리핑 · '+esc(niceDate(lastDay))+' 이후 등록된 새 브리핑 없음</p>';
+    const daily=rows.length?'<div class="cards">'+ranked.slice(0,7).map((r,i)=>articleCard(r,i,{showRole:true})).join('')+'</div>'+
+      (rows.length>7?'<a href="#/daily/'+esc(lastDay)+'" class="view-all">이 날짜 전체 '+rows.length+'건 보기 ›</a>':''):
+      empty('아직 등록된 일일 브리핑이 없습니다','원문이 확인된 기사가 등록되면 이곳에 표시됩니다.');
+    return roleControls(rows)+
+      '<div class="section-heading"><h2>'+esc(niceDate(lastDay||latestAllowed))+' ESG 브리핑</h2>'+
+      '<span class="section-actions"><span class="count">'+rows.length+'건</span>'+
+      (lastDay?'<button type="button" class="share-brief-btn" data-share-day="'+esc(lastDay)+'">↗ 공유</button>':'')+'</span></div>'+
       note+daily+
-      '<a class="archive-jump" href="#/briefings"><span><strong>날짜별 브리핑</strong><small>이전 날짜의 이슈 살펴보기</small></span><b aria-hidden="true">›</b></a>';
+      '<a class="archive-jump" href="#/briefings"><span><strong>날짜별 브리핑</strong><small>다른 날의 주요 이슈 보기</small></span><b aria-hidden="true">›</b></a>';
   }
   function availableBriefDates(){
     const counts = new Map();
@@ -148,9 +153,44 @@
       (rows.length?'<div class="cards">'+ranked.map((r,i)=>articleCard(r,i,{showRole:true})).join('')+'</div>':empty('이 날짜의 브리핑은 없습니다','다른 날짜를 선택해 주세요.'))+
       intro;
   }
+  const weekStart=day=>{
+    const d=new Date(day+'T00:00:00Z');
+    const weekday=(d.getUTCDay()+6)%7;
+    d.setUTCDate(d.getUTCDate()-weekday);
+    return d.toISOString().slice(0,10);
+  };
+  const shiftDay=(day,n)=>{
+    const d=new Date(day+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);
+    return d.toISOString().slice(0,10);
+  };
+  const weekNames=['월','화','수','목','금','토','일'];
   function newsPage(){
-    const rows=sorted(state.articles.filter(r=>r.kind==='news'));
-    return listPage('news','ESG 뉴스','NEWS',rows);
+    const all=sorted(state.articles.filter(r=>r.kind==='news'&&/^\d{4}-\d{2}-\d{2}$/.test(recordDay(r))));
+    const mostRecent=all[0]?recordDay(all[0]):yesterday();
+    if(!state.newsDay)state.newsDay=mostRecent;
+    const day=state.newsDay;
+    const rows=all.filter(r=>recordDay(r)===day);
+    const anchor=state.newsWeekAnchor||weekStart(day);
+    const dates=weekNames.map((weekday,i)=>{
+      const date=shiftDay(anchor,i);
+      const has=all.some(r=>recordDay(r)===date);
+      return '<button type="button" class="news-day'+(day===date?' active':'')+'" data-news-day="'+date+
+        '" aria-pressed="'+(day===date)+'"><span>'+weekday+'</span><b>'+Number(date.slice(-2))+'</b>'+
+        (has?'<i aria-label="자료 있음"></i>':'<i class="no-news-dot" aria-hidden="true"></i>')+'</button>';
+    }).join('');
+    const navigator='<div class="news-date-nav"><button type="button" data-week-shift="-7" aria-label="지난주 보기">‹</button>'+
+      '<span>'+esc(niceDate(anchor))+' ~ '+esc(niceDate(shiftDay(anchor,6)))+'</span>'+
+      '<button type="button" data-week-shift="7" aria-label="다음주 보기">›</button></div>'+
+      '<div class="news-week" aria-label="요일과 날짜 선택">'+dates+'</div>'+
+      '<label class="news-direct-date">날짜 직접 선택 <input type="date" id="newsDatePicker" value="'+esc(day)+
+      '" min="2026-12-29" max="'+esc(kstDate())+'"></label>';
+    return sectionTitle('NEWS','ESG 뉴스')+navigator+
+      '<div class="news-calendar">'+dates+'</div>'+
+      '<label class="news-direct-date">날짜 직접 선택 <input type="date" id="newsDatePicker" value="'+esc(day)+
+      '" min="2026-12-29" max="'+esc(kstDate())+'"></label>'+
+      '<div class="toolbar"><strong class="news-day-title">'+esc(niceDate(day))+' · '+rows.length+'건</strong>'+
+      '<a class="view-all" href="#/search">통합 검색 ›</a></div>'+
+      (rows.length?shortList(rows):empty('선택한 날짜에 검수된 뉴스가 없습니다','점 표시가 있는 날짜를 선택하거나 다른 주를 살펴보세요.'));
   }
   function regulationPage(){
     const t='<div class="toolbar"><div class="segment" aria-label="규제 화면 전환">'+
@@ -176,13 +216,19 @@
   }
   function reportPage(){
     const all=state.articles.filter(r=>r.kind==='research');
-    const rows=sorted(all.filter(r=>researchMatch(r,state.group)));
-    const options=[['all','전체'],['consulting','컨설팅'],['editorial','경영·학술'],['institutional','국제기구·연구기관'],['MBB','MBB'],['Big4','Big4'],['Other','기타 컨설팅']];
+    const group=state.group;
+    const primary=[['all','전체'],['consulting','컨설팅'],['editorial','경영·학술'],['institutional','국제기구·연구기관']];
+    const consulting=[['all','컨설팅 전체'],['MBB','MBB'],['Big4','Big4'],['Other','기타 컨설팅']];
+    const filtered=all.filter(r=>group==='all'||researchType(r)===group);
+    const rows=sorted(filtered.filter(r=>group!=='consulting'||state.consultingSub==='all'||groupOf(r)===state.consultingSub));
     return sectionTitle('INSIGHTS','인사이트·리서치')+
-      '<div class="toolbar"><div class="segment" aria-label="인사이트 자료 발행기관별 필터">'+options.map(([k,v])=>
-        '<button data-group="'+esc(k)+'" class="'+(state.group===k?'active':'')+'" aria-pressed="'+(state.group===k)+'">'+esc(v)+'</button>').join('')+'</div></div>'+
-      '<p class="research-note">컨설팅 · 경영·학술 매체 · 국제기구의 공개 자료를 함께 찾습니다. 유료 자료는 원문 접근이 제한될 수 있습니다.</p>'+
-      listContent(rows,'인사이트·리서치');
+      '<div class="toolbar"><div class="segment" aria-label="인사이트 발행기관 분류">'+primary.map(([k,v])=>
+       '<button data-group="'+esc(k)+'" class="'+(group===k?'active':'')+'">'+v+'</button>').join('')+'</div></div>'+
+      (group==='consulting'?'<div class="toolbar"><div class="segment consulting-subgroup" aria-label="컨설팅 회사 그룹">'+
+        consulting.map(([k,v])=>'<button data-consulting-sub="'+esc(k)+'" class="'+(state.consultingSub===k?'active':'')+'">'+v+'</button>').join('')+'</div></div>':'')+
+      '<div class="toolbar"><span class="count">'+rows.length+'건</span><a class="view-all" href="#/search">통합 검색 ›</a></div>'+
+      (rows.length?shortList(rows.slice(0,state.visible)):empty('해당 분류의 자료가 없습니다','검수된 자료부터 순차적으로 추가됩니다.'))+
+      (rows.length>state.visible?'<button class="list-more" data-load-more>더 보기 ('+(rows.length-state.visible)+'건 남음)</button>':'');
   }
   const searchPresets=[['all','전체'],['news','뉴스'],['regulation','규제'],['research','인사이트']];
   const pillarPresets=[['all','전체 분야'],['E','E 환경'],['S','S 사회'],['G','G 지배구조'],['ESG','ESG 공통']];
@@ -433,7 +479,19 @@
     if(!b)return;
     if(b.hasAttribute('data-share-day')){shareBrief(b.dataset.shareDay,b);return;}
     if(b.hasAttribute('data-open-date')){const v=$('#briefDate')?.value;if(v)go('#/daily/'+v);return;}
-    if(b.hasAttribute('data-group')){state.group=b.dataset.group;state.visible=12;render();return;}
+    if(b.hasAttribute('data-role-reset')){
+      state.selectedRoles=[];try{localStorage.setItem(roleStoreKey,JSON.stringify([]));}catch(_){}
+      render();$('#roleMulti')?.setAttribute('open','');return;
+    }
+    if(b.hasAttribute('data-week-shift')){
+      const start=state.newsWeekAnchor||weekStart(state.newsDay||yesterday());
+      state.newsWeekAnchor=shiftDay(start,Number(b.dataset.weekShift));render();return;
+    }
+    if(b.hasAttribute('data-news-day')){
+      state.newsDay=b.dataset.newsDay;render();return;
+    }
+    if(b.hasAttribute('data-consulting-sub')){state.consultingSub=b.dataset.consultingSub;state.visible=12;render();return;}
+    if(b.hasAttribute('data-group')){state.group=b.dataset.group;state.consultingSub='all';state.visible=12;render();return;}
     if(b.hasAttribute('data-reg-mode')){state.regMode=b.dataset.regMode;state.visible=12;render();return;}
     if(b.hasAttribute('data-region')){state.region=b.dataset.region;render();return;}
     if(b.hasAttribute('data-search-kind')){state.search.kind=b.dataset.searchKind;state.visible=12;render();syncSearchHash();return;}
@@ -466,11 +524,22 @@
     }
   });
   app.addEventListener('change',e=>{
-    if(e.target.id==='interestRole'){
-      state.role=roles.roleId(e.target.value);
-      try{localStorage.setItem(roleStoreKey,state.role);}catch(_){}
-      state.visible=12;
-      render();
+    if(e.target.hasAttribute('data-interest-role')){
+      const id=roles.roleId(e.target.dataset.interestRole);
+      const selected=new Set(state.selectedRoles);
+      if(e.target.checked)selected.add(id);else selected.delete(id);
+      state.selectedRoles=roles.normalize([...selected]);
+      try{localStorage.setItem(roleStoreKey,JSON.stringify(state.selectedRoles));}catch(_){}
+      const open=$('#roleMulti')?.open;
+      state.visible=12;render();
+      if(open)$('#roleMulti')?.setAttribute('open','');
+      return;
+    }
+    if(e.target.id==='newsDatePicker'){
+      const v=e.target.value;
+      if(/^\d{4}-\d{2}-\d{2}$/.test(v)){
+        state.newsDay=v;state.newsWeekAnchor=weekStart(v);render();
+      }
       return;
     }
     const key=e.target.dataset.filter;
@@ -481,7 +550,7 @@
   app.addEventListener('toggle',e=>{
     if(e.target.id==='filterDetails')state.search.open=e.target.open;
   },true);
-  function renderSearchResultsOnly(){const area=$('#resultsArea');if(area)area.innerHTML=searchResults();const st=$('#roleStatus');if(st)st.textContent=roleStatus(matchedSearch());}
+  function renderSearchResultsOnly(){const area=$('#resultsArea');if(area)area.innerHTML=searchResults();}
   function exportResults(){
     const fields=['date_kst','kind','esg_pillars','esg_topics','topic','publisher','title_ko','title','summary','summary_type','url'];
     const rows=matchedSearch();

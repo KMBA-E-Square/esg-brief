@@ -1,6 +1,6 @@
 {
-  "reviewed_at": "2026-12-30",
-  "review_note": "수동 검증된 핵심 규제 현황입니다. 신규 기사 발견만으로 법적 단계·시행일을 자동 변경하지 않습니다.",
+  "reviewed_at": "2026-12-31",
+  "review_note": "공식 발표·원문에 근거해 수동 검증한 주요 규제 트래커입니다. 전체 국가·제도 목록은 아니며 의무 범위·발효·적용 시점을 구분합니다.",
   "regulations": [
     {
       "id": "esrs-2026",
@@ -283,6 +283,72 @@
       "esg_topics": [
         "기후·탄소",
         "공시·기준"
+      ]
+    },
+    {
+      "id": "eu-omnibus-csrd-csddd-2026",
+      "name": "EU 지속가능성 공시·공급망 실사 간소화(Omnibus I)",
+      "short_name": "EU Omnibus I",
+      "jurisdiction": "EU",
+      "type": "CSRD·CSDDD 개정",
+      "status": "EU 이사회 최종 승인 · 회원국 이행 단계",
+      "status_key": "adopted",
+      "published_at": "2026-02-24",
+      "effective_at": "",
+      "applies_from": "",
+      "effective_label": "2026.02.24 이사회 최종 승인",
+      "application_label": "회원국 전환 입법과 분야별 적용일 확인 필요",
+      "scope": "개정 기준에 해당하는 EU 내·외 기업(규모·매출 등 요건)",
+      "changes": "기업 지속가능성 보고 및 실사 지침의 적용 대상을 조정하고, CSDDD 실사 의무 및 전환·이행 일정 일부를 개정하는 간소화안에 EU 이사회가 최종 승인했다.",
+      "latest_note": "법령 공포·발효·회원국별 이행 및 기업 적용일은 서로 다른 단계다. 2월 24일 승인 보도자료만으로 모든 기업의 의무 개시를 단정하지 않는다.",
+      "official_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/02/24/council-signs-off-simplification-of-sustainability-reporting-and-due-diligence-requirements-to-boost-eu-competitiveness/",
+      "source": "Council of the EU",
+      "verified_at": "2026-12-31",
+      "history": [
+        {
+          "date": "2026-02-24",
+          "label": "EU 이사회, 보고·실사 간소화 개정안 최종 승인"
+        }
+      ],
+      "esg_pillars": [
+        "ESG"
+      ],
+      "esg_topics": [
+        "공시·기준",
+        "공급망"
+      ]
+    },
+    {
+      "id": "uk-deforestation-proposal-2026",
+      "name": "영국 산림훼손 연계 수입상품 공급망 실사 규제 추진",
+      "short_name": "UK 산림훼손 실사",
+      "jurisdiction": "영국",
+      "type": "정책 발표·추후 협의",
+      "status": "규제 추진 발표 · 시행 확정 아님",
+      "status_key": "roadmap",
+      "published_at": "2026-06-23",
+      "effective_at": "",
+      "applies_from": "",
+      "effective_label": "2026.06.23 정책 추진 발표",
+      "application_label": "영국 본토 대상 상세 의무·시행일 미확정",
+      "scope": "향후 협의·입법 결과에 따라 대두·팜유·코코아 등 상품을 취급하는 대상 기업",
+      "changes": "영국 정부는 불법 산림훼손과 관련된 농산물·원료의 공급망 실사 도입을 추진하고, 관련 상품·정보 요구사항의 세부 정책을 협의하겠다고 밝혔다.",
+      "latest_note": "의무가 바로 시행된 것은 아니다. 영국 본토 규제와 북아일랜드의 EU EUDR 적용 체계를 구별해야 한다.",
+      "official_url": "https://www.gov.uk/government/news/government-steps-up-action-to-tackle-illegal-deforestation",
+      "source": "UK DEFRA",
+      "verified_at": "2026-12-31",
+      "history": [
+        {
+          "date": "2026-06-23",
+          "label": "영국 정부, 불법 산림훼손 관련 공급망 실사 추진 발표"
+        }
+      ],
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "생물다양성",
+        "공급망"
       ]
     }
   ]

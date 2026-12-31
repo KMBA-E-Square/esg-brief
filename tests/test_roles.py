@@ -45,7 +45,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const R=require('./assets/roles.js');
 const archive=JSON.parse(fs.readFileSync('data/archive/2026-12.json','utf-8')).articles
-  .filter(r=>r.daily_brief);
+  .filter(r=>r.id.startsWith('manual-20261229'));
 const tags=require('node:fs').readFileSync('scripts/taxonomy.py','utf-8');
 assert.equal(archive.length,6);
 const solar=archive.find(r=>r.id==='manual-20261229-nps-solar');
@@ -67,17 +67,39 @@ assert.equal(R.rank(annotated,'people')[0].id,'manual-20261229-nps-solar');
 assert.equal(R.rank(annotated,'procurement')[0].id,'manual-20261229-in-rare-earth');
 """)
 
+    def test_multi_role_union_preserves_articles(self):
+        self.run_node(r"""
+const assert=require('node:assert/strict');
+const R=require('./assets/roles.js');
+const rows=[
+ {id:'E',esg_topics:['에너지']},
+ {id:'S',esg_topics:['인권·노동']},
+ {id:'G',esg_topics:['거버넌스']},
+ {id:'X',esg_topics:[]}
+];
+assert.deepEqual(R.normalize(['people','operations','people','bogus']),['people','operations']);
+assert.deepEqual(R.rank(rows,['people','operations']).map(x=>x.id),['S','E','G','X']);
+assert.equal(R.count(rows,['people','operations']),2);
+assert.deepEqual(R.rank(rows,[]),rows);
+assert.equal(R.match(rows[0],['people','operations']).matched,true);
+assert.equal(R.match(rows[2],['people','operations']).matched,false);
+""")
+
     def test_role_persistence_and_card_marker_exist(self):
         script=(ROOT/'assets/app.js').read_text(encoding='utf-8')
         html=(ROOT/'index.html').read_text(encoding='utf-8')
         build=(ROOT/'scripts/build_site.py').read_text(encoding='utf-8')
         self.assertIn('kmba-esg-interest-role-v1',script)
-        self.assertIn("localStorage.setItem(roleStoreKey,state.role)",script)
+        self.assertIn("localStorage.setItem(roleStoreKey,JSON.stringify(state.selectedRoles))",script)
         self.assertIn("window.ESGRole",script)
         self.assertIn("role-relevant",script)
         self.assertIn("roleControls(rows)",script)
-        self.assertIn('roles.js?v=6.7',html)
-        self.assertLess(html.index('roles.js?v=6.7'),html.index('app.js?v=6.7'))
+        self.assertIn('data-interest-role',script)
+        self.assertIn('news-calendar',script)
+        self.assertIn('data-consulting-sub',script)
+        self.assertNotIn('home-cover',script.split('function homePage(){')[1].split('function availableBriefDates(){')[0])
+        self.assertIn('roles.js?v=6.8',html)
+        self.assertLess(html.index('roles.js?v=6.8'),html.index('app.js?v=6.8'))
         self.assertIn("'roles.js'",build)
         self.assertNotIn('data-role-filter=',script)
 

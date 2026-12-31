@@ -1,0 +1,61 @@
+{
+  "month": "2026-02",
+  "articles": [
+    {
+      "id": "review-2026-eu-omnibus-i",
+      "kind": "regulation",
+      "publisher": "Council of the EU",
+      "title": "Council final approval on Omnibus I sustainability simplification",
+      "title_ko": "EU 이사회, CSRD·CSDDD 간소화 법안 최종 승인",
+      "date": "2026-02-24",
+      "date_kst": "2026-02-24",
+      "published_at": "2026-02-24T12:00:00+09:00",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/02/24/council-signs-off-simplification-of-sustainability-reporting-and-due-diligence-requirements-to-boost-eu-competitiveness/",
+      "summary": "EU 이사회는 기업 지속가능성 보고(CSRD)와 실사(CSDDD) 범위를 축소하는 옴니버스 I 간소화 개정안에 최종 승인을 내렸다. 기업 규모 기준과 법 적용 일정, 공급망 실사 대상 범위를 조정하는 내용이 포함됐다.",
+      "implication": "유럽 법적 공시·실사 대상은 기존 CSRD·CSDDD의 규정을 그대로 가정하지 말고 개정 범위와 회원국 이행을 확인해야 한다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "ESG"
+      ],
+      "esg_topics": [
+        "공시·기준",
+        "공급망"
+      ],
+      "daily_brief": false,
+      "stage": "공식 정책·규정 발표 (법적 단계는 원문 참조)"
+    },
+    {
+      "id": "review-2026-iea-electricity",
+      "kind": "research",
+      "publisher": "IEA",
+      "title": "Electricity 2026",
+      "title_ko": "IEA, 2026 전력시장·전력망 전망 발표",
+      "date": "2026-02-06",
+      "date_kst": "2026-02-06",
+      "published_at": "2026-02-06T12:00:00+09:00",
+      "url": "https://www.iea.org/reports/electricity-2026",
+      "summary": "IEA는 2026~2030년 전력 수요·공급과 배출 전망을 분석하며 산업 전기화, 데이터센터, 전기차 등이 수요 증가를 이끄는 요인이라고 설명한다. 전력망 투자와 계통 유연성이 공급 확대의 핵심 과제다.",
+      "implication": "기업의 재생에너지 조달과 설비투자를 전력망 수용 능력·접속 비용과 연결해 검토할 필요가 있다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지",
+        "기후·탄소"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
+    }
+  ]
+}

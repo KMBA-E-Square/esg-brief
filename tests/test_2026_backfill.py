@@ -1,0 +1,33 @@
+"""Coverage and archive publishing contracts for the December 2026 launch."""
+import json,sys,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+from build_site import load_all
+from publication import select_public
+
+class BackfillTests(unittest.TestCase):
+ def test_news_from_december_29_and_december_30(self):
+  published,_=select_public(load_all())
+  news=[r for r in published if r.get('kind')=='news' and r.get('daily_brief') is True]
+  dates={r.get('date_kst') or r.get('date') for r in news}
+  self.assertIn('2026-12-29',dates)
+  self.assertIn('2026-12-30',dates)
+  self.assertTrue(all(d>='2026-12-29' for d in dates))
+  self.assertTrue(all(r.get('title_ko') and r.get('summary') for r in news))
+
+ def test_research_full_2026_window_not_all_publishers_claim(self):
+  published,_=select_public(load_all())
+  research=[r for r in published if r.get('kind')=='research' and str(r.get('date','')).startswith('2026')]
+  months={r['date'][:7] for r in research}
+  self.assertGreaterEqual(len(research),12)
+  self.assertIn('2026-01',months)
+  self.assertIn('2026-12',months)
+  self.assertTrue(all(r.get('daily_brief') is not True for r in research))
+
+ def test_regulation_sources_have_status_review(self):
+  doc=json.loads((ROOT/'data/regulations.json').read_text(encoding='utf-8'))
+  self.assertGreaterEqual(len(doc['regulations']),9)
+  self.assertTrue(all(r.get('source') and r.get('status') and r.get('official_url') for r in doc['regulations']))
+
+if __name__=='__main__':unittest.main()

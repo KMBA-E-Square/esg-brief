@@ -34,23 +34,34 @@
   });
   const roleId=id=>roles.some(r=>r.id===id)?id:'all';
   const label=id=>(roles.find(r=>r.id===id)||roles[0]).label;
+  const normalize=ids=>{
+    const list=Array.isArray(ids)?ids:[ids];
+    return [...new Set(list.map(roleId).filter(id=>id!=='all'))];
+  };
   const topicsFor=record=>Array.isArray(record&&record.esg_topics)?record.esg_topics.filter(x=>typeof x==='string'):[];
-  function match(record,id){
+  function matchOne(record,id){
     const active=roleId(id);
     if(active==='all')return {matched:false,score:0,topics:[]};
     const dict=weights[active]||{};
     const hits=[...new Set(topicsFor(record))].filter(t=>dict[t]>0);
-    // Strength of the strongest match drives priority; secondary matches break ties.
     const score=hits.length?Math.max(...hits.map(t=>dict[t]))*10+hits.length:0;
     return {matched:score>0,score,topics:hits};
   }
-  function rank(records,id){
-    const active=roleId(id);
+  function match(record,ids){
+    const active=normalize(ids);
+    if(!active.length)return {matched:false,score:0,topics:[]};
+    const hits=active.map(id=>matchOne(record,id));
+    const score=hits.length?Math.max(...hits.map(h=>h.score)):0;
+    const matchedTopics=[...new Set(hits.flatMap(h=>h.topics))];
+    return {matched:score>0,score,topics:matchedTopics};
+  }
+  function rank(records,ids){
+    const active=normalize(ids);
     const rows=Array.isArray(records)?records.slice():[];
-    if(active==='all')return rows;
+    if(!active.length)return rows;
     return rows.map((record,index)=>({record,index,score:match(record,active).score}))
       .sort((a,b)=>b.score-a.score||a.index-b.index).map(x=>x.record);
   }
-  function count(records,id){return (records||[]).filter(r=>match(r,id).matched).length}
-  return Object.freeze({roles,roleId,label,match,rank,count});
+  function count(records,ids){return (records||[]).filter(r=>match(r,ids).matched).length}
+  return Object.freeze({roles,roleId,label,normalize,match,rank,count});
 });

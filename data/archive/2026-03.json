@@ -1,0 +1,33 @@
+{
+  "month": "2026-03",
+  "articles": [
+    {
+      "id": "review-2026-iea-etp",
+      "kind": "research",
+      "publisher": "IEA",
+      "title": "Energy Technology Perspectives 2026",
+      "title_ko": "IEA, 2026 청정에너지 기술·공급망 전망 발표",
+      "date": "2026-03-26",
+      "date_kst": "2026-03-26",
+      "published_at": "2026-03-26T12:00:00+09:00",
+      "url": "https://www.iea.org/reports/energy-technology-perspectives-2026",
+      "summary": "IEA는 태양광·배터리·전기차 등 청정에너지 기술의 보급과 제조·무역 흐름을 분석한다. 공급망 집중도와 제조비용, 산업정책이 기술 경쟁력과 에너지 안보에 어떤 영향을 주는지 살펴본다.",
+      "implication": "구매·생산·전략 부서는 청정기술 관련 원자재와 핵심 부품 조달의 지역 편중을 장기 리스크로 관리할 필요가 있다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지",
+        "공급망"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
+    }
+  ]
+}

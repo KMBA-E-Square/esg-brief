@@ -1,0 +1,33 @@
+{
+  "month": "2026-04",
+  "articles": [
+    {
+      "id": "review-2026-iea-global-energy",
+      "kind": "research",
+      "publisher": "IEA",
+      "title": "Global Energy Review 2026",
+      "title_ko": "IEA, 2025년 세계 에너지·탄소배출 동향 결산",
+      "date": "2026-04-20",
+      "date_kst": "2026-04-20",
+      "published_at": "2026-04-20T12:00:00+09:00",
+      "url": "https://www.iea.org/reports/global-energy-review-2026",
+      "summary": "IEA의 2026년 에너지 리뷰는 2025년의 연료별 에너지 수요·공급, 전력 생산, 에너지 관련 이산화탄소 배출량을 종합한다. 국가·지역별 수요 변화와 날씨 등 영향 요인도 평가한다.",
+      "implication": "기업 배출량과 에너지 전략의 변화는 글로벌 전력 믹스와 에너지 수요 추이와 함께 읽어야 한다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "기후·탄소",
+        "에너지"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
+    }
+  ]
+}

@@ -1614,6 +1614,88 @@
       "ai_policy_note": "재사용 정책 확인 전에는 AI 공개 요약 미제공"
     },
     {
+      "id": "verified-20261230-coal-workers",
+      "kind": "news",
+      "publisher": "대한민국 정책브리핑 · 기후에너지환경부",
+      "title": "Coal power worker transition support agreement",
+      "title_ko": "정부, 석탄발전 노동자 고용안정 지원 협약 체결",
+      "date": "2026-12-30",
+      "date_kst": "2026-12-30",
+      "published_at": "2026-12-30T12:00:00+09:00",
+      "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156796053",
+      "summary": "기후에너지환경부와 고용노동부가 발전 5사 및 관계기관과 석탄발전 노동자 지원 업무협약을 추진했다. 폐지 일정 안내, 고용정보 데이터베이스 및 노동자별 직무전환 지원을 주요 내용으로 한다.",
+      "implication": "탄소중립 추진 과정에서 노동자의 전환교육·고용보장 등 정의로운 전환이 주요 S 이슈임을 보여준다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "S",
+        "E"
+      ],
+      "esg_topics": [
+        "인권·노동",
+        "인적자본"
+      ],
+      "daily_brief": true
+    },
+    {
+      "id": "verified-20261230-tire-noise",
+      "kind": "news",
+      "publisher": "대한민국 정책브리핑 · 기후에너지환경부",
+      "title": "Tire noise grade expansion to heavy commercial vehicles",
+      "title_ko": "정부, 타이어 소음등급 표시제 중·대형차까지 확대",
+      "date": "2026-12-30",
+      "date_kst": "2026-12-30",
+      "published_at": "2026-12-30T12:00:00+09:00",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796010",
+      "summary": "정부는 2027년 1월 1일부터 새로 출시되는 중·대형 승합·화물차 모델에도 타이어 소음도 신고와 등급표시 대상을 확대한다고 안내했다. 소음 저감과 제품 표시의 적용 대상을 넓히는 조치다.",
+      "implication": "차량·부품 제조기업은 새로 출시하는 대상 모델의 소음 관련 환경정보 표시 요건을 확인할 필요가 있다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "환경 일반",
+        "공시·기준"
+      ],
+      "daily_brief": true
+    },
+    {
+      "id": "verified-20261230-green-delivery",
+      "kind": "news",
+      "publisher": "대한민국 정책브리핑 · 기후에너지환경부",
+      "title": "Green delivery demonstration starts in Gwangmyeong",
+      "title_ko": "정부·광명시, 전기이륜차 기반 녹색배달 확산 협약",
+      "date": "2026-12-30",
+      "date_kst": "2026-12-30",
+      "published_at": "2026-12-30T12:00:00+09:00",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795940",
+      "summary": "정부와 광명시는 배달 플랫폼·충전·제작·대여 업계 등과 녹색배달 확산 협약을 추진했다. 배달용 전기이륜차 보급을 통해 생활물류 분야의 전기화와 지역 단위 녹색 전환을 추진한다.",
+      "implication": "플랫폼·물류 기업에서 운송수단 전기화는 배출 관리뿐 아니라 충전·운영 인프라와 연계해 검토할 주제다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지",
+        "지역사회"
+      ],
+      "daily_brief": true
+    },
+    {
       "id": "manual-20261229-in-rare-earth",
       "kind": "news",
       "title": "India selects 5 rare-earth magnet beneficiaries for 5,400 tonnes annual capacity",
@@ -2922,6 +3004,59 @@
       "ai_policy_note": "재사용 정책 확인 전에는 AI 공개 요약 미제공"
     },
     {
+      "id": "verified-20261229-grid-access",
+      "kind": "news",
+      "publisher": "대한민국 정책브리핑 · 기후에너지환경부",
+      "title": "Grid connection earlier for 6.8 GW renewable projects",
+      "title_ko": "정부, 재생에너지 6.8GW 전력망 접속 일정 앞당겨",
+      "date": "2026-12-29",
+      "date_kst": "2026-12-29",
+      "published_at": "2026-12-29T12:00:00+09:00",
+      "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156795725",
+      "summary": "기후에너지환경부와 한국전력은 전력망 확충 계획 점검에서 재생에너지 조기 접속을 희망한 7.9GW 중 6.8GW를 기존 계획보다 앞당겨 연계할 수 있다고 설명했다. 154kV 변전소 확충과 접속제도 개선도 추진한다.",
+      "implication": "전력망 접속 시기는 재생에너지 개발과 기업 전력 조달 일정의 주요 제약 조건이다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지"
+      ],
+      "daily_brief": true
+    },
+    {
+      "id": "verified-20261229-offshore-plan",
+      "kind": "news",
+      "publisher": "대한민국 정책브리핑 · 기후에너지환경부",
+      "title": "First 2.5GW government-led offshore wind preliminary areas",
+      "title_ko": "정부 주도 해상풍력 계획입지 첫 예비지구 2.5GW 지정",
+      "date": "2026-12-29",
+      "date_kst": "2026-12-29",
+      "published_at": "2026-12-29T12:00:00+09:00",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795981",
+      "summary": "정부는 해상풍력 첫 예비지구로 전북 인근 1.5GW와 충남 인근 1GW를 지정하기로 의결했다. 입지·인허가·계통 연계 준비를 정부가 주도해 개발 불확실성을 낮추는 방안을 추진한다.",
+      "implication": "해상풍력 투자기업은 예비지구 지정과 최종 사업 허가·건설 착수를 구분해 사업 일정을 관리해야 한다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지",
+        "공급망"
+      ],
+      "daily_brief": true
+    },
+    {
       "id": "seed-news-esgweek-20261228",
       "kind": "news",
       "title": "ESG News Week in Review: Dec 21–27, 2026",
@@ -3250,6 +3385,34 @@
       "ai_permitted": false,
       "ai_allowed_hosts": [],
       "ai_policy_note": "재사용 정책 확인 전에는 AI 공개 요약 미제공"
+    },
+    {
+      "id": "review-2026-iea-coal",
+      "kind": "research",
+      "publisher": "IEA",
+      "title": "Coal 2026",
+      "title_ko": "IEA, 석탄시장 수급·탄소배출 전망 발표",
+      "date": "2026-12-17",
+      "date_kst": "2026-12-17",
+      "published_at": "2026-12-17T12:00:00+09:00",
+      "url": "https://www.iea.org/reports/coal-2026",
+      "summary": "IEA는 중동발 에너지 공급 충격을 비롯한 2026년 에너지 가격 변화를 반영해 석탄 수요·생산·무역과 가격 흐름을 평가했다. 2031년까지의 시장 전망과 주요 국가별 변화를 함께 다룬다.",
+      "implication": "석탄발전 감축 계획은 전력 안정성과 지역 고용·배출 리스크를 함께 고려해야 한다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지",
+        "기후·탄소"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관"
     },
     {
       "id": "seed-news-eu-forest-20261214",
