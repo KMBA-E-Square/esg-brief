@@ -1,16 +1,25 @@
 {
-  "updated_at": "2026-12-31T05:36:43+09:00",
-  "target_date_kst": "2026-12-30",
+  "updated_at": "2027-01-01T06:30:29+09:00",
+  "target_date_kst": "2027-01-01",
+  "as_of_kst": "2027-01-01T06:00:00+09:00",
+  "review_required": true,
   "collection_state": "일부 출처 오류",
-  "feed_success": 32,
-  "feed_total": 34,
-  "new_records": 120,
-  "total_records": 133,
+  "feed_success": 48,
+  "feed_total": 57,
+  "new_records": 116,
+  "total_records": 322,
   "ai_summaries_this_run": 0,
   "ai_enabled": false,
   "errors": [
-    "U.S. Department of Labor: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Adol.gov+%28%22worker+",
-    "인권·노동 ESG: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22human+rights+due+dilig"
+    "U.S. SEC: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Asec.gov+%28%22climate",
+    "인권·노동 ESG: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22human+rights+due+dilig",
+    "이사회·지배구조 ESG: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22board+accountability%2",
+    "Harvard Business Review: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Ahbr.org+%28sustainabi",
+    "IEA: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aiea.org%2Freports+%28",
+    "World Resources Institute: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Awri.org%2Fresearch+%2",
+    "Arthur D. Little: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aadlittle.com+%28susta",
+    "ILO: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Ailo.org+%28%22policy%",
+    "법무법인 세종: HTTPError 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Ashinkim.com+%28ESG+OR"
   ],
-  "notes": "검색 피드는 원문 발행시각과 무관하게 검색 노출이 늦을 수 있습니다."
+  "notes": "매일 06:00 KST까지 발행된 자료를 수집 대상으로 삼습니다. GitHub 실행 지연 및 기사 검색 노출 지연 가능. 새 발견 자료는 검수 전까지 공개되지 않습니다."
 }

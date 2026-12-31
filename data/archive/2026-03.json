@@ -27,36 +27,38 @@
         "공급망"
       ],
       "daily_brief": false,
-      "source_group": "국제기구·연구기관"
+      "source_group": "국제기구·연구기관",
+      "issue_group": "review-2026-iea-etp"
     },
     {
-      "kind": "regulation",
-      "id": "review-2026-eu-climate-law-2040",
-      "date": "2026-03-05",
-      "publisher": "Council of the EU",
-      "policy_category": "law",
-      "title": "2040 climate target: Council gives final green light",
-      "title_ko": "EU 이사회, 2040년 온실가스 순배출 90% 감축 목표 최종 채택",
-      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/03/05/2040-climate-target-council-gives-final-green-light/",
-      "summary": "EU 이사회가 유럽기후법 개정안을 최종 채택해 2040년 순배출을 1990년 대비 90% 줄이는 구속력 있는 중간 목표를 세웠다. 2036년부터는 1990년 배출량의 5% 한도에서 국제 감축실적을 활용할 수 있다. 도로 운송·건물 배출권거래제(ETS2)의 전면 시행은 2027년에서 2028년으로 미뤄졌다.",
-      "implication": "EU에 진출한 기업은 2030년 이후 감축 경로와 배출권 비용 가정을 새 목표에 맞춰 다시 검토할 필요가 있다.",
+      "kind": "research",
+      "id": "review-2026-rra-governance",
+      "date": "2026-03-23",
+      "publisher": "Russell Reynolds Associates",
+      "title": "Global Corporate Governance Trends for 2026",
+      "title_ko": "러셀레이놀즈, 2026 글로벌 기업지배구조 동향 분석",
+      "url": "https://corpgov.law.harvard.edu/2026/03/23/global-corporate-governance-trends-for-2026/",
+      "link_type": "하버드 로스쿨 포럼 게재",
+      "source_group": "컨설팅",
+      "summary": "글로벌 인사자문사 러셀레이놀즈가 각국 전문가 논의를 토대로 AI 감독, 이사회 교체·평가 확대, 주주 감시 강화, 실용적 ESG, 지정학 위험을 공통 동향으로 제시했다. ESG는 선언보다 실행과 보고의 감독으로 초점이 옮겨가고 있다고 분석했다.",
+      "implication": "이사회는 전략과 재무성과에 실제로 중요한 지속가능성 과제를 가려내고, ESG 공시에도 재무보고 수준의 통제를 적용하는지 점검할 수 있다.",
       "esg_pillars": [
-        "E"
+        "G"
       ],
       "esg_topics": [
-        "기후·탄소"
+        "거버넌스",
+        "지속가능경영"
       ],
-      "link_type": "공식 원문",
-      "date_kst": "2026-03-05",
-      "published_at": "2026-03-05T12:00:00+09:00",
+      "date_kst": "2026-03-23",
+      "published_at": "2026-03-23T12:00:00+09:00",
       "curated": true,
       "source_checked": true,
       "review_status": "approved",
       "verified_at": "2026-12-31",
       "summary_type": "curated",
-      "summary_basis": "official_source_checked",
+      "summary_basis": "manually_checked",
       "daily_brief": false,
-      "issue_group": "review-2026-eu-climate-law-2040"
+      "issue_group": "review-2026-rra-governance"
     },
     {
       "kind": "regulation",
@@ -89,6 +91,35 @@
       "issue_group": "review-2026-kr-union-act"
     },
     {
+      "kind": "regulation",
+      "id": "review-2026-eu-climate-law-2040",
+      "date": "2026-03-05",
+      "publisher": "Council of the EU",
+      "policy_category": "law",
+      "title": "2040 climate target: Council gives final green light",
+      "title_ko": "EU 이사회, 2040년 온실가스 순배출 90% 감축 목표 최종 채택",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/03/05/2040-climate-target-council-gives-final-green-light/",
+      "summary": "EU 이사회가 유럽기후법 개정안을 최종 채택해 2040년 순배출을 1990년 대비 90% 줄이는 구속력 있는 중간 목표를 세웠다. 2036년부터는 1990년 배출량의 5% 한도에서 국제 감축실적을 활용할 수 있다. 도로 운송·건물 배출권거래제(ETS2)의 전면 시행은 2027년에서 2028년으로 미뤄졌다.",
+      "implication": "EU에 진출한 기업은 2030년 이후 감축 경로와 배출권 비용 가정을 새 목표에 맞춰 다시 검토할 필요가 있다.",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "기후·탄소"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-03-05",
+      "published_at": "2026-03-05T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-eu-climate-law-2040"
+    },
+    {
       "kind": "research",
       "id": "review-2026-deloitte-human-capital",
       "date": "2026-03-04",
@@ -116,36 +147,6 @@
       "summary_basis": "official_source_checked",
       "daily_brief": false,
       "issue_group": "review-2026-deloitte-human-capital"
-    },
-    {
-      "kind": "research",
-      "id": "review-2026-rra-governance",
-      "date": "2026-03-23",
-      "publisher": "Russell Reynolds Associates",
-      "title": "Global Corporate Governance Trends for 2026",
-      "title_ko": "러셀레이놀즈, 2026 글로벌 기업지배구조 동향 분석",
-      "url": "https://corpgov.law.harvard.edu/2026/03/23/global-corporate-governance-trends-for-2026/",
-      "link_type": "하버드 로스쿨 포럼 게재",
-      "source_group": "컨설팅",
-      "summary": "글로벌 인사자문사 러셀레이놀즈가 각국 전문가 논의를 토대로 AI 감독, 이사회 교체·평가 확대, 주주 감시 강화, 실용적 ESG, 지정학 위험을 공통 동향으로 제시했다. ESG는 선언보다 실행과 보고의 감독으로 초점이 옮겨가고 있다고 분석했다.",
-      "implication": "이사회는 전략과 재무성과에 실제로 중요한 지속가능성 과제를 가려내고, ESG 공시에도 재무보고 수준의 통제를 적용하는지 점검할 수 있다.",
-      "esg_pillars": [
-        "G"
-      ],
-      "esg_topics": [
-        "거버넌스",
-        "지속가능경영"
-      ],
-      "date_kst": "2026-03-23",
-      "published_at": "2026-03-23T12:00:00+09:00",
-      "curated": true,
-      "source_checked": true,
-      "review_status": "approved",
-      "verified_at": "2026-12-31",
-      "summary_type": "curated",
-      "summary_basis": "manually_checked",
-      "daily_brief": false,
-      "issue_group": "review-2026-rra-governance"
     }
   ]
 }

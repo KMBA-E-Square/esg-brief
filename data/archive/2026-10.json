@@ -2,123 +2,6 @@
   "month": "2026-10",
   "articles": [
     {
-      "id": "review-2026-ey-20261006",
-      "kind": "research",
-      "publisher": "EY",
-      "title": "How climate resilience enhances business resilience",
-      "title_ko": "EY, 기후 회복력을 기업 전략·자본배분에 통합하는 방안",
-      "date": "2026-10-06",
-      "date_kst": "2026-10-06",
-      "url": "https://www.ey.com/en_sg/insights/climate-change-sustainability-services/how-climate-resilience-enhances-business-resilience",
-      "summary": "EY는 기후 대응을 공시·평판 관리보다 폭넓은 기업 회복력의 과제로 설명한다. 자산투자와 운영, 공급망에 영향을 주는 물리적 위험을 평가하고 전환·적응계획에 투자와 책임체계를 연결해야 한다고 제시했다.",
-      "implication": "재무·전략 부서는 신규 설비와 사업장 투자를 심사할 때 침수·폭염 등 물리적 위험과 적응 비용을 검토 항목에 넣을 수 있다.",
-      "source_group": "컨설팅",
-      "curated": true,
-      "source_checked": true,
-      "review_status": "approved",
-      "verified_at": "2026-12-31",
-      "summary_type": "curated",
-      "summary_basis": "official_source_checked",
-      "esg_pillars": [
-        "E"
-      ],
-      "esg_topics": [
-        "기후·탄소",
-        "공급망",
-        "지속가능경영"
-      ],
-      "daily_brief": false
-    },
-    {
-      "id": "review-2026-ey-20261026",
-      "kind": "research",
-      "publisher": "EY",
-      "title": "How can European boards build resilience through sustainability?",
-      "title_ko": "EY, 유럽 이사회의 지속가능성 위험·회복력 감독 역할 분석",
-      "date": "2026-10-26",
-      "date_kst": "2026-10-26",
-      "url": "https://www.ey.com/en_gl/board-matters/how-can-european-boards-build-resilience-through-sustainability",
-      "summary": "EY는 지속가능성 위험을 기존 기업 위험관리 체계에 통합하고 이사회가 기후위험과 공급망 대응의 재무적 영향을 검토해야 한다고 분석했다. ESG를 공시 중심에서 투자·내부통제 의사결정으로 확대할 필요가 있다.",
-      "implication": "이사회 지원 부서는 지속가능성 위험을 별도 보고로 두지 말고 전사 위험관리 안건에 포함하며, 예상 재무 영향을 함께 제시하는 방식을 검토할 수 있다.",
-      "source_group": "컨설팅",
-      "curated": true,
-      "source_checked": true,
-      "review_status": "approved",
-      "verified_at": "2026-12-31",
-      "summary_type": "curated",
-      "summary_basis": "official_source_checked",
-      "esg_pillars": [
-        "E",
-        "G"
-      ],
-      "esg_topics": [
-        "거버넌스",
-        "기후·탄소",
-        "지속가능경영"
-      ],
-      "daily_brief": false
-    },
-    {
-      "kind": "regulation",
-      "id": "review-2026-kr-kgx",
-      "date": "2026-10-07",
-      "publisher": "관계부처 합동 (산업통상부)",
-      "policy_category": "announcement",
-      "title": "탄소 감축을 넘어 신성장동력으로, 정부 1,000조원 투자로 K-GX 본격 가동",
-      "title_ko": "정부, 한국형 녹색대전환(K-GX) 전략 발표",
-      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172270/view",
-      "summary": "정부가 2026~2035년 재정 200조 원과 기후금융 790조 원 이상 등 총 1,000조 원 규모의 녹색전환 지원 계획을 발표했다. 철강·석유화학·시멘트·반도체·정유 등 다배출 업종의 공정 전환, 2030년 재생에너지 100GW, 10대 녹색산업 육성이 주요 내용이다. 석탄발전 전환 지역을 위한 정의로운 전환 특구 지정도 추진한다.",
-      "implication": "전략 자체가 기업에 새 의무를 부과하는 것은 아니므로, 업종별 후속 계획과 세제·금융 지원 요건이 나오는 시점에 맞춰 투자계획을 조정할 필요가 있다.",
-      "esg_pillars": [
-        "E"
-      ],
-      "esg_topics": [
-        "기후·탄소",
-        "에너지"
-      ],
-      "link_type": "공식 원문",
-      "date_kst": "2026-10-07",
-      "published_at": "2026-10-07T12:00:00+09:00",
-      "curated": true,
-      "source_checked": true,
-      "review_status": "approved",
-      "verified_at": "2026-12-31",
-      "summary_type": "curated",
-      "summary_basis": "official_source_checked",
-      "daily_brief": false,
-      "issue_group": "review-2026-kr-kgx"
-    },
-    {
-      "kind": "regulation",
-      "id": "review-2026-issb-nature-ed",
-      "date": "2026-10-22",
-      "publisher": "IFRS Foundation / ISSB",
-      "policy_category": "international",
-      "title": "ISSB consults on its proposals for nature-related disclosures",
-      "title_ko": "ISSB, 자연 관련 공시 실무서 공개초안 발표",
-      "url": "https://www.ifrs.org/news-and-events/news/2026/10/issb-consults-on-proposals-nature-related-disclosures/",
-      "summary": "국제지속가능성기준위원회(ISSB)가 자연 관련 위험과 기회의 공시 방법을 다룬 실무서(Practice Statement) 공개초안을 내고 2027년 2월 19일까지 의견을 받는다. 자연자본 공시 협의체(TNFD)의 권고를 폭넓게 반영했다. 실무서는 기준서와 달리 ISSB 기준 준수의 필수 요건은 아니며, 최종 형식도 의견수렴 대상이다.",
-      "implication": "물·토지·원재료 의존도가 높은 기업은 확정 전이라도 사업장 위치별 자연 의존도와 영향을 파악해 두면 대응 부담을 줄일 수 있다.",
-      "esg_pillars": [
-        "E"
-      ],
-      "esg_topics": [
-        "생물다양성",
-        "공시·기준"
-      ],
-      "link_type": "공식 원문",
-      "date_kst": "2026-10-22",
-      "published_at": "2026-10-22T12:00:00+09:00",
-      "curated": true,
-      "source_checked": true,
-      "review_status": "approved",
-      "verified_at": "2026-12-31",
-      "summary_type": "curated",
-      "summary_basis": "official_source_checked",
-      "daily_brief": false,
-      "issue_group": "review-2026-issb-nature-ed"
-    },
-    {
       "kind": "regulation",
       "id": "review-2026-kr-osh-penalty",
       "date": "2026-10-27",
@@ -150,33 +33,125 @@
     },
     {
       "kind": "research",
-      "id": "review-2026-hbr-business-case",
-      "date": "2026-10-07",
-      "publisher": "Harvard Business Review",
-      "title": "The Politics of Sustainability Have Changed. The Business Case Hasn’t.",
-      "title_ko": "HBR, 정치 환경이 바뀌어도 지속가능경영의 사업적 근거는 유효",
-      "url": "https://www.stern.nyu.edu/experience-stern/about/departments-centers-initiatives/centers-of-research/center-sustainable-business/news-events/news-insights/harvard-business-review-politics-sustainability-have-changed-business-case-hasnt",
-      "source_group": "경영·학술 매체",
-      "date_note": "HBR 원문은 유료 기사일 수 있어, 무료로 읽을 수 있는 뉴욕대 스턴 경영대학원의 공식 소개문으로 연결합니다. 원문 링크는 소개문 하단에 있으며, 요약은 이 소개문과 HBR 공식 상품 소개를 바탕으로 작성했습니다.",
-      "summary": "뉴욕대 스턴 경영대학원의 텐지 웰란 교수는 정치·경제의 우선순위가 바뀌어도 지속가능성이 사업 전략의 일부라고 주장한다. 자원순환, 탈탄소, 지속가능한 조달, 직원 복지를 재무성과를 높일 수 있는 네 영역으로 제시하고, 비용·위험 절감과 매출 효과를 측정하는 데 초점을 둔다.",
-      "implication": "재무·전략 부서는 지속가능경영 과제를 비용 절감, 위험 감소, 매출 기여로 나눠 투자수익을 측정하는 방식을 참고할 수 있다.",
+      "id": "review-2026-mckinsey-energy",
+      "date": "2026-10-27",
+      "publisher": "McKinsey",
+      "title": "Global Energy Perspective 2026: Key takeaways",
+      "title_ko": "맥킨지, 2026 글로벌 에너지 전망…전환보다 확장 국면",
+      "url": "https://www.mckinsey.com/industries/energy-and-materials/our-insights/blog/global-energy-perspective-2026-key-takeaways",
+      "summary": "맥킨지는 2025년 세계 에너지 수요가 2.7% 늘고 화석연료와 재생에너지가 함께 증가해 에너지 전환이 확장 국면에 들어섰다고 진단했다. 전력망 준비 수준을 모든 시나리오에서 가장 흔한 제약으로 꼽았다. 모든 시나리오가 1.5도 경로와의 격차 확대를 예상한다.",
+      "implication": "단일 전망에 의존하기보다 전력망 연결 시점과 지정학 비용을 변수로 둔 복수 시나리오로 투자계획을 검토할 필요가 있다.",
       "esg_pillars": [
-        "ESG"
+        "E"
       ],
       "esg_topics": [
-        "지속가능경영"
+        "에너지",
+        "기후·탄소"
       ],
-      "link_type": "저자 소속기관 소개문",
-      "date_kst": "2026-10-07",
-      "published_at": "2026-10-07T12:00:00+09:00",
+      "link_type": "공식 원문",
+      "date_kst": "2026-10-27",
+      "published_at": "2026-10-27T12:00:00+09:00",
       "curated": true,
       "source_checked": true,
       "review_status": "approved",
       "verified_at": "2026-12-31",
       "summary_type": "curated",
-      "summary_basis": "manually_checked",
+      "summary_basis": "official_source_checked",
       "daily_brief": false,
-      "issue_group": "review-2026-hbr-business-case"
+      "issue_group": "review-2026-mckinsey-energy"
+    },
+    {
+      "id": "review-2026-ey-20261026",
+      "kind": "research",
+      "publisher": "EY",
+      "title": "How can European boards build resilience through sustainability?",
+      "title_ko": "EY, 유럽 이사회의 지속가능성 위험·회복력 감독 역할 분석",
+      "date": "2026-10-26",
+      "date_kst": "2026-10-26",
+      "url": "https://www.ey.com/en_gl/board-matters/how-can-european-boards-build-resilience-through-sustainability",
+      "summary": "EY는 지속가능성 위험을 기존 기업 위험관리 체계에 통합하고 이사회가 기후위험과 공급망 대응의 재무적 영향을 검토해야 한다고 분석했다. ESG를 공시 중심에서 투자·내부통제 의사결정으로 확대할 필요가 있다.",
+      "implication": "이사회 지원 부서는 지속가능성 위험을 별도 보고로 두지 말고 전사 위험관리 안건에 포함하며, 예상 재무 영향을 함께 제시하는 방식을 검토할 수 있다.",
+      "source_group": "컨설팅",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "esg_pillars": [
+        "E",
+        "G"
+      ],
+      "esg_topics": [
+        "거버넌스",
+        "기후·탄소",
+        "지속가능경영"
+      ],
+      "daily_brief": false,
+      "issue_group": "review-2026-ey-20261026"
+    },
+    {
+      "id": "legal-yoonyang-esg-law-20261026",
+      "kind": "research",
+      "source_group": "법무법인",
+      "publisher": "법무법인 화우",
+      "title": "지속가능성(ESG) 제도화에 따른 기업 법률리스크와 대응체계",
+      "title_ko": "화우, ESG 제도화에 따른 기업 법률 리스크와 대응체계 분석",
+      "date": "2026-10-26",
+      "date_kst": "2026-10-26",
+      "url": "https://yoonyang.com/kor/insights/newsletter/15213?currentPage=1",
+      "summary": "화우는 ESG 제도화와 관련한 기업의 법률 리스크를 지속가능성 공시 책임, 그린워싱, 제3자 인증 및 공급망 실사 네 영역에서 검토했다. ESG 부서뿐 아니라 법무·컴플라이언스와 재무·구매 부서의 협업과 의사결정 근거 관리가 중요하다고 설명한다.",
+      "implication": "기업은 ESG 공시 문구와 IR·광고 자료 간 정합성을 검토하고, 내부 검토·승인 절차 및 법률 리스크 대응 책임을 명확히 할 필요가 있다.",
+      "topic": "공시",
+      "esg_pillars": [
+        "ESG",
+        "G"
+      ],
+      "esg_topics": [
+        "공시·기준",
+        "윤리·준법",
+        "공급망"
+      ],
+      "link_type": "법무법인 공식 해설",
+      "review_status": "approved",
+      "source_checked": true,
+      "curated": true,
+      "daily_brief": false,
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "issue_group": "legal-yoonyang-esg-law-20261026",
+      "source_note": "공식 법무법인 원문을 확인한 별도 법률 해설 자료. 법령/개정안/확정 시행 내용은 원문 대조 필요."
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-issb-nature-ed",
+      "date": "2026-10-22",
+      "publisher": "IFRS Foundation / ISSB",
+      "policy_category": "international",
+      "title": "ISSB consults on its proposals for nature-related disclosures",
+      "title_ko": "ISSB, 자연 관련 공시 실무서 공개초안 발표",
+      "url": "https://www.ifrs.org/news-and-events/news/2026/10/issb-consults-on-proposals-nature-related-disclosures/",
+      "summary": "국제지속가능성기준위원회(ISSB)가 자연 관련 위험과 기회의 공시 방법을 다룬 실무서(Practice Statement) 공개초안을 내고 2027년 2월 19일까지 의견을 받는다. 자연자본 공시 협의체(TNFD)의 권고를 폭넓게 반영했다. 실무서는 기준서와 달리 ISSB 기준 준수의 필수 요건은 아니며, 최종 형식도 의견수렴 대상이다.",
+      "implication": "물·토지·원재료 의존도가 높은 기업은 확정 전이라도 사업장 위치별 자연 의존도와 영향을 파악해 두면 대응 부담을 줄일 수 있다.",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "생물다양성",
+        "공시·기준"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-10-22",
+      "published_at": "2026-10-22T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-issb-nature-ed"
     },
     {
       "kind": "research",
@@ -210,25 +185,26 @@
       "issue_group": "review-2026-mit-supply-chain"
     },
     {
-      "kind": "research",
-      "id": "review-2026-mckinsey-energy",
-      "date": "2026-10-27",
-      "publisher": "McKinsey",
-      "title": "Global Energy Perspective 2026: Key takeaways",
-      "title_ko": "맥킨지, 2026 글로벌 에너지 전망…전환보다 확장 국면",
-      "url": "https://www.mckinsey.com/industries/energy-and-materials/our-insights/blog/global-energy-perspective-2026-key-takeaways",
-      "summary": "맥킨지는 2025년 세계 에너지 수요가 2.7% 늘고 화석연료와 재생에너지가 함께 증가해 에너지 전환이 확장 국면에 들어섰다고 진단했다. 전력망 준비 수준을 모든 시나리오에서 가장 흔한 제약으로 꼽았다. 모든 시나리오가 1.5도 경로와의 격차 확대를 예상한다.",
-      "implication": "단일 전망에 의존하기보다 전력망 연결 시점과 지정학 비용을 변수로 둔 복수 시나리오로 투자계획을 검토할 필요가 있다.",
+      "kind": "regulation",
+      "id": "review-2026-kr-kgx",
+      "date": "2026-10-07",
+      "publisher": "관계부처 합동 (산업통상부)",
+      "policy_category": "announcement",
+      "title": "탄소 감축을 넘어 신성장동력으로, 정부 1,000조원 투자로 K-GX 본격 가동",
+      "title_ko": "정부, 한국형 녹색대전환(K-GX) 전략 발표",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172270/view",
+      "summary": "정부가 2026~2035년 재정 200조 원과 기후금융 790조 원 이상 등 총 1,000조 원 규모의 녹색전환 지원 계획을 발표했다. 철강·석유화학·시멘트·반도체·정유 등 다배출 업종의 공정 전환, 2030년 재생에너지 100GW, 10대 녹색산업 육성이 주요 내용이다. 석탄발전 전환 지역을 위한 정의로운 전환 특구 지정도 추진한다.",
+      "implication": "전략 자체가 기업에 새 의무를 부과하는 것은 아니므로, 업종별 후속 계획과 세제·금융 지원 요건이 나오는 시점에 맞춰 투자계획을 조정할 필요가 있다.",
       "esg_pillars": [
         "E"
       ],
       "esg_topics": [
-        "에너지",
-        "기후·탄소"
+        "기후·탄소",
+        "에너지"
       ],
       "link_type": "공식 원문",
-      "date_kst": "2026-10-27",
-      "published_at": "2026-10-27T12:00:00+09:00",
+      "date_kst": "2026-10-07",
+      "published_at": "2026-10-07T12:00:00+09:00",
       "curated": true,
       "source_checked": true,
       "review_status": "approved",
@@ -236,7 +212,96 @@
       "summary_type": "curated",
       "summary_basis": "official_source_checked",
       "daily_brief": false,
-      "issue_group": "review-2026-mckinsey-energy"
+      "issue_group": "review-2026-kr-kgx"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-hbr-business-case",
+      "date": "2026-10-07",
+      "publisher": "Harvard Business Review",
+      "title": "The Politics of Sustainability Have Changed. The Business Case Hasn’t.",
+      "title_ko": "HBR, 정치 환경이 바뀌어도 지속가능경영의 사업적 근거는 유효",
+      "url": "https://www.stern.nyu.edu/experience-stern/about/departments-centers-initiatives/centers-of-research/center-sustainable-business/news-events/news-insights/harvard-business-review-politics-sustainability-have-changed-business-case-hasnt",
+      "source_group": "경영·학술 매체",
+      "date_note": "HBR 원문은 유료 기사일 수 있어, 무료로 읽을 수 있는 뉴욕대 스턴 경영대학원의 공식 소개문으로 연결합니다. 원문 링크는 소개문 하단에 있으며, 요약은 이 소개문과 HBR 공식 상품 소개를 바탕으로 작성했습니다.",
+      "summary": "뉴욕대 스턴 경영대학원의 텐지 웰란 교수는 정치·경제의 우선순위가 바뀌어도 지속가능성이 사업 전략의 일부라고 주장한다. 자원순환, 탈탄소, 지속가능한 조달, 직원 복지를 재무성과를 높일 수 있는 네 영역으로 제시하고, 비용·위험 절감과 매출 효과를 측정하는 데 초점을 둔다.",
+      "implication": "재무·전략 부서는 지속가능경영 과제를 비용 절감, 위험 감소, 매출 기여로 나눠 투자수익을 측정하는 방식을 참고할 수 있다.",
+      "esg_pillars": [
+        "ESG"
+      ],
+      "esg_topics": [
+        "지속가능경영"
+      ],
+      "link_type": "저자 소속기관 소개문",
+      "date_kst": "2026-10-07",
+      "published_at": "2026-10-07T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "manually_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-hbr-business-case"
+    },
+    {
+      "id": "review-2026-ey-20261006",
+      "kind": "research",
+      "publisher": "EY",
+      "title": "How climate resilience enhances business resilience",
+      "title_ko": "EY, 기후 회복력을 기업 전략·자본배분에 통합하는 방안",
+      "date": "2026-10-06",
+      "date_kst": "2026-10-06",
+      "url": "https://www.ey.com/en_sg/insights/climate-change-sustainability-services/how-climate-resilience-enhances-business-resilience",
+      "summary": "EY는 기후 대응을 공시·평판 관리보다 폭넓은 기업 회복력의 과제로 설명한다. 자산투자와 운영, 공급망에 영향을 주는 물리적 위험을 평가하고 전환·적응계획에 투자와 책임체계를 연결해야 한다고 제시했다.",
+      "implication": "재무·전략 부서는 신규 설비와 사업장 투자를 심사할 때 침수·폭염 등 물리적 위험과 적응 비용을 검토 항목에 넣을 수 있다.",
+      "source_group": "컨설팅",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "기후·탄소",
+        "공급망",
+        "지속가능경영"
+      ],
+      "daily_brief": false,
+      "issue_group": "review-2026-ey-20261006"
+    },
+    {
+      "id": "legal-yulchon-renewables-20261006",
+      "kind": "research",
+      "source_group": "법무법인",
+      "publisher": "법무법인 율촌",
+      "title": "재생에너지법 시행령 개정과 그 시사점",
+      "title_ko": "율촌, 재생에너지법 시행령 개정과 발전사업 인허가 대응 분석",
+      "date": "2026-10-06",
+      "date_kst": "2026-10-06",
+      "url": "https://www.yulchon.com/ko/resources/publications/newsletter-view/45436/page.do",
+      "summary": "율촌은 2026년 9월 시행된 재생에너지법 시행령 개정의 핵심을 설명했다. 신에너지 관련 규율의 수소법 이관, 공공기관 신축 건축물의 재생에너지 의무 관련 변경 및 재생에너지 발전시설 이격거리 기준 정비를 다룬다.",
+      "implication": "재생에너지 발전사업 또는 인허가를 담당하는 기업은 시행령과 관련 고시의 변경사항을 확인하고 사업 일정에 반영할 필요가 있다.",
+      "topic": "에너지",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지"
+      ],
+      "link_type": "법무법인 공식 해설",
+      "review_status": "approved",
+      "source_checked": true,
+      "curated": true,
+      "daily_brief": false,
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "issue_group": "legal-yulchon-renewables-20261006",
+      "source_note": "공식 법무법인 원문을 확인한 별도 법률 해설 자료. 법령/개정안/확정 시행 내용은 원문 대조 필요."
     }
   ]
 }

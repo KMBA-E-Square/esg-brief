@@ -2,6 +2,34 @@
   "month": "2026-08",
   "articles": [
     {
+      "id": "review-2026-european-commission-20260811",
+      "kind": "regulation",
+      "publisher": "European Commission",
+      "title": "New EU packaging rules start to apply, including PFAS restrictions",
+      "title_ko": "EU 포장재 규정(PPWR), 8월 12일 단계적 적용 개시",
+      "date": "2026-08-11",
+      "date_kst": "2026-08-11",
+      "url": "https://environment.ec.europa.eu/news/new-eu-rules-packaging-enter-application-2026-08-11_en",
+      "summary": "EU 집행위원회는 포장재 및 포장폐기물 규정(PPWR)의 적용이 2026년 8월 12일 시작된다고 밝혔다. 식품 접촉 포장재의 일정 수준 이상 PFAS 사용이 제한되며, 표시·재활용 등 추가 의무는 2028~2030년에 걸쳐 확대된다.",
+      "implication": "EU에 포장 제품을 공급하는 기업은 식품 접촉 포장재의 PFAS 함유 여부를 협력사에 확인하고, 2028~2030년 표시·재활용 의무에 맞춘 포장 설계 일정을 세워야 한다.",
+      "source_group": "규제·기준",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "자원순환",
+        "공급망"
+      ],
+      "daily_brief": false,
+      "issue_group": "review-2026-european-commission-20260811"
+    },
+    {
       "id": "review-2026-deloitte-20260810",
       "kind": "research",
       "publisher": "Deloitte",
@@ -27,34 +55,8 @@
         "공급망",
         "지속가능경영"
       ],
-      "daily_brief": false
-    },
-    {
-      "id": "review-2026-european-commission-20260811",
-      "kind": "regulation",
-      "publisher": "European Commission",
-      "title": "New EU packaging rules start to apply, including PFAS restrictions",
-      "title_ko": "EU 포장재 규정(PPWR), 8월 12일 단계적 적용 개시",
-      "date": "2026-08-11",
-      "date_kst": "2026-08-11",
-      "url": "https://environment.ec.europa.eu/news/new-eu-rules-packaging-enter-application-2026-08-11_en",
-      "summary": "EU 집행위원회는 포장재 및 포장폐기물 규정(PPWR)의 적용이 2026년 8월 12일 시작된다고 밝혔다. 식품 접촉 포장재의 일정 수준 이상 PFAS 사용이 제한되며, 표시·재활용 등 추가 의무는 2028~2030년에 걸쳐 확대된다.",
-      "implication": "EU에 포장 제품을 공급하는 기업은 식품 접촉 포장재의 PFAS 함유 여부를 협력사에 확인하고, 2028~2030년 표시·재활용 의무에 맞춘 포장 설계 일정을 세워야 한다.",
-      "source_group": "규제·기준",
-      "curated": true,
-      "source_checked": true,
-      "review_status": "approved",
-      "verified_at": "2026-12-31",
-      "summary_type": "curated",
-      "summary_basis": "official_source_checked",
-      "esg_pillars": [
-        "E"
-      ],
-      "esg_topics": [
-        "자원순환",
-        "공급망"
-      ],
-      "daily_brief": false
+      "daily_brief": false,
+      "issue_group": "review-2026-deloitte-20260810"
     }
   ]
 }

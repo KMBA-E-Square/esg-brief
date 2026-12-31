@@ -2,6 +2,37 @@
   "month": "2026-07",
   "articles": [
     {
+      "kind": "regulation",
+      "id": "review-2026-kr-stewardship-code",
+      "date": "2026-07-24",
+      "publisher": "한국ESG기준원",
+      "policy_category": "announcement",
+      "title": "[보도자료] 한국 스튜어드십 코드 개정 발표",
+      "title_ko": "스튜어드십 코드 10년 만에 첫 개정…ESG 요소와 이행점검 명문화",
+      "url": "https://www.cgs.or.kr/news/press_view.jsp?no=243",
+      "link_type": "공식 원문",
+      "date_note": "발표일은 7월 24일 의결일 기준이며, 보도자료는 7월 27일에 게시됐습니다.",
+      "summary": "스튜어드십 코드 발전위원회가 7월 24일 개정안을 최종 의결했다. 기관투자자의 수탁자 책임 원칙인 스튜어드십 코드의 적용 자산군을 넓히고 ESG·지속가능성 요소, 협력적 관여활동, 이행점검을 명문화한 것이 핵심이다. 준비기간을 거쳐 2027년부터 본격 시행된다.",
+      "implication": "상장사는 2027년 정기주주총회 준비 단계부터 기관투자자의 ESG·이사회 점검 기준을 고려해 안건과 소통 계획을 마련해야 한다.",
+      "esg_pillars": [
+        "G"
+      ],
+      "esg_topics": [
+        "거버넌스",
+        "ESG 투자"
+      ],
+      "date_kst": "2026-07-24",
+      "published_at": "2026-07-24T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-kr-stewardship-code"
+    },
+    {
       "id": "review-2026-iea-minerals",
       "kind": "research",
       "publisher": "IEA",
@@ -27,7 +58,8 @@
         "공급망"
       ],
       "daily_brief": false,
-      "source_group": "국제기구·연구기관"
+      "source_group": "국제기구·연구기관",
+      "issue_group": "review-2026-iea-minerals"
     },
     {
       "id": "seed-fsc-20260708",
@@ -74,7 +106,8 @@
         "인적자본"
       ],
       "daily_brief": false,
-      "source_group": "국제기구·연구기관"
+      "source_group": "국제기구·연구기관",
+      "issue_group": "review-2026-oecd-employment"
     },
     {
       "id": "seed-eu-20260703",
@@ -121,38 +154,8 @@
         "탄소가격",
         "공급망"
       ],
-      "daily_brief": false
-    },
-    {
-      "kind": "regulation",
-      "id": "review-2026-kr-stewardship-code",
-      "date": "2026-07-24",
-      "publisher": "한국ESG기준원",
-      "policy_category": "announcement",
-      "title": "[보도자료] 한국 스튜어드십 코드 개정 발표",
-      "title_ko": "스튜어드십 코드 10년 만에 첫 개정…ESG 요소와 이행점검 명문화",
-      "url": "https://www.cgs.or.kr/news/press_view.jsp?no=243",
-      "link_type": "공식 원문",
-      "date_note": "발표일은 7월 24일 의결일 기준이며, 보도자료는 7월 27일에 게시됐습니다.",
-      "summary": "스튜어드십 코드 발전위원회가 7월 24일 개정안을 최종 의결했다. 기관투자자의 수탁자 책임 원칙인 스튜어드십 코드의 적용 자산군을 넓히고 ESG·지속가능성 요소, 협력적 관여활동, 이행점검을 명문화한 것이 핵심이다. 준비기간을 거쳐 2027년부터 본격 시행된다.",
-      "implication": "상장사는 2027년 정기주주총회 준비 단계부터 기관투자자의 ESG·이사회 점검 기준을 고려해 안건과 소통 계획을 마련해야 한다.",
-      "esg_pillars": [
-        "G"
-      ],
-      "esg_topics": [
-        "거버넌스",
-        "ESG 투자"
-      ],
-      "date_kst": "2026-07-24",
-      "published_at": "2026-07-24T12:00:00+09:00",
-      "curated": true,
-      "source_checked": true,
-      "review_status": "approved",
-      "verified_at": "2026-12-31",
-      "summary_type": "curated",
-      "summary_basis": "official_source_checked",
       "daily_brief": false,
-      "issue_group": "review-2026-kr-stewardship-code"
+      "issue_group": "review-2026-roland-berger-20260703"
     }
   ]
 }

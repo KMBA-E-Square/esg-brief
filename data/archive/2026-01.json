@@ -2,34 +2,6 @@
   "month": "2026-01",
   "articles": [
     {
-      "id": "review-2026-wef-global-risks",
-      "kind": "research",
-      "publisher": "World Economic Forum",
-      "title": "The Global Risks Report 2026",
-      "title_ko": "WEF, 2026 글로벌 리스크 보고서 발표",
-      "date": "2026-01-14",
-      "date_kst": "2026-01-14",
-      "published_at": "2026-01-14T12:00:00+09:00",
-      "url": "https://www.weforum.org/publications/global-risks-report-2026",
-      "summary": "WEF는 1,300명 이상 전문가 인식을 바탕으로 2026년 당면 위험과 2028년·2036년까지의 위험 전망을 비교했다. 지정학·경제 갈등, 극단적 기상, 사회적 양극화와 허위정보를 서로 연관된 위험으로 다룬다.",
-      "implication": "경영전략과 공급망·조직 위험을 한 영역의 ESG 이슈로만 보지 않고 교차 위험으로 검토할 필요가 있다.",
-      "summary_type": "curated",
-      "summary_basis": "official_source_checked",
-      "curated": true,
-      "verified_at": "2026-12-31",
-      "source_checked": true,
-      "review_status": "approved",
-      "esg_pillars": [
-        "ESG"
-      ],
-      "esg_topics": [
-        "주요 동향",
-        "거버넌스"
-      ],
-      "daily_brief": false,
-      "source_group": "국제기구·연구기관"
-    },
-    {
       "kind": "regulation",
       "id": "review-2026-kr-osh-disclosure",
       "date": "2026-01-29",
@@ -58,6 +30,64 @@
       "summary_basis": "official_source_checked",
       "daily_brief": false,
       "issue_group": "review-2026-kr-osh-disclosure"
+    },
+    {
+      "id": "review-2026-wef-global-risks",
+      "kind": "research",
+      "publisher": "World Economic Forum",
+      "title": "The Global Risks Report 2026",
+      "title_ko": "WEF, 2026 글로벌 리스크 보고서 발표",
+      "date": "2026-01-14",
+      "date_kst": "2026-01-14",
+      "published_at": "2026-01-14T12:00:00+09:00",
+      "url": "https://www.weforum.org/publications/global-risks-report-2026",
+      "summary": "WEF는 1,300명 이상 전문가 인식을 바탕으로 2026년 당면 위험과 2028년·2036년까지의 위험 전망을 비교했다. 지정학·경제 갈등, 극단적 기상, 사회적 양극화와 허위정보를 서로 연관된 위험으로 다룬다.",
+      "implication": "경영전략과 공급망·조직 위험을 한 영역의 ESG 이슈로만 보지 않고 교차 위험으로 검토할 필요가 있다.",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "curated": true,
+      "verified_at": "2026-12-31",
+      "source_checked": true,
+      "review_status": "approved",
+      "esg_pillars": [
+        "ESG"
+      ],
+      "esg_topics": [
+        "주요 동향",
+        "거버넌스"
+      ],
+      "daily_brief": false,
+      "source_group": "국제기구·연구기관",
+      "issue_group": "review-2026-wef-global-risks"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-ilo-employment-trends",
+      "date": "2026-01-14",
+      "publisher": "국제노동기구(ILO)",
+      "title": "Global job quality stagnates despite resilient growth",
+      "title_ko": "ILO, 실업률은 안정적이나 일자리 질 개선은 정체",
+      "url": "https://www.ilo.org/resource/news/global-job-quality-stagnates-despite-resilient-growth",
+      "source_group": "국제기구·연구기관",
+      "summary": "ILO는 2026년 세계 실업률을 4.9%로 전망하면서도 양질의 일자리 확대는 멈췄다고 진단했다. 약 3억 명의 노동자가 하루 3달러 미만으로 생활하고, 비공식 일자리 종사자는 21억 명에 이를 것으로 예상했다. 2025년 청년 실업률은 12.4%로 올랐다.",
+      "implication": "해외 사업장과 공급망을 둔 기업은 고용 규모뿐 아니라 임금·사회보장·고용 안정성까지 노동 위험 평가 항목에 반영할 수 있다.",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "인권·노동"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-01-14",
+      "published_at": "2026-01-14T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-ilo-employment-trends"
     },
     {
       "kind": "research",
@@ -89,35 +119,6 @@
       "daily_brief": false,
       "issue_group": "review-2026-wba-chrb",
       "date_note": "발표일은 WBA가 예고한 2026년 벤치마크 공개일 기준이며, 원문 페이지에는 날짜가 표시되지 않습니다."
-    },
-    {
-      "kind": "research",
-      "id": "review-2026-ilo-employment-trends",
-      "date": "2026-01-14",
-      "publisher": "국제노동기구(ILO)",
-      "title": "Global job quality stagnates despite resilient growth",
-      "title_ko": "ILO, 실업률은 안정적이나 일자리 질 개선은 정체",
-      "url": "https://www.ilo.org/resource/news/global-job-quality-stagnates-despite-resilient-growth",
-      "source_group": "국제기구·연구기관",
-      "summary": "ILO는 2026년 세계 실업률을 4.9%로 전망하면서도 양질의 일자리 확대는 멈췄다고 진단했다. 약 3억 명의 노동자가 하루 3달러 미만으로 생활하고, 비공식 일자리 종사자는 21억 명에 이를 것으로 예상했다. 2025년 청년 실업률은 12.4%로 올랐다.",
-      "implication": "해외 사업장과 공급망을 둔 기업은 고용 규모뿐 아니라 임금·사회보장·고용 안정성까지 노동 위험 평가 항목에 반영할 수 있다.",
-      "esg_pillars": [
-        "S"
-      ],
-      "esg_topics": [
-        "인권·노동"
-      ],
-      "link_type": "공식 원문",
-      "date_kst": "2026-01-14",
-      "published_at": "2026-01-14T12:00:00+09:00",
-      "curated": true,
-      "source_checked": true,
-      "review_status": "approved",
-      "verified_at": "2026-12-31",
-      "summary_type": "curated",
-      "summary_basis": "official_source_checked",
-      "daily_brief": false,
-      "issue_group": "review-2026-ilo-employment-trends"
     }
   ]
 }
