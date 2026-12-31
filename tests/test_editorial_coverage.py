@@ -23,12 +23,17 @@ class EditorialCoverageTests(unittest.TestCase):
         self.assertTrue(all(r.get('allow_ai') is False
                             for r in feed if r.get('source_group') in ('경영·학술 매체','국제기구·연구기관')))
 
-    def test_research_ui_has_new_filters_and_us_region(self):
+    def test_research_ui_and_broad_policy_filters(self):
         js=(ROOT/'assets/app.js').read_text(encoding='utf-8')
         self.assertIn("'인사이트·리서치'",js)
         self.assertIn("['editorial','경영·학술']",js)
         self.assertIn("['institutional','국제기구·연구기관']",js)
-        self.assertIn('data-region="미국"',js)
+        self.assertIn("['law','법률·규제']",js)
+        self.assertIn("['announcement','정책·발표']",js)
+        self.assertIn("['international','국제기구']",js)
+        self.assertIn('id="publisherSearch"',js)
+        self.assertIn('data-share-article',js)
+        self.assertNotIn('data-share-day',js)
         self.assertIn('researchType(r)===group',js)
         self.assertIn('data-consulting-sub',js)
 
