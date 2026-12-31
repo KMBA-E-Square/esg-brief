@@ -92,6 +92,34 @@
       "summary_type": "curated",
       "summary_basis": "manually_checked",
       "issue_group": "seed-eu-20260703"
+    },
+    {
+      "id": "review-2026-roland-berger-20260703",
+      "kind": "research",
+      "publisher": "Roland Berger",
+      "title": "Product carbon footprint: CO₂ as a strategic cost driver",
+      "title_ko": "롤랜드버거, 제품 탄소발자국의 원가·공급망 영향 분석",
+      "date": "2026-07-03",
+      "date_kst": "2026-07-03",
+      "url": "https://www.rolandberger.com/en/insights/publications/study/product-carbon-footprint-co2-as-a-strategic-cost-driver",
+      "summary": "롤랜드버거는 CBAM과 탄소가격제 변화로 제품에 내재된 탄소가 직접적인 원가 요소가 될 수 있다고 분석했다. 설계 단계부터 소재 변경·공급망 재편·제품 탄소발자국 데이터 관리가 필요하다고 제시했다.",
+      "implication": "원문에 제시된 실무 변화와 기업 대응 방향을 검토할 수 있다.",
+      "source_group": "컨설팅",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "기후·탄소",
+        "탄소가격",
+        "공급망"
+      ],
+      "daily_brief": false
     }
   ]
 }
