@@ -8,10 +8,9 @@ on:
       run_collection:
         type: boolean
         description: 'Collect new public sources before publishing?'
-        default: true
-  schedule:
-    # Asia/Seoul 05:00 = UTC 20:00 on the preceding calendar day.
-    - cron: '0 20 * * *'
+        default: false
+  # Automatic collection paused pending source quality and archival QA.
+  # Reactivate only after review workflow is tested.
 
 permissions:
   contents: write
