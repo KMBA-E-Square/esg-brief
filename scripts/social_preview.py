@@ -10,13 +10,14 @@ import html
 import os
 import re
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageDraw, ImageFont
 
-TITLE = "E-SQUARE Issue Brief"
+TITLE = "KMBA E-SQUARE ESG Issue Brief"
+INTRO = "고려대 KMBA ESG 동아리 E-SQUARE가 매일 아침 전하는 ESG 브리핑"
 CRIMSON = "#8B1538"
 INK = "#2B2730"
 MUTED = "#8C8187"
@@ -31,23 +32,40 @@ def site_url():
         return explicit.rstrip("/") + "/"
     repo = os.environ.get("GITHUB_REPOSITORY", "chltngur77/kmba-esg-brief")
     owner, name = repo.split("/", 1)
-    return f"https://{owner}.github.io/{name}/"
+    host = f"{owner.lower()}.github.io"
+    # A repository named <owner>.github.io is served from the domain root.
+    return f"https://{host}/" if name.lower() == host else f"https://{host}/{name}/"
 
 
 def brief_day(row):
     return row.get("date_kst") or row.get("date") or ""
 
 
-def latest_briefs(records):
+def korean_day(day):
+    """2026-12-31 -> 12월 31일 (목)"""
+    d = datetime.strptime(day, "%Y-%m-%d")
+    return f"{d.month}월 {d.day}일 ({'월화수목금토일'[d.weekday()]})"
+
+
+def briefing_date(now=None):
+    """Latest visible briefing day; mirrors briefingDate() in assets/app.js.
+
+    Today's briefing opens at 06:00 KST. Before that, yesterday is the latest.
+    """
+    kst = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("Asia/Seoul"))
+    day = kst.date() if kst.hour >= 6 else kst.date() - timedelta(days=1)
+    return day.isoformat()
+
+
+def latest_briefs(records, now=None, include_upcoming=False):
     """Exclude archived seed examples, and use the same date policy as the SPA."""
-    kst_today = datetime.now(ZoneInfo("Asia/Seoul")).date()
-    yesterday = (kst_today - timedelta(days=1)).isoformat()
+    latest_visible = "9999-12-31" if include_upcoming else briefing_date(now)
     grouped = defaultdict(list)
     for row in records:
         day = brief_day(row)
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
             continue
-        if day > yesterday or row.get("daily_brief") is not True:
+        if day > latest_visible or row.get("daily_brief") is not True:
             continue
         grouped[day].append(row)
     for day in grouped:
@@ -134,7 +152,7 @@ def meta(title, description, url, image):
 
 
 def add_meta(source_html, title, description, url, image):
-    doc = re.sub(r"<title>[^<]*</title>", "<title>"+html.escape(title)+"</title>", source_html, count=1)
+    doc = re.sub(r"<title>[^<]*</title>", "<title>"+html.escape(TITLE)+"</title>", source_html, count=1)
     doc = doc.replace("</head>", meta(title,description,url,image)+"\n</head>", 1)
     return doc
 
@@ -142,12 +160,15 @@ def add_meta(source_html, title, description, url, image):
 def build_social(out: Path, source_html: str, records: list[dict]) -> dict:
     base = site_url()
     groups = latest_briefs(records)
-    for day, rows in groups.items():
+    # Dated pages are built ahead so the share button works from 06:00 KST even
+    # when no rebuild has happened since; only the root preview waits for 06:00.
+    dated = latest_briefs(records, include_upcoming=True)
+    for day, rows in dated.items():
         image_url = base + "share/" + day + ".png"
         page_url = base + "brief/" + day + "/"
         create_card(out / "share" / (day + ".png"), day, rows)
-        title = f"{TITLE} | {day.replace('-', '.')}"
-        description = f"{day.replace('-', '.')} ESG 주요 이슈 {len(rows)}건 · KMBA E-SQUARE"
+        title = f"{TITLE} · {korean_day(day)}"
+        description = f"{INTRO} · 주요 이슈 {len(rows)}건"
         # Scrapers read these static tags. Human visitors follow an in-page JS redirect.
         target = out / "brief" / day / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -172,12 +193,12 @@ def build_social(out: Path, source_html: str, records: list[dict]) -> dict:
     latest_day = next(iter(groups), None)
     if latest_day:
         rows = groups[latest_day]
-        title = f"{TITLE} | {latest_day.replace('-', '.')}"
-        description = f"최근 ESG 브리핑 {latest_day.replace('-', '.')} · 주요 이슈 {len(rows)}건"
+        title = f"{TITLE} · {korean_day(latest_day)}"
+        description = f"{INTRO} · 주요 이슈 {len(rows)}건"
         image_url = base + "share/" + latest_day + ".png"
     else:
         title = TITLE
-        description = "KMBA E-SQUARE ESG Issue Brief · 뉴스 · 규제·기준 · 리포트"
+        description = INTRO
         # Build a generic date-free card when no genuine daily briefing exists.
         generic = out / "share" / "default.png"
         create_card(generic,"—",[])

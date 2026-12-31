@@ -124,7 +124,7 @@
     return roleControls(rows)+
       '<div class="section-heading"><h2>'+esc(niceDate(lastDay||latestAllowed))+' ESG 브리핑</h2>'+
       '<span class="section-actions"><span class="count">'+rows.length+'건</span>'+
-      ''+'</span></div>'+
+      (lastDay?shareBriefButton(lastDay):'')+'</span></div>'+
       '<p class="morning-byline">매일 오전 6시(KST) 기준 · 원문 확인 후 게시</p>'+note+daily+
       '<a class="archive-jump" href="#/briefings"><span><strong>날짜별 브리핑</strong><small>다른 날의 주요 이슈 보기</small></span><b aria-hidden="true">›</b></a>';
   }
@@ -153,7 +153,7 @@
     const intro=manual?'<p class="small-note">이 브리핑은 운영진이 확인한 자료만 게시합니다. 해외 발표는 기사별 원문 현지 날짜와 한국시간 날짜가 다를 수 있습니다.</p>':'';
     return '<a class="detail-back" href="#/briefings">‹ 날짜별 브리핑</a>'+
       sectionTitle('DAILY BRIEF',niceDate(day)+' 브리핑')+roleControls(rows)+
-      '<div class="toolbar"><span class="count">'+rows.length+'건</span><div class="section-actions"><a class="view-all" href="#/search">전체 검색 ›</a></div></div>'+
+      '<div class="toolbar"><span class="count">'+rows.length+'건</span><div class="section-actions">'+(rows.length?shareBriefButton(day):'')+'<a class="view-all" href="#/search">전체 검색 ›</a></div></div>'+
       (rows.length?'<div class="cards">'+ranked.map((r,i)=>articleCard(r,i,{showRole:true})).join('')+'</div>':empty('이 날짜의 브리핑은 없습니다','다른 날짜를 선택해 주세요.'))+
       intro;
   }
@@ -502,6 +502,7 @@
     const b=e.target.closest('button');
     if(!b)return;
     if(b.hasAttribute('data-share-article')){shareArticle(b.dataset.shareArticle,b);return;}
+    if(b.hasAttribute('data-share-day')){shareBrief(b.dataset.shareDay,b);return;}
     if(b.hasAttribute('data-open-date')){const v=$('#briefDate')?.value;if(v)go('#/daily/'+v);return;}
     if(b.hasAttribute('data-role-reset')){
       state.selectedRoles=[];try{localStorage.setItem(roleStoreKey,JSON.stringify([]));}catch(_){}
@@ -588,23 +589,33 @@
     const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=u;a.download='KMBA_ESG_'+kstDate()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
   }
+  function shareLink(url,title,text,button){
+    const fallback=()=>{
+      if(navigator.clipboard?.writeText){
+        navigator.clipboard.writeText(url).then(()=>{
+          const prior=button.dataset.label||(button.dataset.label=button.textContent);button.textContent='✓ 링크 복사됨';
+          setTimeout(()=>{if(button.isConnected)button.textContent=prior;},2200);
+        }).catch(()=>window.prompt('링크를 복사해 주세요',url));
+      }else window.prompt('링크를 복사해 주세요',url);
+    };
+    if(navigator.share){
+      navigator.share({title,text,url}).catch(e=>{if(e?.name!=='AbortError')fallback();});
+    }else fallback();
+  }
   function shareArticle(id,button){
     const article=state.articles.find(r=>r.id===id);if(!article)return;
     const url=new URL(window.location.pathname+window.location.search,window.location.origin);
     url.hash=articleHref(article);
-    const fallback=()=>{
-      if(navigator.clipboard?.writeText){
-        navigator.clipboard.writeText(url.href).then(()=>{
-          const prior=button.textContent;button.textContent='✓ 링크 복사됨';
-          setTimeout(()=>{if(button.isConnected)button.textContent=prior;},2200);
-        }).catch(()=>window.prompt('기사 링크를 복사해 주세요',url.href));
-      }else window.prompt('기사 링크를 복사해 주세요',url.href);
-    };
-    if(navigator.share){
-      navigator.share({title:recordTitle(article),text:'KMBA E-SQUARE ESG Issue Brief',url:url.href})
-        .catch(e=>{if(e?.name!=='AbortError')fallback();});
-    }else fallback();
+    shareLink(url.href,recordTitle(article),'KMBA E-SQUARE ESG Issue Brief',button);
   }
+  // Static page per day (scripts/social_preview.py) carries that day's preview card.
+  function shareBrief(day,button){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return;
+    const d=new Date(day+'T00:00:00Z');
+    const title='KMBA E-SQUARE ESG Issue Brief · '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 ('+'일월화수목금토'[d.getUTCDay()]+')';
+    shareLink(new URL('./brief/'+day+'/',window.location.href).href,title,title,button);
+  }
+  const shareBriefButton=day=>'<button type="button" class="share-brief-btn" data-share-day="'+esc(day)+'" aria-label="'+esc(niceDate(day))+' 브리핑 전체 공유">↗ 브리핑 공유</button>';
   const json=async path=>{
     const response=await fetch(path,{cache:'no-store'});
     if(!response.ok)throw new Error('HTTP '+response.status);

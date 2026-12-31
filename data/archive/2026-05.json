@@ -113,6 +113,66 @@
         "지속가능경영"
       ],
       "daily_brief": false
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-kr-delisting-rule",
+      "date": "2026-05-13",
+      "publisher": "금융위원회",
+      "policy_category": "law",
+      "title": "상장폐지 개혁방안(2.12일 발표) 시행을 위한 한국거래소 상장규정 개정 승인",
+      "title_ko": "금융위, 상장폐지 요건 강화 상장규정 개정 승인",
+      "url": "https://www.fsc.go.kr/no010101/86875",
+      "summary": "금융위원회가 시가총액·동전주·완전자본잠식·공시위반 등 4대 상장폐지 요건을 강화하거나 신설하는 한국거래소 상장규정 개정을 승인했다. 공시위반은 최근 1년 누적 벌점 기준이 15점에서 10점으로 낮아지고, 중대하고 고의적인 위반은 한 번이라도 심사 대상이 된다. 시가총액·동전주·공시위반 요건은 7월 1일부터 적용된다.",
+      "implication": "공시 오류가 상장 유지 위험으로 이어질 수 있으므로 상장사는 공시 내부통제와 누적 벌점을 상시 점검해야 한다.",
+      "esg_pillars": [
+        "G"
+      ],
+      "esg_topics": [
+        "거버넌스",
+        "윤리·준법"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-05-13",
+      "published_at": "2026-05-13T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-kr-delisting-rule"
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-kr-accounting-fraud",
+      "date": "2026-05-21",
+      "publisher": "금융위원회",
+      "policy_category": "law",
+      "title": "자본시장법·외부감사법 시행령 개정안 국무회의 의결",
+      "title_ko": "회계부정 제재 강화…신고포상금 지급상한 전면 폐지",
+      "url": "https://www.fsc.go.kr/no010101/86937",
+      "summary": "자본시장법과 외부감사법 시행령 개정안이 5월 20일 국무회의에서 의결됐다. 불공정거래 30억 원, 회계부정 10억 원이던 신고포상금 상한을 없애고, 회계부정이 여러 해 이어지면 과징금을 매년 20~30% 가중한다. 보수를 받지 않았더라도 분식회계로 경제적 이익을 얻은 실질 책임자에게 과징금을 부과할 근거도 마련했다.",
+      "implication": "내부 신고 유인이 커지므로 감사위원회와 재무 부서는 내부신고 처리 절차와 내부회계관리제도의 실효성을 점검할 필요가 있다.",
+      "esg_pillars": [
+        "G"
+      ],
+      "esg_topics": [
+        "윤리·준법",
+        "거버넌스"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-05-21",
+      "published_at": "2026-05-21T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-kr-accounting-fraud"
     }
   ]
 }

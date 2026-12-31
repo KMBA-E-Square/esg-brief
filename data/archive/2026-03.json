@@ -28,6 +28,124 @@
       ],
       "daily_brief": false,
       "source_group": "국제기구·연구기관"
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-eu-climate-law-2040",
+      "date": "2026-03-05",
+      "publisher": "Council of the EU",
+      "policy_category": "law",
+      "title": "2040 climate target: Council gives final green light",
+      "title_ko": "EU 이사회, 2040년 온실가스 순배출 90% 감축 목표 최종 채택",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/03/05/2040-climate-target-council-gives-final-green-light/",
+      "summary": "EU 이사회가 유럽기후법 개정안을 최종 채택해 2040년 순배출을 1990년 대비 90% 줄이는 구속력 있는 중간 목표를 세웠다. 2036년부터는 1990년 배출량의 5% 한도에서 국제 감축실적을 활용할 수 있다. 도로 운송·건물 배출권거래제(ETS2)의 전면 시행은 2027년에서 2028년으로 미뤄졌다.",
+      "implication": "EU에 진출한 기업은 2030년 이후 감축 경로와 배출권 비용 가정을 새 목표에 맞춰 다시 검토할 필요가 있다.",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "기후·탄소"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-03-05",
+      "published_at": "2026-03-05T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-eu-climate-law-2040"
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-kr-union-act",
+      "date": "2026-03-09",
+      "publisher": "고용노동부",
+      "policy_category": "law",
+      "title": "3월 10일, 개정 노동조합법 2·3조 시행",
+      "title_ko": "개정 노동조합법 3월 10일 시행…원청·하청 교섭 제도화",
+      "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19047",
+      "summary": "개정 노동조합법 2·3조가 2026년 3월 10일부터 시행됐다. 근로계약 당사자가 아니어도 근로조건을 실질적·구체적으로 지배·결정하는 지위에 있으면 그 범위에서 사용자로 본다. 근로조건에 영향을 미치는 사업경영상 결정도 노동쟁의 대상에 포함될 수 있다.",
+      "implication": "협력사 인력을 활용하는 기업은 근로조건에 미치는 실질적 영향의 범위와 교섭 요구 대응 절차를 구매·인사·법무 부서가 함께 정리해야 한다.",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "인권·노동",
+        "공급망"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-03-09",
+      "published_at": "2026-03-09T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-kr-union-act"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-deloitte-human-capital",
+      "date": "2026-03-04",
+      "publisher": "Deloitte",
+      "title": "2026 Global Human Capital Trends: From tensions to tipping points",
+      "title_ko": "딜로이트, 2026 글로벌 인적자본 트렌드 발표",
+      "url": "https://www.deloitte.com/us/en/about/press-room/deloitte-report-winning-organizations-will-build-the-human-advantage.html",
+      "summary": "딜로이트 조사에서 경영진의 85%가 조직의 적응 역량을 필수로 꼽았지만, 이를 선도한다고 답한 비율은 7%에 그쳤다. 경영진의 60%가 의사결정에 AI를 쓰는 반면 잘 관리한다는 응답은 5%였다. 노동자의 42%는 소속 조직이 AI가 사람에게 미치는 영향을 평가하지 않는다고 답했다.",
+      "implication": "인사 부서는 AI 도입 성과를 효율뿐 아니라 직원의 신뢰·역량·업무 부담 지표와 함께 관리할 필요가 있다.",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "인적자본",
+        "AI"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-03-04",
+      "published_at": "2026-03-04T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-deloitte-human-capital"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-rra-governance",
+      "date": "2026-03-23",
+      "publisher": "Russell Reynolds Associates",
+      "title": "Global Corporate Governance Trends for 2026",
+      "title_ko": "러셀레이놀즈, 2026 글로벌 기업지배구조 동향 분석",
+      "url": "https://corpgov.law.harvard.edu/2026/03/23/global-corporate-governance-trends-for-2026/",
+      "link_type": "하버드 로스쿨 포럼 게재",
+      "source_group": "컨설팅",
+      "summary": "글로벌 인사자문사 러셀레이놀즈가 각국 전문가 논의를 토대로 AI 감독, 이사회 교체·평가 확대, 주주 감시 강화, 실용적 ESG, 지정학 위험을 공통 동향으로 제시했다. ESG는 선언보다 실행과 보고의 감독으로 초점이 옮겨가고 있다고 분석했다.",
+      "implication": "이사회는 전략과 재무성과에 실제로 중요한 지속가능성 과제를 가려내고, ESG 공시에도 재무보고 수준의 통제를 적용하는지 점검할 수 있다.",
+      "esg_pillars": [
+        "G"
+      ],
+      "esg_topics": [
+        "거버넌스",
+        "지속가능경영"
+      ],
+      "date_kst": "2026-03-23",
+      "published_at": "2026-03-23T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "manually_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-rra-governance"
     }
   ]
 }

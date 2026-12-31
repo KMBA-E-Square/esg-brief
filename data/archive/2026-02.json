@@ -56,6 +56,122 @@
       ],
       "daily_brief": false,
       "source_group": "국제기구·연구기관"
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-us-epa-endangerment",
+      "date": "2026-02-12",
+      "publisher": "U.S. EPA",
+      "policy_category": "law",
+      "title": "Final Rule: Rescission of the Greenhouse Gas Endangerment Finding and Motor Vehicle Greenhouse Gas Emission Standards",
+      "title_ko": "미국 EPA, 온실가스 위해성 판단과 차량 배출기준 폐지 확정",
+      "url": "https://www.epa.gov/regulations-emissions-vehicles-and-engines/final-rule-rescission-greenhouse-gas-endangerment",
+      "summary": "미국 환경보호청(EPA)이 온실가스 규제의 전제였던 2009년 위해성 판단을 철회하고, 도로 차량과 엔진에 적용하던 연방 온실가스 배출기준을 모두 폐지했다. 제조사의 온실가스 측정·관리·보고 의무도 사라진다. 기존 대기오염물질 규제는 그대로 유지된다.",
+      "implication": "미국 연방 규제는 완화됐으나 EU와 캘리포니아 등의 요건은 별개이므로, 자동차·부품 기업은 판매 지역별로 규제 대응을 나눠 관리해야 한다.",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "기후·탄소"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-02-12",
+      "published_at": "2026-02-12T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-us-epa-endangerment"
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-kr-commercial-act",
+      "date": "2026-02-25",
+      "publisher": "법무부",
+      "policy_category": "law",
+      "title": "자기주식 소각을 의무화하는 「상법」 개정안 국회 본회의 통과",
+      "title_ko": "자기주식 소각 의무화 상법 개정안 국회 통과",
+      "url": "https://www.moj.go.kr/bbs/moj/182/603762/artclView.do",
+      "summary": "회사가 취득한 자기주식을 원칙적으로 소각하도록 하는 상법 개정안이 2월 25일 국회 본회의를 통과했다. 예외적으로 보유하거나 처분하려면 주주총회의 승인을 받아야 한다. 법무부는 자기주식의 편법적 활용 방지와 주주환원을 취지로 제시했다.",
+      "implication": "자기주식을 보유한 기업은 소각 일정과 예외 보유 사유, 주주총회 안건을 재무·법무·IR 부서가 함께 점검해야 한다.",
+      "esg_pillars": [
+        "G"
+      ],
+      "esg_topics": [
+        "거버넌스"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-02-25",
+      "published_at": "2026-02-25T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-kr-commercial-act"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-pwc-governance-trends",
+      "date": "2026-02-08",
+      "publisher": "PwC",
+      "title": "2026 Corporate Governance Trends to Watch",
+      "title_ko": "PwC, 2026년 이사회가 주목할 지배구조 동향 5가지",
+      "url": "https://corpgov.law.harvard.edu/2026/02/08/2026-corporate-governance-trends-to-watch/",
+      "link_type": "하버드 로스쿨 포럼 게재",
+      "summary": "PwC는 2026년 미국 이사회의 과제로 주주 소통 방식의 변화, 이사회의 AI 활용, 실효성 있는 이사회 평가, 인수합병 재개, 최고경영자 승계를 꼽았다. 규제 변화로 주주제안의 역할이 줄어드는 만큼 이사회가 먼저 투자자와 대화할 필요가 있다고 본다.",
+      "implication": "이사회 지원 부서는 외부기관을 활용한 이사회 평가와 연중 투자자 소통 계획을 점검 항목으로 삼을 수 있다.",
+      "esg_pillars": [
+        "G"
+      ],
+      "esg_topics": [
+        "거버넌스"
+      ],
+      "date_kst": "2026-02-08",
+      "published_at": "2026-02-08T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "manually_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-pwc-governance-trends"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-knowthechain-food",
+      "date": "2026-02-05",
+      "publisher": "Business and Human Rights Centre",
+      "title": "2026 KnowTheChain food and beverage benchmark",
+      "title_ko": "식음료 기업의 강제노동 대응 평균 100점 만점에 15점",
+      "url": "https://www.business-humanrights.org/en/from-us/briefings/2026-knowthechain-food-and-beverage-benchmark/",
+      "source_group": "국제기구·연구기관",
+      "summary": "세계 주요 식음료 기업의 공급망 강제노동 대응을 평가한 결과 평균 15점으로 직전 평가보다 낮아졌다. 50점을 넘은 기업은 호주 유통사 콜스와 울워스 두 곳뿐이다. 의무 실사·공시나 수입 금지 제도가 있는 지역에 본사를 둔 기업의 점수가 상대적으로 높았다.",
+      "implication": "식품·유통 기업은 협력사 점검이 노동자 면담과 실제 구제 조치로 이어지는지, 구매 단가와 납기가 노동 위험을 키우지 않는지 확인해야 한다.",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "인권·노동",
+        "공급망"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-02-05",
+      "published_at": "2026-02-05T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-knowthechain-food"
     }
   ]
 }

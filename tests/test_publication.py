@@ -40,7 +40,7 @@ class ReviewGateTests(unittest.TestCase):
         self.assertTrue(all(publishable(x) for x in public))
         self.assertEqual(meta["raw_count"],len(rows))
         self.assertEqual(len([r for r in public if r.get("id") in
-                  ("seed-deloitte-2026","seed-bcg-2026","seed-mckinsey-2026")]),3)
+                  ("seed-deloitte-2026","review-2026-bcg-20260518","seed-mckinsey-2026")]),3)
 
     def test_public_builder_quarantines_discovered_materials(self):
         import build_site
@@ -50,7 +50,8 @@ class ReviewGateTests(unittest.TestCase):
             rows=payload['articles']
             ids={r['id'] for r in rows}
             self.assertIn('seed-deloitte-2026',ids)
-            self.assertIn('seed-bcg-2026',ids)
+            self.assertIn('review-2026-bcg-20260518',ids)
+            self.assertNotIn('seed-bcg-2026',ids)  # same report, registered twice
             self.assertIn('seed-mckinsey-2026',ids)
             self.assertIn('manual-20261229-kr-circular',ids)
             self.assertFalse(any(r.get('id','').startswith('auto-') for r in rows))
