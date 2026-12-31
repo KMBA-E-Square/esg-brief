@@ -133,6 +133,65 @@
       "summary_basis": "official_source_checked",
       "daily_brief": false,
       "issue_group": "review-2026-pwc-directors-survey"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-wef-gender-gap",
+      "date": "2026-09-16",
+      "publisher": "세계경제포럼(WEF)",
+      "title": "Global Gender Gap Report 2026",
+      "title_ko": "WEF, 세계 성별 격차 69.2% 해소…완전 평등까지 120년",
+      "url": "https://www.weforum.org/publications/global-gender-gap-report-2026/",
+      "source_group": "국제기구·연구기관",
+      "summary": "145개국을 분석한 20번째 보고서로, 세계 성별 격차는 69.2% 해소됐다. 현재 속도라면 완전한 평등까지 120년이 걸린다. 여성 비율은 신입 직급 46%에서 최고경영진 23%로 절반이 되며, 재무·운영 책임자처럼 최고경영자로 이어지는 직책에서도 여성이 적다.",
+      "implication": "인사 부서는 전체 여성 비율과 함께 직급별 감소 구간, 핵심 보직 배치, 경력 공백 이후의 승진 격차를 관리지표로 살펴볼 수 있다.",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "다양성·포용"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-09-16",
+      "published_at": "2026-09-16T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-wef-gender-gap"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-pwc-workforce",
+      "date": "2026-09-29",
+      "publisher": "PwC",
+      "title": "Global Workforce Hopes and Fears Survey 2026: Unlock the workforce advantage",
+      "title_ko": "PwC, AI 활용 격차가 직원의 성장 기회와 신뢰 격차로 확대",
+      "url": "https://www.pwc.com/gx/en/1/issues/workforce/hopes-and-fears.html",
+      "source_group": "컨설팅",
+      "summary": "PwC가 세계 근로자 약 5만 명을 조사한 결과 64%가 지난 1년간 업무에 AI를 사용했다. 그러나 전체의 56%를 차지하는 핵심 실무 인력은 AI와 학습 기회가 부족하고, 이 집단에서 최고경영진을 신뢰하는 비율은 33%에 그쳤다. 전체 근로자의 학습 자원 접근성은 59%에서 51%로 낮아졌다.",
+      "implication": "기업은 AI 도입률보다 직무 재설계와 학습 시간 보장, 직원 집단별 교육 접근성을 인적자본 지표로 함께 관리할 필요가 있다.",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "인적자본",
+        "AI"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-09-29",
+      "published_at": "2026-09-29T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-pwc-workforce"
     }
   ]
 }

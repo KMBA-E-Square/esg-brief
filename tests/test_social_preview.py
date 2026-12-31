@@ -1,4 +1,6 @@
 import sys, unittest, tempfile
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
 from social_preview import latest_briefs, build_social
@@ -11,6 +13,13 @@ class SocialPreviewTests(unittest.TestCase):
         items=[{"id":"one","date":"2026-12-29","daily_brief":True,
                 "curated":True,"title":"Renewable electricity","esg_pillars":["E"],"esg_topics":["에너지"]}]
         self.assertIn("2026-12-29",latest_briefs(items))
+    def test_todays_briefing_opens_at_six_kst_like_the_home_page(self):
+        rows=[{"id":d,"date":d,"daily_brief":True} for d in ("2026-12-30","2026-12-31","2027-01-01")]
+        at=lambda h,m=0: datetime(2026,12,31,h,m,tzinfo=ZoneInfo("Asia/Seoul"))
+        self.assertEqual(next(iter(latest_briefs(rows,at(5,59)))),"2026-12-30")
+        self.assertEqual(next(iter(latest_briefs(rows,at(6)))),"2026-12-31")
+        # 23:30 KST is still the previous UTC day's afternoon; no future briefing leaks.
+        self.assertEqual(next(iter(latest_briefs(rows,at(23,30)))),"2026-12-31")
     def test_dated_page_has_absolute_og_tags_and_png(self):
         rows=[{"id":"one","date":"2026-12-29","daily_brief":True,
                 "curated":True,"title_ko":"태양광 사업","esg_pillars":["E"],"esg_topics":["에너지"]}]

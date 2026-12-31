@@ -151,8 +151,8 @@
       "policy_category": "announcement",
       "title": "기업지배구조보고서 공시를 통해 상장회사의 주주보호와 주주환원 노력을 확대해 나가겠습니다.",
       "title_ko": "금융위, 기업지배구조보고서 가이드라인 개정방안 발표",
-      "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=289132&topic=L",
-      "link_type": "공공기관 전재 (KDI)",
+      "url": "https://www.fsc.go.kr/no010101/88091",
+      "link_type": "공식 원문",
       "summary": "금융위원회가 집중투표제 관련 이사 수·임기 공시, 중복상장·유상증자 시 주주보호 조치, 배당·자기주식의 다년도 정보 공시를 강화하는 가이드라인 개정방안을 발표했다. 코스피 상장사 826곳 전체가 2026년부터 보고서를 공시하고 있으며, 개정 사항은 2027년에 제출하는 보고서부터 적용된다.",
       "implication": "IR·이사회 지원 부서는 이사 구성 변경 사유와 주주보호 조치의 근거를 2026년 의사록 단계부터 남겨 두어야 한다.",
       "esg_pillars": [
@@ -169,9 +169,10 @@
       "review_status": "approved",
       "verified_at": "2026-12-31",
       "summary_type": "curated",
-      "summary_basis": "manually_checked",
+      "summary_basis": "official_source_checked",
       "daily_brief": false,
-      "issue_group": "review-2026-kr-cg-report-guideline"
+      "issue_group": "review-2026-kr-cg-report-guideline",
+      "date_note": "발표일은 11월 6일이며, 금융위원회 누리집에는 11월 5일자로 등록되어 있습니다."
     }
   ]
 }

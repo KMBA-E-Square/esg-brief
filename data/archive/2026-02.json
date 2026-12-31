@@ -142,6 +142,36 @@
       "summary_basis": "manually_checked",
       "daily_brief": false,
       "issue_group": "review-2026-pwc-governance-trends"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-knowthechain-food",
+      "date": "2026-02-05",
+      "publisher": "Business and Human Rights Centre",
+      "title": "2026 KnowTheChain food and beverage benchmark",
+      "title_ko": "식음료 기업의 강제노동 대응 평균 100점 만점에 15점",
+      "url": "https://www.business-humanrights.org/en/from-us/briefings/2026-knowthechain-food-and-beverage-benchmark/",
+      "source_group": "국제기구·연구기관",
+      "summary": "세계 주요 식음료 기업의 공급망 강제노동 대응을 평가한 결과 평균 15점으로 직전 평가보다 낮아졌다. 50점을 넘은 기업은 호주 유통사 콜스와 울워스 두 곳뿐이다. 의무 실사·공시나 수입 금지 제도가 있는 지역에 본사를 둔 기업의 점수가 상대적으로 높았다.",
+      "implication": "식품·유통 기업은 협력사 점검이 노동자 면담과 실제 구제 조치로 이어지는지, 구매 단가와 납기가 노동 위험을 키우지 않는지 확인해야 한다.",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "인권·노동",
+        "공급망"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-02-05",
+      "published_at": "2026-02-05T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-knowthechain-food"
     }
   ]
 }

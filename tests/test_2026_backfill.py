@@ -43,4 +43,14 @@ class BackfillTests(unittest.TestCase):
   for pillar in ('S','G'):
    self.assertGreaterEqual(sum(pillar in r['esg_pillars'] for r in rows),8,pillar)
 
+ def test_no_source_is_published_twice(self):
+  published,_=select_public(load_all())
+  urls=[r['url'].rstrip('/') for r in published]
+  self.assertEqual(sorted({u for u in urls if urls.count(u)>1}),[])
+
+ def test_social_insights_are_represented(self):
+  published,_=select_public(load_all())
+  rows=enrich_records([r for r in published if r.get('kind')=='research'])
+  self.assertGreaterEqual(sum('S' in r['esg_pillars'] for r in rows),8)
+
 if __name__=='__main__':unittest.main()

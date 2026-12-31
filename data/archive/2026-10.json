@@ -124,11 +124,11 @@
       "date": "2026-10-27",
       "publisher": "고용노동부",
       "policy_category": "law",
-      "title": "노사정이 함께 만드는 안전한 일터 구축을 위한 제도적 기반 - 산업안전보건법 개정·공포 -",
+      "title": "1년간 3명 이상 산재 사망 기업에 영업이익 5% 과징금",
       "title_ko": "산업안전보건법 개정 공포…반복 사망사고에 영업이익 5% 이내 과징금",
-      "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20147",
-      "summary": "안전·보건조치 의무를 위반해 1년간 3명 이상이 산업재해로 숨지면 사업주에게 3년 평균 영업이익의 5% 이내에서 과징금을 부과하는 개정 산업안전보건법이 공포됐다. 영업이익이 없거나 그 5%가 30억 원에 못 미치면 30억 원 범위에서 부과한다. 징수액은 산업재해 예방에 쓰인다.",
-      "implication": "중대재해가 손익에 직접 반영될 수 있으므로 재무 부서도 안전 위험을 충당·투자 의사결정에 포함해야 하며, 조항별 시행일은 원문에서 확인해야 한다.",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148974361",
+      "summary": "안전·보건조치 의무를 위반해 1년간 3명 이상이 산업재해로 숨지면 사업주에게 3년 평균 영업이익의 5% 이내에서 과징금을 부과하는 개정 산업안전보건법이 공포됐다. 영업이익이 없거나 그 5%가 30억 원에 못 미치면 30억 원 범위에서 부과한다. 과징금과 작업중지권 확대는 2027년 4월 28일 시행된다.",
+      "implication": "중대재해가 손익에 직접 반영될 수 있으므로 재무 부서도 안전 위험을 투자 의사결정에 포함하고, 2027년 4월 시행 전에 원청·하청의 작업중지 절차를 점검해야 한다.",
       "esg_pillars": [
         "S"
       ],
@@ -136,7 +136,7 @@
         "안전·보건",
         "윤리·준법"
       ],
-      "link_type": "공식 원문",
+      "link_type": "정부 공식 발표 (정책브리핑)",
       "date_kst": "2026-10-27",
       "published_at": "2026-10-27T12:00:00+09:00",
       "curated": true,
@@ -155,9 +155,9 @@
       "publisher": "Harvard Business Review",
       "title": "The Politics of Sustainability Have Changed. The Business Case Hasn’t.",
       "title_ko": "HBR, 정치 환경이 바뀌어도 지속가능경영의 사업적 근거는 유효",
-      "url": "https://hbr.org/2026/10/the-politics-of-sustainability-have-changed-the-business-case-hasnt",
+      "url": "https://www.stern.nyu.edu/experience-stern/about/departments-centers-initiatives/centers-of-research/center-sustainable-business/news-events/news-insights/harvard-business-review-politics-sustainability-have-changed-business-case-hasnt",
       "source_group": "경영·학술 매체",
-      "date_note": "유료 기사일 수 있으며, 요약은 저자가 소속된 뉴욕대 스턴 경영대학원의 공식 소개문을 바탕으로 작성했습니다.",
+      "date_note": "HBR 원문은 유료 기사일 수 있어, 무료로 읽을 수 있는 뉴욕대 스턴 경영대학원의 공식 소개문으로 연결합니다. 원문 링크는 소개문 하단에 있으며, 요약은 이 소개문과 HBR 공식 상품 소개를 바탕으로 작성했습니다.",
       "summary": "뉴욕대 스턴 경영대학원의 텐지 웰란 교수는 정치·경제의 우선순위가 바뀌어도 지속가능성이 사업 전략의 일부라고 주장한다. 자원순환, 탈탄소, 지속가능한 조달, 직원 복지를 재무성과를 높일 수 있는 네 영역으로 제시하고, 비용·위험 절감과 매출 효과를 측정하는 데 초점을 둔다.",
       "implication": "재무·전략 부서는 지속가능경영 과제를 비용 절감, 위험 감소, 매출 기여로 나눠 투자수익을 측정하는 방식을 참고할 수 있다.",
       "esg_pillars": [
@@ -166,7 +166,7 @@
       "esg_topics": [
         "지속가능경영"
       ],
-      "link_type": "공식 원문",
+      "link_type": "저자 소속기관 소개문",
       "date_kst": "2026-10-07",
       "published_at": "2026-10-07T12:00:00+09:00",
       "curated": true,

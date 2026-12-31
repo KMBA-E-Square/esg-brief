@@ -10,7 +10,7 @@ import html
 import os
 import re
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -38,16 +38,25 @@ def brief_day(row):
     return row.get("date_kst") or row.get("date") or ""
 
 
-def latest_briefs(records):
+def briefing_date(now=None):
+    """Latest visible briefing day; mirrors briefingDate() in assets/app.js.
+
+    Today's briefing opens at 06:00 KST. Before that, yesterday is the latest.
+    """
+    kst = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("Asia/Seoul"))
+    day = kst.date() if kst.hour >= 6 else kst.date() - timedelta(days=1)
+    return day.isoformat()
+
+
+def latest_briefs(records, now=None):
     """Exclude archived seed examples, and use the same date policy as the SPA."""
-    kst_today = datetime.now(ZoneInfo("Asia/Seoul")).date()
-    yesterday = (kst_today - timedelta(days=1)).isoformat()
+    latest_visible = briefing_date(now)
     grouped = defaultdict(list)
     for row in records:
         day = brief_day(row)
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
             continue
-        if day > yesterday or row.get("daily_brief") is not True:
+        if day > latest_visible or row.get("daily_brief") is not True:
             continue
         grouped[day].append(row)
     for day in grouped:

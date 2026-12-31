@@ -58,6 +58,66 @@
       "summary_basis": "official_source_checked",
       "daily_brief": false,
       "issue_group": "review-2026-kr-osh-disclosure"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-wba-chrb",
+      "date": "2026-01-13",
+      "publisher": "World Benchmarking Alliance",
+      "title": "Corporate Human Rights Benchmark 2026",
+      "title_ko": "WBA, 고위험 업종 105개사의 인권경영 수준 평가",
+      "url": "https://www.worldbenchmarkingalliance.org/benchmark/corporate-human-rights-benchmark",
+      "source_group": "국제기구·연구기관",
+      "summary": "비영리 평가기관 WBA가 식품·의류·채굴·전자·자동차 업종 105개사의 인권 정책과 실사, 구제 절차를 평가했다. 80%가 직전 평가보다 개선됐지만, 주요 공급업체의 이름과 위치를 공개한 기업은 24%에 그쳤다. 이사회가 인권 전략을 검토하는 비율은 47%에서 75%로 늘었다.",
+      "implication": "구매·ESG 부서는 협력사 계약의 인권 조항에 그치지 않고 주요 공급업체 공개와 책임 있는 구매 관행까지 점검 범위를 넓힐 필요가 있다.",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "인권·노동",
+        "공급망"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-01-13",
+      "published_at": "2026-01-13T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-wba-chrb",
+      "date_note": "발표일은 WBA가 예고한 2026년 벤치마크 공개일 기준이며, 원문 페이지에는 날짜가 표시되지 않습니다."
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-ilo-employment-trends",
+      "date": "2026-01-14",
+      "publisher": "국제노동기구(ILO)",
+      "title": "Global job quality stagnates despite resilient growth",
+      "title_ko": "ILO, 실업률은 안정적이나 일자리 질 개선은 정체",
+      "url": "https://www.ilo.org/resource/news/global-job-quality-stagnates-despite-resilient-growth",
+      "source_group": "국제기구·연구기관",
+      "summary": "ILO는 2026년 세계 실업률을 4.9%로 전망하면서도 양질의 일자리 확대는 멈췄다고 진단했다. 약 3억 명의 노동자가 하루 3달러 미만으로 생활하고, 비공식 일자리 종사자는 21억 명에 이를 것으로 예상했다. 2025년 청년 실업률은 12.4%로 올랐다.",
+      "implication": "해외 사업장과 공급망을 둔 기업은 고용 규모뿐 아니라 임금·사회보장·고용 안정성까지 노동 위험 평가 항목에 반영할 수 있다.",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "인권·노동"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-01-14",
+      "published_at": "2026-01-14T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-ilo-employment-trends"
     }
   ]
 }
