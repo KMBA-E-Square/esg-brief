@@ -204,13 +204,14 @@
     return r.isRule?'law':'announcement';
   };
   function regulationPage(){
-    const categories=[['all','전체'],['law','법률·규제'],['announcement','정책·발표'],['international','국제기구']];
+    const categories=[['all','전체'],['law','법률·규제'],['announcement','정책·발표'],['international','국제 합의·권고']];
     const tracker=state.regs.map(r=>({...r,isRule:true,kind:'regulation',date:r.published_at||r.verified_at}));
     const published=state.articles.filter(r=>r.kind==='regulation');
     const rows=sorted([...tracker,...published].filter(r=>state.regMode==='all'||policyClass(r)===state.regMode));
-    return sectionTitle('POLICY','정책','법률·규제부터 정부 발표와 국제기구의 방향까지')+
+    return sectionTitle('POLICY','정책','정부 정책·법률과 국제기구의 합의·권고 사항')+
       '<div class="toolbar"><div class="segment policy-tabs" aria-label="정책 자료 분류">'+
       categories.map(([k,v])=>'<button data-reg-mode="'+k+'" class="'+(state.regMode===k?'active':'')+'" aria-pressed="'+(state.regMode===k)+'">'+v+'</button>').join('')+'</div></div>'+
+      (state.regMode==='international'?'<p class="small-note policy-note">UN·ILO·UNFCCC 등의 공식 합의·권고·행동계획입니다. 연구·전망 보고서는 인사이트에서 확인할 수 있습니다.</p>':'')+
       '<div class="toolbar"><span class="count">확인 자료 '+rows.length+'건</span><a class="view-all" href="#/search">통합 검색 ›</a></div>'+
       (rows.length?'<div class="cards">'+rows.slice(0,state.visible).map((r,i)=>r.isRule?ruleCard(r):articleCard(r,i)).join('')+'</div>':empty('해당 분류의 자료가 없습니다','원문과 날짜를 검증한 자료를 추가하고 있습니다.'))+
       (rows.length>state.visible?'<button class="list-more" data-load-more>더 보기 ('+(rows.length-state.visible)+'건 남음)</button>':'')+
@@ -224,7 +225,7 @@
   function reportPage(){
     const all=state.articles.filter(r=>r.kind==='research'&&(state.reportYear==='all'||recordDay(r).startsWith(state.reportYear)));
     const group=state.group;
-    const primary=[['all','전체'],['consulting','컨설팅'],['editorial','경영·학술'],['institutional','국제기구·연구기관']];
+    const primary=[['all','전체'],['consulting','컨설팅'],['editorial','경영·학술'],['institutional','국제 연구·보고서']];
     const consulting=[['all','컨설팅 전체'],['MBB','MBB'],['Big4','Big4'],['Other','기타 컨설팅']];
     const filtered=all.filter(r=>group==='all'||researchType(r)===group);
     const consultingRows=filtered.filter(r=>researchType(r)==='consulting'&&(state.consultingSub==='all'||groupOf(r)===state.consultingSub));
@@ -233,11 +234,12 @@
     if(state.consultingFirm!=='all'&&!firms.includes(state.consultingFirm))state.consultingFirm='all';
     const rows=sorted(filtered.filter(r=>group!=='consulting'||((state.consultingSub==='all'||groupOf(r)===state.consultingSub)&&(state.consultingFirm==='all'||r.publisher===state.consultingFirm))));
     const yearOptions=[['2026','2026년'],['all','전체 기간']];
-    return sectionTitle('INSIGHTS','인사이트·리서치')+
+    return sectionTitle('INSIGHTS','인사이트·리서치','컨설팅 및 연구기관이 발행한 분석·전망·조사 보고서')+
       '<div class="toolbar insight-year"><label>자료 발행연도 <select id="reportYear">'+
       yearOptions.map(([k,v])=>'<option value="'+k+'"'+(state.reportYear===k?' selected':'')+'>'+v+'</option>').join('')+'</select></label></div>'+
       '<div class="toolbar"><div class="segment" aria-label="인사이트 발행기관 분류">'+primary.map(([k,v])=>
        '<button data-group="'+esc(k)+'" class="'+(group===k?'active':'')+'">'+v+'</button>').join('')+'</div></div>'+
+      (group==='institutional'?'<p class="small-note policy-note">IEA·OECD·세계은행 등의 조사·통계·시장 전망과 심층 보고서입니다. 국제 협약·권고는 정책에서 확인할 수 있습니다.</p>':'')+
       (group==='consulting'?'<div class="toolbar"><div class="segment consulting-subgroup" aria-label="컨설팅 회사 그룹">'+
         consulting.map(([k,v])=>'<button data-consulting-sub="'+esc(k)+'" class="'+(state.consultingSub===k?'active':'')+'">'+v+'</button>').join('')+'</div></div>'+
         '<div class="toolbar consulting-firm-filter"><label>컨설팅사 <select id="consultingFirm"><option value="all">전체 회사</option>'+
@@ -283,7 +285,7 @@
       if(f.kind!=='all'&&r.kind!==f.kind)return false;
       if(f.pillar!=='all'&&!(r.esg_pillars||[]).includes(f.pillar))return false;
       if(f.topic!=='all'&&!(r.esg_topics||[]).includes(f.topic))return false;
-      if(f.publisher!=='all'&&!String(r.publisher||'').toLocaleLowerCase().includes(f.publisher.toLocaleLowerCase()))return false;
+      if(f.publisher!=='all'&&r.publisher!==f.publisher)return false;
       const text=searchableText(r);
       if(tokens.length&&!tokens.every(t=>text.includes(t)))return false;
       if(ignoreDates)return true;
@@ -317,8 +319,7 @@
     const filters='<details id="filterDetails" class="filters" '+(f.open?'open':'')+'><summary class="filter-toggle">세부 필터 · 주제 / 날짜 / 발행처</summary>'+
       '<div class="filter-grid" style="margin-top:13px"><label>기간<select data-filter="period">'+opts(periods,f.period)+'</select></label>'+
       '<label>세부 주제<select data-filter="topic">'+topicOptions()+'</select></label>'+
-      '<label>발행처<input type="search" id="publisherSearch" list="publisherOptions" autocomplete="off" placeholder="발행처 검색 (선택)" value="'+esc(f.publisher==='all'?'':f.publisher)+'" aria-label="발행처 검색">'+
-      '<datalist id="publisherOptions">'+[...new Set(searchable().map(r=>r.publisher).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko')).map(p=>'<option value="'+esc(p)+'"></option>').join('')+'</datalist></label></div>'+
+      '<label>발행처<select data-filter="publisher">'+filterOptions(searchable(),'publisher','전체 발행처')+'</select></label></div>'+
       (f.period==='custom'?'<div class="filter-grid" style="margin-top:11px"><label>시작일<input type="date" data-filter="from" value="'+esc(f.from)+'"></label><label>종료일<input type="date" data-filter="to" value="'+esc(f.to)+'"></label></div>':'')+
       '<div class="filter-actions"><button class="text-button" data-reset>필터 초기화</button><span class="small-note">기사: KST 발행일 · 규제: 검증일</span></div></details>';
     return sectionTitle('ARCHIVE','통합 검색')+
@@ -542,7 +543,6 @@
     if(b.hasAttribute('data-export')){exportResults();return;}
   });
   app.addEventListener('input',e=>{
-    if(e.target.id==='publisherSearch'){state.search.publisher=e.target.value.trim()||'all';state.visible=12;renderSearchResultsOnly();syncSearchHash();return;}
     if(e.target.id==='globalSearch'){
       state.search.q=e.target.value;state.visible=12;const clear=$('[data-clear]');if(clear)clear.hidden=!state.search.q;renderSearchResultsOnly();syncSearchHash();
     }
