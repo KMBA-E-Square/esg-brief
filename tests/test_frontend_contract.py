@@ -53,8 +53,8 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("consultingFirm:'all', reportYear:'2026'", self.app)
 
     def test_mobile_uses_versioned_assets(self):
-        self.assertIn('style.css?v=6.9', self.html)
-        self.assertIn('app.js?v=6.9', self.html)
+        self.assertIn('style.css?v=7.0', self.html)
+        self.assertIn('app.js?v=7.0', self.html)
 
 if __name__ == '__main__':
     unittest.main()

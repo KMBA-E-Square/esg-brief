@@ -230,3 +230,58 @@
 .insight-year label,.consulting-firm-filter label{font-size:12px;font-weight:700;color:#62535b;display:flex;align-items:center;gap:9px}
 .insight-year select,.consulting-firm-filter select{min-height:39px;border:1px solid #ddd4d9;border-radius:7px;background:#fff;color:#443a40;font-size:12px;padding:8px 12px;max-width:230px}
 @media(max-width:600px){.insight-year select,.consulting-firm-filter select{min-height:44px}}
+
+/* v7.0: softer editorial rhythm inspired by KMBA crimson-and-ivory design. */
+:root{--paper:#faf7f3;--line:#e9e0dc;--soft:#f7eaee;--ink:#34292c;--muted:#71656a;--shadow:0 9px 28px rgba(80,30,48,.055)}
+body{background:var(--paper)}
+.app-header{background:#fffcfa;border-bottom:1px solid #ece0dd}
+.mark{border-radius:8px 8px 3px 8px}
+.app-main{padding-top:28px}
+.page-heading{margin-bottom:22px}
+.page-overline{font-size:11px;letter-spacing:.19em;color:#a34865}
+.page-title{font-size:29px;line-height:1.2;letter-spacing:-.055em}
+.page-sub{font-size:13px;line-height:1.7;margin-top:6px;color:#77676e}
+.section-heading{align-items:center;margin:24px 0 13px;padding-bottom:11px;border-bottom:1px solid #e9dcd9}
+.section-heading h2{font-size:20px;letter-spacing:-.04em}
+.morning-byline{font-size:12px;color:#8c6c79;margin:-3px 0 15px}
+.role-picker{background:#fffaf8;border:1px solid #eddfdc;border-radius:13px;box-shadow:0 4px 18px rgba(80,30,48,.025)}
+.role-summary{min-height:61px;padding:16px}
+.role-summary-label{font-size:14px}
+.role-summary-value{font-size:13px;color:#76626b}
+.role-option{border-radius:22px;border-color:#e6d9da;background:#fffdfa}
+.role-option.selected{background:#8b1538;border-color:#8b1538;color:white}
+.role-option.selected input{accent-color:#fff}
+.cards{gap:12px}
+.item-card{position:relative;border-radius:14px;border:1px solid #eadfdb;padding:19px 20px;background:#fffdfb;box-shadow:0 5px 20px rgba(77,26,43,.035);transition:border-color .18s,transform .18s,box-shadow .18s}
+.item-card:hover{border-color:#bf8ba0;transform:translateY(-2px);box-shadow:0 9px 25px rgba(77,26,43,.085)}
+.item-card .item-heading{font-size:16px;font-weight:780;line-height:1.53;letter-spacing:-.04em}
+.item-card .item-summary{font-size:13px;line-height:1.75;color:#675d61;margin-top:9px}
+.item-meta.card-bottom{font-size:11.5px;line-height:1.6;margin-top:13px}
+.item-meta .content-kind{background:#f7e9ed;color:#8b1538;border-radius:5px;padding:2px 7px;font-weight:750}
+.esg-topic{background:#f7f2ef;border-color:#f1e9e5;border-radius:5px;height:24px;font-size:11px}
+.esg-pillar{height:24px;font-size:11px;border-radius:5px}
+.card-chevron{font-size:23px;color:#b58b99}
+.archive-jump{border-radius:13px;background:#fffaf8;border-color:#e9dcd9;box-shadow:0 3px 12px rgba(77,26,43,.028)}
+.segment{gap:7px}
+.segment button{border-radius:22px;padding:9px 15px;font-size:12px;background:#fffaf8;min-height:42px}
+.segment button.active{background:#8b1538;color:#fff}
+.news-calendar{gap:7px}
+.news-day{border-radius:12px;background:#fffdfb}
+.news-day.active{box-shadow:0 5px 15px rgba(139,21,56,.19)}
+.news-date-nav>span{font-size:13px}
+.policy-tabs{flex-wrap:wrap;overflow:visible}
+.policy-note{margin-top:17px;font-size:12px;color:#776970}
+.filters{background:#fffdfb;border-radius:14px;border-color:#e9deda}
+.filters label{font-size:12px;gap:7px}
+.filters select,.filters input{height:43px;border-radius:8px;background:#fff}
+.search-bar{border-radius:12px;height:53px;background:#fffdfb}
+.search-bar input{font-size:14px}
+.detail-head{background:#fffaf7;border:1px solid #eadfd9;border-radius:15px;padding:24px 22px}
+.detail-title{font-size:27px;line-height:1.48}
+.detail-section h2{font-size:15px;color:#7e2445}
+.detail-section p{font-size:15px;color:#494044}
+.detail-meta{font-size:12px}
+.detail-actions{gap:9px}
+.outline-link,.primary-link{border-radius:9px;font-size:12px;min-height:44px}
+@media(min-width:800px){.desktop-sidebar{background:#fffcfa;border-right-color:#eadfdb}.app-main{padding-top:36px}.page-title{font-size:37px}.item-card{padding:22px 24px}.item-card .item-heading{font-size:17px}.item-card .item-summary{font-size:13.5px}.detail-title{font-size:34px}}
+@media(max-width:600px){.app-main{padding-left:16px;padding-right:16px}.item-card{padding:16px 16px;border-radius:12px}.item-card .item-heading{font-size:15.5px}.item-card .item-summary{font-size:12.5px}.item-meta.card-bottom{font-size:11px}.section-heading h2{font-size:17px}.role-summary-label{font-size:13.5px}.news-calendar{gap:4px}.policy-tabs{gap:6px}.policy-tabs button{padding:8px 12px}.detail-head{padding:19px 17px}.detail-title{font-size:24px}}
