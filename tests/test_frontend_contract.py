@@ -35,7 +35,7 @@ class FrontendContractTests(unittest.TestCase):
 
     def test_latest_briefing_not_yesterday_only(self):
         self.assertIn('const lastDay=eligible.length?', self.app)
-        self.assertIn('recordDay(r)<=yesterdayDay', self.app)
+        self.assertIn('recordDay(r)<=latestAllowed', self.app)
 
     def test_search_url_and_back_position_support(self):
         self.assertIn('syncSearchHash()', self.app)

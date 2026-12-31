@@ -29,6 +29,7 @@ class EditorialCoverageTests(unittest.TestCase):
         self.assertIn("['editorial','경영·학술']",js)
         self.assertIn("['institutional','국제기구·연구기관']",js)
         self.assertIn('data-region="미국"',js)
-        self.assertIn('researchMatch(r,state.group)',js)
+        self.assertIn('researchType(r)===group',js)
+        self.assertIn('data-consulting-sub',js)
 
 if __name__ == '__main__': unittest.main()
