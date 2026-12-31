@@ -48,9 +48,9 @@ def briefing_date(now=None):
     return day.isoformat()
 
 
-def latest_briefs(records, now=None):
+def latest_briefs(records, now=None, include_upcoming=False):
     """Exclude archived seed examples, and use the same date policy as the SPA."""
-    latest_visible = briefing_date(now)
+    latest_visible = "9999-12-31" if include_upcoming else briefing_date(now)
     grouped = defaultdict(list)
     for row in records:
         day = brief_day(row)
@@ -151,7 +151,10 @@ def add_meta(source_html, title, description, url, image):
 def build_social(out: Path, source_html: str, records: list[dict]) -> dict:
     base = site_url()
     groups = latest_briefs(records)
-    for day, rows in groups.items():
+    # Dated pages are built ahead so the share button works from 06:00 KST even
+    # when no rebuild has happened since; only the root preview waits for 06:00.
+    dated = latest_briefs(records, include_upcoming=True)
+    for day, rows in dated.items():
         image_url = base + "share/" + day + ".png"
         page_url = base + "brief/" + day + "/"
         create_card(out / "share" / (day + ".png"), day, rows)

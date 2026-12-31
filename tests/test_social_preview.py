@@ -20,6 +20,12 @@ class SocialPreviewTests(unittest.TestCase):
         self.assertEqual(next(iter(latest_briefs(rows,at(6)))),"2026-12-31")
         # 23:30 KST is still the previous UTC day's afternoon; no future briefing leaks.
         self.assertEqual(next(iter(latest_briefs(rows,at(23,30)))),"2026-12-31")
+    def test_dated_page_exists_before_the_briefing_opens(self):
+        rows=[{"id":"n","date":"2099-01-01","daily_brief":True,"title_ko":"예정 브리핑"}]
+        with tempfile.TemporaryDirectory() as d:
+            result=build_social(Path(d),"<html><head><title>x</title></head></html>",rows)
+            self.assertIsNone(result["latest_day"])
+            self.assertTrue((Path(d)/"brief/2099-01-01/index.html").exists())
     def test_dated_page_has_absolute_og_tags_and_png(self):
         rows=[{"id":"one","date":"2026-12-29","daily_brief":True,
                 "curated":True,"title_ko":"태양광 사업","esg_pillars":["E"],"esg_topics":["에너지"]}]

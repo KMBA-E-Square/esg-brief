@@ -35,7 +35,8 @@ class EditorialCoverageTests(unittest.TestCase):
         self.assertIn('data-filter="publisher"',js)
         self.assertNotIn('id="publisherSearch"',js)
         self.assertIn('data-share-article',js)
-        self.assertNotIn('data-share-day',js)
+        self.assertIn('data-share-day',js)
+        self.assertIn("new URL('./brief/'+day+'/'",js)
         self.assertIn('researchType(r)===group',js)
         self.assertIn('data-consulting-sub',js)
 
