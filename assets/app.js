@@ -222,7 +222,8 @@
     const consulting=[['all','컨설팅 전체'],['MBB','MBB'],['Big4','Big4'],['Other','기타 컨설팅']];
     const filtered=all.filter(r=>group==='all'||researchType(r)===group);
     const consultingRows=filtered.filter(r=>researchType(r)==='consulting'&&(state.consultingSub==='all'||groupOf(r)===state.consultingSub));
-    const firms=[...new Set(consultingRows.map(r=>r.publisher))].sort((a,b)=>a.localeCompare(b,'ko'));
+    const firms=Object.keys(groups).filter(p=>state.consultingSub==='all'||groups[p]===state.consultingSub).sort((a,b)=>a.localeCompare(b,'ko'));
+    const firmCounts=Object.fromEntries(firms.map(p=>[p,consultingRows.filter(r=>r.publisher===p).length]));
     if(state.consultingFirm!=='all'&&!firms.includes(state.consultingFirm))state.consultingFirm='all';
     const rows=sorted(filtered.filter(r=>group!=='consulting'||((state.consultingSub==='all'||groupOf(r)===state.consultingSub)&&(state.consultingFirm==='all'||r.publisher===state.consultingFirm))));
     const yearOptions=[['2026','2026년'],['all','전체 기간']];
@@ -234,7 +235,7 @@
       (group==='consulting'?'<div class="toolbar"><div class="segment consulting-subgroup" aria-label="컨설팅 회사 그룹">'+
         consulting.map(([k,v])=>'<button data-consulting-sub="'+esc(k)+'" class="'+(state.consultingSub===k?'active':'')+'">'+v+'</button>').join('')+'</div></div>'+
         '<div class="toolbar consulting-firm-filter"><label>컨설팅사 <select id="consultingFirm"><option value="all">전체 회사</option>'+
-        firms.map(p=>'<option value="'+esc(p)+'"'+(state.consultingFirm===p?' selected':'')+'>'+esc(p)+'</option>').join('')+
+        firms.map(p=>'<option value="'+esc(p)+'"'+(state.consultingFirm===p?' selected':'')+(firmCounts[p]===0?' disabled':'')+'>'+esc(p)+' ('+firmCounts[p]+'건)</option>').join('')+
         '</select></label></div>':'')+
       '<div class="toolbar"><span class="count">'+rows.length+'건</span><a class="view-all" href="#/search">통합 검색 ›</a></div>'+
       (rows.length?shortList(rows.slice(0,state.visible)):empty('해당 분류의 검수 자료가 없습니다','2026년 전체 발행처의 자료가 모두 확보된 것은 아닙니다.'))+
