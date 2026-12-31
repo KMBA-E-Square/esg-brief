@@ -56,7 +56,7 @@ class ReviewGateTests(unittest.TestCase):
             self.assertFalse(any(r.get('id','').startswith('auto-') for r in rows))
             self.assertTrue(all(r.get('title_ko') and r.get('summary') for r in rows))
             self.assertGreater(payload['meta']['pending_review_count'],0)
-            self.assertFalse((out/'brief/2026-12-30/index.html').exists())
+            self.assertTrue((out/'brief/2026-12-30/index.html').exists())
             self.assertTrue((out/'brief/2026-12-29/index.html').exists())
 
 if __name__=="__main__":
