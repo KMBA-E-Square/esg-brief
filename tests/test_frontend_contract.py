@@ -50,7 +50,7 @@ class FrontendContractTests(unittest.TestCase):
     def test_insights_year_and_consultancy_firm_filter(self):
         self.assertIn('id="consultingFirm"', self.app)
         self.assertIn('id="reportYear"', self.app)
-        self.assertIn("consultingFirm:'all', reportYear:'all'", self.app)
+        self.assertIn("consultingFirm:'all', legalFirm:'all', reportYear:'all'", self.app)
 
     def test_role_before_articles_and_share_only_in_detail(self):
         home=self.app.split('function homePage(){',1)[1].split('function availableBriefDates(){',1)[0]
