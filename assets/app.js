@@ -415,7 +415,6 @@
       '<div class="about-section"><h2>자료는 이렇게 고릅니다</h2>'+lines([
         '정부·국제기구·발행기관의 공식 자료를 우선합니다.',
         '언론 보도를 바탕으로 한 뉴스는 ‘언론 보도 확인’으로 표시합니다.',
-        '요약과 시사점은 AI 도구의 도움을 받아 작성하고 운영진이 확인합니다.',
         '요약은 참고용이므로, 중요한 판단에는 원문을 확인해 주세요.'])+'</div>'+
       '<div class="about-section"><h2>주요 발행처</h2>'+sourceGroups.map(([title,links])=>'<div class="detail-section"><h2>'+esc(title)+'</h2><div class="source-cloud">'+links.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join('')+'</div></div>').join('')+'</div>'+
       '<p class="small-note">E-SQUARE 학생들이 운영하며, 고려대학교 공식 홈페이지가 아닙니다.</p>';
