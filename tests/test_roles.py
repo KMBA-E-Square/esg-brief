@@ -99,7 +99,7 @@ assert.equal(R.match(rows[2],['people','operations']).matched,false);
         self.assertIn('data-consulting-sub',script)
         self.assertNotIn('home-cover',script.split('function homePage(){')[1].split('function availableBriefDates(){')[0])
         self.assertIn('roles.js?v=6.9',html)
-        self.assertLess(html.index('roles.js?v=6.9'),html.index('app.js?v=6.8'))
+        self.assertLess(html.index('roles.js?v=6.9'),html.index('app.js?v=6.9'))
         self.assertIn("'roles.js'",build)
         self.assertNotIn('data-role-filter=',script)
 
