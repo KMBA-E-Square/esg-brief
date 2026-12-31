@@ -18,7 +18,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: kmba-esg-brief-pages
+  group: kmba-esg-brief-pages-editorially-reviewed
   cancel-in-progress: true
 
 jobs:
@@ -33,10 +33,14 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install Korean font for social preview cards
-        timeout-minutes: 3
+        timeout-minutes: 2
         continue-on-error: true
         run: |
-          timeout 75s sudo apt-get update -qq && timeout 75s sudo apt-get install -y -qq fonts-noto-cjk
+          if test -e /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc; then
+            echo 'Korean font already available.'
+          else
+            timeout 45s sudo apt-get install -y -qq fonts-noto-cjk || echo 'Using installed font fallback.'
+          fi
       - name: Install packages
         run: pip install -r requirements.txt
       - name: Test collector, archiver and builder
