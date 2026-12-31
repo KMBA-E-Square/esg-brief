@@ -23,11 +23,21 @@ class EditorialCoverageTests(unittest.TestCase):
         self.assertTrue(all(r.get('allow_ai') is False
                             for r in feed if r.get('source_group') in ('경영·학술 매체','국제기구·연구기관')))
 
+    def test_law_firm_research_feeds_and_review_gate(self):
+        feed=json.loads((ROOT/'scripts/feeds.json').read_text(encoding='utf-8'))
+        law=[r for r in feed if r.get('source_group')=='법무법인']
+        self.assertEqual(len(law),8)
+        self.assertTrue(all(r['kind']=='research' and r['allow_ai'] is False and r['require_terms'] for r in law))
+        names={r['publisher'] for r in law}
+        self.assertTrue({'김·장 법률사무소','법무법인 광장','법무법인 태평양','법무법인 율촌','법무법인 세종','법무법인 화우','법무법인 지평','법무법인 바른'}<=names)
+
     def test_research_ui_and_broad_policy_filters(self):
         js=(ROOT/'assets/app.js').read_text(encoding='utf-8')
         self.assertIn("'인사이트·리서치'",js)
         self.assertIn("['editorial','경영·학술']",js)
         self.assertIn("['institutional','국제 연구·보고서']",js)
+        self.assertIn("['legal','법무법인']",js)
+        self.assertIn('id="legalFirm"',js)
         self.assertIn("['law','법률·규제']",js)
         self.assertIn("['announcement','정책·발표']",js)
         self.assertIn("['international','국제 합의·권고']",js)

@@ -4,9 +4,11 @@
   const app = $('#app');
   const labels = {news:'뉴스',regulation:'정책',research:'인사이트'};
   const groups = {McKinsey:'MBB',BCG:'MBB',Bain:'MBB',Deloitte:'Big4',PwC:'Big4',KPMG:'Big4',EY:'Big4',Kearney:'Other','Frost & Sullivan':'Other',Accenture:'Other','Oliver Wyman':'Other','Roland Berger':'Other','Strategy&':'Other','L.E.K. Consulting':'Other','Arthur D. Little':'Other',ERM:'Other','Capgemini Invent':'Other'};
+  const legalSources=new Set(['김·장 법률사무소','법무법인 광장','법무법인 태평양','법무법인 율촌','법무법인 세종','법무법인 화우','법무법인 지평','법무법인 바른']);
   const editorialSources=new Set(['Harvard Business Review','MIT Sloan Management Review','Stanford Social Innovation Review']);
   const researchInstitutions=new Set(['IEA','OECD','World Economic Forum','World Bank','World Resources Institute','UN Global Compact']);
-  const researchType=r=>r.source_group==='경영·학술 매체'||editorialSources.has(r.publisher)?'editorial':
+  const researchType=r=>r.source_group==='법무법인'||legalSources.has(r.publisher)?'legal':
+    r.source_group==='경영·학술 매체'||editorialSources.has(r.publisher)?'editorial':
     r.source_group==='국제기구·연구기관'||researchInstitutions.has(r.publisher)?'institutional':'consulting';
   const researchMatch=(r,group)=>group==='all'||group===researchType(r)||
     (researchType(r)==='consulting'&&groupOf(r)===group);
@@ -17,7 +19,7 @@
   const state={
     articles:[],regs:[],meta:{},reviewedAt:'',loaded:false,error:'',
     saved:new Set(),lastList:'', visible:12, positions:{}, currentRoute:'',
-    group:'all', consultingSub:'all', consultingFirm:'all', reportYear:'all', regMode:'all', region:'all', selectedRoles:[], newsDay:'', newsWeekAnchor:'',
+    group:'all', consultingSub:'all', consultingFirm:'all', legalFirm:'all', reportYear:'all', regMode:'all', region:'all', selectedRoles:[], newsDay:'', newsWeekAnchor:'',
     search:{q:'',kind:'all',pillar:'all',period:'all',topic:'all',publisher:'all',from:'',to:'',open:false}
   };
   try { state.saved = new Set(JSON.parse(localStorage.getItem(storeKey)||'[]')); } catch (_) {}
@@ -216,20 +218,29 @@
     const yearOptions=[['all','전체 기간'],...years.map(y=>[y,y+'년'])];
     const all=research.filter(r=>(state.reportYear==='all'||recordDay(r).startsWith(state.reportYear)));
     const group=state.group;
-    const primary=[['all','전체'],['consulting','컨설팅'],['editorial','경영·학술'],['institutional','국제 연구·보고서']];
+    const primary=[['all','전체'],['consulting','컨설팅'],['legal','법무법인'],['editorial','경영·학술'],['institutional','국제 연구·보고서']];
     const consulting=[['all','컨설팅 전체'],['MBB','MBB'],['Big4','Big4'],['Other','기타 컨설팅']];
     const filtered=all.filter(r=>group==='all'||researchType(r)===group);
     const consultingRows=filtered.filter(r=>researchType(r)==='consulting'&&(state.consultingSub==='all'||groupOf(r)===state.consultingSub));
     const firms=[...new Set(consultingRows.map(r=>r.publisher).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
     const firmCounts=Object.fromEntries(firms.map(p=>[p,consultingRows.filter(r=>r.publisher===p).length]));
     if(state.consultingFirm!=='all'&&!firms.includes(state.consultingFirm))state.consultingFirm='all';
-    const rows=sorted(filtered.filter(r=>group!=='consulting'||((state.consultingSub==='all'||groupOf(r)===state.consultingSub)&&(state.consultingFirm==='all'||r.publisher===state.consultingFirm))));
-    return sectionTitle('INSIGHTS','인사이트·리서치','컨설팅 및 연구기관이 발행한 분석·전망·조사 보고서')+
+    const legalFirms=[...legalSources];
+    const legalRows=all.filter(r=>researchType(r)==='legal');
+    const legalCounts=Object.fromEntries(legalFirms.map(p=>[p,legalRows.filter(r=>r.publisher===p).length]));
+    if(state.legalFirm!=='all'&&!legalFirms.includes(state.legalFirm))state.legalFirm='all';
+    const rows=sorted(filtered.filter(r=>(group!=='consulting'||((state.consultingSub==='all'||groupOf(r)===state.consultingSub)&&(state.consultingFirm==='all'||r.publisher===state.consultingFirm)))&&
+      (group!=='legal'||state.legalFirm==='all'||r.publisher===state.legalFirm)));
+    return sectionTitle('INSIGHTS','인사이트·리서치','컨설팅·법무법인·연구기관의 ESG 분석과 규제 대응 해설')+
       '<div class="toolbar insight-year"><label>자료 발행연도 <select id="reportYear">'+
       yearOptions.map(([k,v])=>'<option value="'+k+'"'+(state.reportYear===k?' selected':'')+'>'+v+'</option>').join('')+'</select></label></div>'+
-      '<div class="toolbar"><div class="segment" aria-label="인사이트 발행기관 분류">'+primary.map(([k,v])=>
+      '<div class="toolbar"><div class="segment insight-source-tabs" aria-label="인사이트 발행기관 분류">'+primary.map(([k,v])=>
        '<button data-group="'+esc(k)+'" class="'+(group===k?'active':'')+'">'+v+'</button>').join('')+'</div></div>'+
       (group==='institutional'?'<p class="small-note policy-note">IEA·OECD·세계은행 등의 조사·통계·시장 전망과 심층 보고서입니다. 국제 협약·권고는 정책에서 확인할 수 있습니다.</p>':'')+
+      (group==='legal'?'<p class="small-note policy-note">법무법인이 발표한 ESG 법률 해설·규제 동향·기업 대응 방안입니다. 법령의 확정 여부 및 적용일은 정책 탭의 공식 원문으로 확인하세요.</p>'+
+        '<div class="toolbar consulting-firm-filter"><label>법무법인 <select id="legalFirm"><option value="all">전체 법무법인 ('+legalRows.length+'건)</option>'+
+        legalFirms.map(p=>'<option value="'+esc(p)+'"'+(state.legalFirm===p?' selected':'')+'>'+esc(p)+' ('+legalCounts[p]+'건)</option>').join('')+
+        '</select></label></div>':'')+
       (group==='consulting'?'<div class="toolbar"><div class="segment consulting-subgroup" aria-label="컨설팅 회사 그룹">'+
         consulting.map(([k,v])=>'<button data-consulting-sub="'+esc(k)+'" class="'+(state.consultingSub===k?'active':'')+'">'+v+'</button>').join('')+'</div></div>'+
         '<div class="toolbar consulting-firm-filter"><label>컨설팅사 <select id="consultingFirm"><option value="all">전체 회사</option>'+
@@ -520,7 +531,7 @@
       state.newsDay=b.dataset.newsDay;render();return;
     }
     if(b.hasAttribute('data-consulting-sub')){state.consultingSub=b.dataset.consultingSub;state.consultingFirm='all';state.visible=12;render();return;}
-    if(b.hasAttribute('data-group')){state.group=b.dataset.group;state.consultingSub='all';state.consultingFirm='all';state.visible=12;render();return;}
+    if(b.hasAttribute('data-group')){state.group=b.dataset.group;state.consultingSub='all';state.consultingFirm='all';state.legalFirm='all';state.visible=12;render();return;}
     if(b.hasAttribute('data-reg-mode')){state.regMode=b.dataset.regMode;state.visible=12;render();return;}
     if(b.hasAttribute('data-region')){state.region=b.dataset.region;render();return;}
     if(b.hasAttribute('data-search-kind')){state.search.kind=b.dataset.searchKind;state.visible=12;render();syncSearchHash();return;}
@@ -564,7 +575,8 @@
       if(open)$('#roleMulti')?.setAttribute('open','');
       return;
     }
-    if(e.target.id==='reportYear'){state.reportYear=e.target.value;state.consultingFirm='all';state.visible=12;render();return;}
+    if(e.target.id==='reportYear'){state.reportYear=e.target.value;state.consultingFirm='all';state.legalFirm='all';state.visible=12;render();return;}
+    if(e.target.id==='legalFirm'){state.legalFirm=e.target.value;state.visible=12;render();return;}
     if(e.target.id==='consultingFirm'){state.consultingFirm=e.target.value;state.visible=12;render();return;}
     if(e.target.id==='newsDatePicker'){
       const v=e.target.value;

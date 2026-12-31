@@ -30,6 +30,15 @@ class ReviewGateTests(unittest.TestCase):
         self.assertFalse(publishable({**r,"url":"http://example.org"}))
     def test_editor_rejection_supersedes_curated_flag(self):
         self.assertFalse(publishable({**self.vetted,"review_status":"rejected"}))
+    def test_reviewed_law_firm_reports_publish_as_research_not_daily_news(self):
+        from publication import daily_publishable
+        root=Path(__file__).resolve().parents[1]
+        rows=json.loads((root/"data/archive/2026-12.json").read_text(encoding='utf-8'))['articles']
+        law=[r for r in rows if r.get('source_group')=='법무법인' and r.get('review_status')=='approved']
+        self.assertGreaterEqual(len(law),5)
+        self.assertTrue(all(r['kind']=='research' and publishable(r) and not daily_publishable(r) for r in law))
+        self.assertTrue(all(r['url'].startswith('https://') and r.get('summary') for r in law))
+
     def test_real_archive_content_is_not_published_unreviewed(self):
         root=Path(__file__).resolve().parents[1]
         rows=[]

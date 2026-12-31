@@ -63,9 +63,17 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn('daily_unreviewed_count_for_target',self.app)
         self.assertIn('const today=briefingDate()',self.app)
 
+    def test_legal_reports_live_in_insights_and_have_a_firm_filter(self):
+        self.assertIn("['legal','법무법인']",self.app)
+        self.assertIn("r.source_group==='법무법인'",self.app)
+        self.assertIn('id="legalFirm"',self.app)
+        self.assertIn("state.legalFirm=e.target.value",self.app)
+        self.assertIn("group!=='legal'||state.legalFirm==='all'",self.app)
+        self.assertIn("consultingFirm:'all', legalFirm:'all'",self.app)
+
     def test_mobile_uses_versioned_assets(self):
-        self.assertIn('style.css?v=7.3', self.html)
-        self.assertIn('app.js?v=7.3', self.html)
+        self.assertIn('style.css?v=7.4', self.html)
+        self.assertIn('app.js?v=7.4', self.html)
 
 if __name__ == '__main__':
     unittest.main()
