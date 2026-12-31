@@ -32,6 +32,20 @@ class SocialPreviewTests(unittest.TestCase):
             result=build_social(Path(d),"<html><head><title>x</title></head></html>",rows)
             self.assertIsNone(result["latest_day"])
             self.assertTrue((Path(d)/"brief/2099-01-01/index.html").exists())
+    def test_each_item_gets_its_own_preview_page(self):
+        rows=[{"id":"one","date":"2026-12-29","kind":"news","title_ko":"태양광 <사업> 확대","summary":"요약","publisher":"기관"},
+              {"id":"../evil","date":"2026-12-29","kind":"news","title_ko":"x"}]
+        rules=[{"id":"law-1","name":"배터리 규정","changes":"변경","jurisdiction":"EU","status":"발효"}]
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/"site";out.mkdir()
+            result=build_social(out,"<html><head><title>x</title></head></html>",rows,rules)
+            self.assertEqual(result["items"],2)
+            page=(out/"article/one/index.html").read_text(encoding="utf-8")
+            self.assertIn('og:title" content="태양광 &lt;사업&gt; 확대"',page)
+            self.assertIn("#/article/one",page)
+            self.assertTrue((out/"share/article/one.png").exists())
+            self.assertIn("#/rule/law-1",(out/"policy/law-1/index.html").read_text(encoding="utf-8"))
+            self.assertFalse((Path(d)/"evil").exists())
     def test_dated_page_has_absolute_og_tags_and_png(self):
         rows=[{"id":"one","date":"2026-12-29","daily_brief":True,
                 "curated":True,"title_ko":"태양광 사업","esg_pillars":["E"],"esg_topics":["에너지"]}]

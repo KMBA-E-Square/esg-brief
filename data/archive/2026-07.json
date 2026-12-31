@@ -45,7 +45,8 @@
       "verified_at": "2026-12-29",
       "summary_type": "curated",
       "summary_basis": "manually_checked",
-      "issue_group": "seed-fsc-20260708"
+      "issue_group": "seed-fsc-20260708",
+      "implication": "연결자산 10조 원 이상 코스피 상장사는 2027 사업연도 자료부터 대상이 될 수 있으므로, 법령 개정 전이라도 연결 자회사의 데이터 수집 체계를 준비할 필요가 있다."
     },
     {
       "id": "review-2026-oecd-employment",
@@ -91,7 +92,8 @@
       "verified_at": "2026-12-29",
       "summary_type": "curated",
       "summary_basis": "manually_checked",
-      "issue_group": "seed-eu-20260703"
+      "issue_group": "seed-eu-20260703",
+      "implication": "개정 과정을 확인하는 자료이므로, 실제 공시 항목을 정할 때는 이후 관보에 실린 위임규정을 기준으로 삼아야 한다."
     },
     {
       "id": "review-2026-roland-berger-20260703",
@@ -103,7 +105,7 @@
       "date_kst": "2026-07-03",
       "url": "https://www.rolandberger.com/en/insights/publications/study/product-carbon-footprint-co2-as-a-strategic-cost-driver",
       "summary": "롤랜드버거는 CBAM과 탄소가격제 변화로 제품에 내재된 탄소가 직접적인 원가 요소가 될 수 있다고 분석했다. 설계 단계부터 소재 변경·공급망 재편·제품 탄소발자국 데이터 관리가 필요하다고 제시했다.",
-      "implication": "원문에 제시된 실무 변화와 기업 대응 방향을 검토할 수 있다.",
+      "implication": "제품 개발·구매 부서는 원가 검토에 제품별 탄소 비용을 함께 넣고, 소재를 바꿨을 때의 배출량과 비용 차이를 비교할 수 있다.",
       "source_group": "컨설팅",
       "curated": true,
       "source_checked": true,

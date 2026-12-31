@@ -3072,7 +3072,8 @@
       "verified_at": "2026-12-29",
       "summary_type": "curated",
       "summary_basis": "manually_checked",
-      "issue_group": "seed-news-esgweek-20261228"
+      "issue_group": "seed-news-esgweek-20261228",
+      "implication": "여러 지역의 규제와 금융 기준이 동시에 바뀌고 있으므로, 해외 사업이 있는 기업은 진출 지역별로 영향을 받는 항목을 나눠 점검하는 데 참고할 수 있다."
     },
     {
       "id": "auto-a8e2ac4331e073662aec",
@@ -3430,7 +3431,8 @@
       "verified_at": "2026-12-29",
       "summary_type": "curated",
       "summary_basis": "manually_checked",
-      "issue_group": "seed-news-eu-forest-20261214"
+      "issue_group": "seed-news-eu-forest-20261214",
+      "implication": "커피·코코아 등을 원료로 쓰거나 EU로 수출하는 기업은 원산지와 공급업체 정보를 어디까지 추적할 수 있는지 구매 단계에서 먼저 확인해야 한다."
     },
     {
       "id": "seed-kpmg-20261208",
@@ -3448,7 +3450,8 @@
       "verified_at": "2026-12-29",
       "summary_type": "curated",
       "summary_basis": "manually_checked",
-      "issue_group": "seed-kpmg-20261208"
+      "issue_group": "seed-kpmg-20261208",
+      "implication": "해외 공시 기준에 맞춰야 하는 기업은 중대성 평가 방식과 가치사슬 배출량 산정 범위가 국가별 요구와 어떻게 다른지 비교해 볼 필요가 있다."
     },
     {
       "id": "review-2026-bcg-20261201",

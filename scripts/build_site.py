@@ -50,8 +50,9 @@ def build(out=None, demo=False, root=ROOT):
     shutil.copyfile(root/'data'/'regulations.json',out/'data'/'regulations.json')
     for f in ['style.css','crimson.css','app.js','roles.js']:
         shutil.copyfile(root/'assets'/f,out/'assets'/f)
-    site_info=build_social(out,(root/'index.html').read_text(encoding='utf-8'),records)
-    print(f"Share previews: {site_info['days']} dated pages; latest: {site_info['latest_day']}")
+    site_info=build_social(out,(root/'index.html').read_text(encoding='utf-8'),records,
+        json.loads((root/'data'/'regulations.json').read_text(encoding='utf-8')).get('regulations',[]))
+    print(f"Share previews: {site_info['days']} dated pages; latest: {site_info['latest_day']}; {site_info['items']} item pages")
     (out/'.nojekyll').write_text('',encoding='utf-8')
     # Self-contained, local file:// compatible standalone demo with realistic archived content.
     if demo:

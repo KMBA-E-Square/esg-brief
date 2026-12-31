@@ -7,6 +7,7 @@ have crawler-readable OG tags and use client-side redirect for human visitors.
 from __future__ import annotations
 
 import html
+import json
 import os
 import re
 from collections import defaultdict
@@ -130,6 +131,105 @@ def create_card(target, day, rows):
     im.save(target, format="PNG", optimize=True)
 
 
+def wrap(draw, text, text_font, max_width, max_lines):
+    """Break at spaces where possible; Korean titles may have very long words."""
+    lines, line = [], ""
+    for word in str(text or "").split():
+        trial = f"{line} {word}".strip()
+        if draw.textlength(trial, font=text_font) <= max_width:
+            line = trial
+            continue
+        if line:
+            lines.append(line)
+        line = word
+        while draw.textlength(line, font=text_font) > max_width:
+            cut = len(line)
+            while draw.textlength(line[:cut], font=text_font) > max_width:
+                cut -= 1
+            lines.append(line[:cut])
+            line = line[cut:]
+    if line:
+        lines.append(line)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines-1] + [fit(draw, " ".join(lines[max_lines-1:]), text_font, max_width)]
+    return lines
+
+
+KIND_LABELS = {"news": "뉴스", "regulation": "정책", "research": "인사이트"}
+
+
+def create_item_card(target, item):
+    """Card for one article or policy, so a shared link shows its own title."""
+    im = Image.new("RGB", (1200, 630), CANVAS)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 367, 630), fill=CRIMSON)
+    d.rectangle((366, 0, 368, 630), fill="#72203A")
+    d.text((46, 60), "KOREA UNIVERSITY MBA", fill="#F2C9D5", font=font(23, True))
+    d.line([(46, 114), (308, 114)], fill="#D6A0B2", width=2)
+    d.text((46, 155), "E-SQUARE", fill="#FFFFFF", font=font(53, True))
+    d.text((46, 221), "ISSUE BRIEF", fill="#FFFFFF", font=font(41, True))
+    d.text((46, 535), KIND_LABELS.get(item["kind"], "자료"), fill="#FFFFFF", font=font(34, True))
+    tags = " · ".join(["/".join(item.get("esg_pillars") or ["ESG"]), *(item.get("esg_topics") or [])[:2]])
+    d.text((420, 62), fit(d, tags, font(25, True), 730), fill="#896974", font=font(25, True))
+    for i, line in enumerate(wrap(d, item["title"], font(47, True), 730, 5)):
+        d.text((420, 122 + i * 72), line, fill=INK, font=font(47, True))
+    d.line([(420, 518), (1156, 518)], fill=BORDER, width=2)
+    d.text((420, 541), fit(d, item["source"], font(26, True), 730), fill="#6D6068", font=font(26, True))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    im.save(target, format="PNG", optimize=True)
+
+
+def shareable_items(records, regulations):
+    for r in records:
+        day = brief_day(r)
+        yield {"path": f"article/{r['id']}", "route": f"#/article/{r['id']}", "kind": r.get("kind"),
+               "title": r.get("title_ko") or r.get("title") or "", "summary": r.get("summary") or "",
+               "source": " · ".join(x for x in (r.get("publisher"), day.replace("-", ".")) if x),
+               "esg_pillars": r.get("esg_pillars"), "esg_topics": r.get("esg_topics")}
+    for r in regulations:
+        yield {"path": f"policy/{r['id']}", "route": f"#/rule/{r['id']}", "kind": "regulation",
+               "title": r.get("name") or "", "summary": r.get("changes") or "",
+               "source": " · ".join(x for x in (
+                   " ".join(y for y in (r.get("jurisdiction"), r.get("jurisdiction_level")) if y), r.get("status")) if x),
+               "esg_pillars": r.get("esg_pillars"), "esg_topics": r.get("esg_topics")}
+
+
+def redirect_page(title, description, page_url, image_url, redirect, label):
+    # Scrapers read these static tags. Human visitors follow an in-page JS redirect.
+    return (
+        '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<meta name="robots" content="index,follow">'
+        '<meta name="theme-color" content="#8B1538">'
+        '<meta name="description" content="'+html.escape(description,quote=True)+'">'
+        '<title>'+html.escape(title)+'</title>'
+        + meta(title,description,page_url,image_url)
+        + '</head><body style="font-family:sans-serif;padding:24px">'
+        + '<h1>'+html.escape(title)+'</h1>'
+        + '<p>'+html.escape(description)+'</p>'
+        + '<p><a href="'+html.escape(redirect,quote=True)+'">'+label+'</a></p>'
+        + '<script>window.location.replace('+json.dumps(redirect,ensure_ascii=False).replace("<","\\u003c")+')</script>'
+        + '</body></html>'
+    )
+
+
+def build_item_pages(out, base, records, regulations):
+    count = 0
+    for item in shareable_items(records, regulations):
+        if not re.fullmatch(r"(article|policy)/[A-Za-z0-9_-][A-Za-z0-9._-]*", item["path"]):
+            continue  # ids become folder names; never let one escape the site folder
+        image = f"share/{item['path']}.png"
+        create_item_card(out / image, item)
+        text = " ".join(item["summary"].split())
+        description = text if len(text) <= 110 else text[:109].rstrip() + "…"
+        page = out / item["path"] / "index.html"
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(redirect_page(item["title"], description, f"{base}{item['path']}/", base + image,
+                                      base + item["route"], "자료 바로 보기"), encoding="utf-8")
+        count += 1
+    return count
+
+
 def meta(title, description, url, image):
     # Absolute URLs are required for robust link unfurling.
     escape = lambda s: html.escape(str(s), quote=True)
@@ -157,8 +257,9 @@ def add_meta(source_html, title, description, url, image):
     return doc
 
 
-def build_social(out: Path, source_html: str, records: list[dict]) -> dict:
+def build_social(out: Path, source_html: str, records: list[dict], regulations=()) -> dict:
     base = site_url()
+    items = build_item_pages(out, base, records, regulations)
     groups = latest_briefs(records)
     # Dated pages are built ahead so the share button works from 06:00 KST even
     # when no rebuild has happened since; only the root preview waits for 06:00.
@@ -169,25 +270,9 @@ def build_social(out: Path, source_html: str, records: list[dict]) -> dict:
         create_card(out / "share" / (day + ".png"), day, rows)
         title = f"{TITLE} · {korean_day(day)}"
         description = f"{INTRO} · 주요 이슈 {len(rows)}건"
-        # Scrapers read these static tags. Human visitors follow an in-page JS redirect.
         target = out / "brief" / day / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
-        redirect = base + "#/daily/" + day
-        source = (
-            '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
-            '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<meta name="robots" content="index,follow">'
-            '<meta name="theme-color" content="#8B1538">'
-            '<meta name="description" content="'+html.escape(description,quote=True)+'">'
-            '<title>'+html.escape(title)+'</title>'
-            + meta(title,description,page_url,image_url)
-            + '</head><body style="font-family:sans-serif;padding:24px">'
-            + '<h1>'+html.escape(title)+'</h1>'
-            + '<p>'+html.escape(description)+'</p>'
-            + '<p><a href="'+html.escape(redirect,quote=True)+'">브리핑 바로 보기</a></p>'
-            + '<script>window.location.replace('+__import__('json').dumps(redirect,ensure_ascii=False)+')</script>'
-            + '</body></html>'
-        )
+        source = redirect_page(title, description, page_url, image_url, base + "#/daily/" + day, "브리핑 바로 보기")
         target.write_text(source, encoding="utf-8")
 
     latest_day = next(iter(groups), None)
@@ -206,4 +291,4 @@ def build_social(out: Path, source_html: str, records: list[dict]) -> dict:
     (out/"index.html").write_text(
         add_meta(source_html,title,description,base,image_url),encoding="utf-8"
     )
-    return {"latest_day":latest_day, "days":len(groups), "base":base}
+    return {"latest_day":latest_day, "days":len(groups), "items":items, "base":base}

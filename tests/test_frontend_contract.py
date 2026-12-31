@@ -50,11 +50,11 @@ class FrontendContractTests(unittest.TestCase):
     def test_insights_year_and_consultancy_firm_filter(self):
         self.assertIn('id="consultingFirm"', self.app)
         self.assertIn('id="reportYear"', self.app)
-        self.assertIn("consultingFirm:'all', reportYear:'2026'", self.app)
+        self.assertIn("consultingFirm:'all', reportYear:'all'", self.app)
 
     def test_mobile_uses_versioned_assets(self):
-        self.assertIn('style.css?v=7.1', self.html)
-        self.assertIn('app.js?v=7.1', self.html)
+        self.assertIn('style.css?v=7.2', self.html)
+        self.assertIn('app.js?v=7.2', self.html)
 
 if __name__ == '__main__':
     unittest.main()

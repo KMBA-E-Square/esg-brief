@@ -43,7 +43,8 @@
       "verified_at": "2026-12-29",
       "summary_type": "curated",
       "summary_basis": "manually_checked",
-      "issue_group": "seed-deloitte-2026"
+      "issue_group": "seed-deloitte-2026",
+      "implication": "경영진의 인식을 보여주는 설문 결과이므로, 투자 근거로 쓸 때는 자사의 비용·매출 자료로 효과를 따로 확인하는 것이 좋다."
     },
     {
       "id": "seed-bcg-2026",
@@ -81,7 +82,8 @@
       "verified_at": "2026-12-29",
       "summary_type": "curated",
       "summary_basis": "manually_checked",
-      "issue_group": "seed-mckinsey-2026"
+      "issue_group": "seed-mckinsey-2026",
+      "implication": "지속가능성 과제를 경영진 안건으로 올릴 때는 사업 기회와 투자 우선순위를 함께 제시하는 방식을 참고할 수 있다."
     }
   ]
 }
