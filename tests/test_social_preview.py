@@ -1,11 +1,17 @@
-import sys, unittest, tempfile
+import os, sys, unittest, tempfile
+from unittest import mock
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
-from social_preview import latest_briefs, build_social
+from social_preview import latest_briefs, build_social, site_url
 
 class SocialPreviewTests(unittest.TestCase):
+    def test_site_address_follows_the_repository(self):
+        for repo,url in (("KMBA-E-Square/kmba-esg-brief","https://kmba-e-square.github.io/kmba-esg-brief/"),
+                         ("KMBA-E-Square/kmba-e-square.github.io","https://kmba-e-square.github.io/")):
+            with mock.patch.dict(os.environ,{"GITHUB_REPOSITORY":repo,"ESG_SITE_URL":""}):
+                self.assertEqual(site_url(),url)
     def test_legacy_examples_are_not_dated_briefings(self):
         items=[{"id":"old","date":"2026-12-28","curated":True,"title":"Example"}]
         self.assertEqual(latest_briefs(items),{})

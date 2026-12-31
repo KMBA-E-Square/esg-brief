@@ -32,7 +32,9 @@ def site_url():
         return explicit.rstrip("/") + "/"
     repo = os.environ.get("GITHUB_REPOSITORY", "chltngur77/kmba-esg-brief")
     owner, name = repo.split("/", 1)
-    return f"https://{owner}.github.io/{name}/"
+    host = f"{owner.lower()}.github.io"
+    # A repository named <owner>.github.io is served from the domain root.
+    return f"https://{host}/" if name.lower() == host else f"https://{host}/{name}/"
 
 
 def brief_day(row):
