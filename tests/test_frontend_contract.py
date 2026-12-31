@@ -42,9 +42,19 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn('state.positions[source]=window.scrollY', self.app)
         self.assertIn('history.scrollRestoration', self.app)
 
+    def test_news_calendar_has_one_control_and_2026_floor(self):
+        self.assertEqual(self.app.count("id=\"newsDatePicker\""), 1)
+        self.assertEqual(self.app.count('class="news-calendar"'), 1)
+        self.assertIn("const firstDay='2026-12-29'", self.app)
+
+    def test_insights_year_and_consultancy_firm_filter(self):
+        self.assertIn('id="consultingFirm"', self.app)
+        self.assertIn('id="reportYear"', self.app)
+        self.assertIn("consultingFirm:'all', reportYear:'2026'", self.app)
+
     def test_mobile_uses_versioned_assets(self):
-        self.assertIn('style.css?v=6.8', self.html)
-        self.assertIn('app.js?v=6.8', self.html)
+        self.assertIn('style.css?v=6.9', self.html)
+        self.assertIn('app.js?v=6.9', self.html)
 
 if __name__ == '__main__':
     unittest.main()

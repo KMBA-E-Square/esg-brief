@@ -222,3 +222,11 @@
  .news-day span{font-size:10.5px}
  .news-day b{font-size:14px}
 }
+
+/* v6.9 — single date navigator and 2026 consulting archive filters. */
+.news-day:disabled{opacity:.35;cursor:not-allowed}
+.news-date-nav>button:disabled{opacity:.3;cursor:not-allowed}
+.insight-year,.consulting-firm-filter{justify-content:flex-end;margin-bottom:10px}
+.insight-year label,.consulting-firm-filter label{font-size:12px;font-weight:700;color:#62535b;display:flex;align-items:center;gap:9px}
+.insight-year select,.consulting-firm-filter select{min-height:39px;border:1px solid #ddd4d9;border-radius:7px;background:#fff;color:#443a40;font-size:12px;padding:8px 12px;max-width:230px}
+@media(max-width:600px){.insight-year select,.consulting-firm-filter select{min-height:44px}}
