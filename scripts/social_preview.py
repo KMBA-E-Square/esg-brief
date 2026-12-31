@@ -16,7 +16,8 @@ from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageDraw, ImageFont
 
-TITLE = "E-SQUARE Issue Brief"
+TITLE = "KMBA E-SQUARE ESG Issue Brief"
+INTRO = "고려대 KMBA ESG 동아리 E-SQUARE가 매일 아침 전하는 ESG 브리핑"
 CRIMSON = "#8B1538"
 INK = "#2B2730"
 MUTED = "#8C8187"
@@ -36,6 +37,12 @@ def site_url():
 
 def brief_day(row):
     return row.get("date_kst") or row.get("date") or ""
+
+
+def korean_day(day):
+    """2026-12-31 -> 12월 31일 (목)"""
+    d = datetime.strptime(day, "%Y-%m-%d")
+    return f"{d.month}월 {d.day}일 ({'월화수목금토일'[d.weekday()]})"
 
 
 def briefing_date(now=None):
@@ -143,7 +150,7 @@ def meta(title, description, url, image):
 
 
 def add_meta(source_html, title, description, url, image):
-    doc = re.sub(r"<title>[^<]*</title>", "<title>"+html.escape(title)+"</title>", source_html, count=1)
+    doc = re.sub(r"<title>[^<]*</title>", "<title>"+html.escape(TITLE)+"</title>", source_html, count=1)
     doc = doc.replace("</head>", meta(title,description,url,image)+"\n</head>", 1)
     return doc
 
@@ -158,8 +165,8 @@ def build_social(out: Path, source_html: str, records: list[dict]) -> dict:
         image_url = base + "share/" + day + ".png"
         page_url = base + "brief/" + day + "/"
         create_card(out / "share" / (day + ".png"), day, rows)
-        title = f"{TITLE} | {day.replace('-', '.')}"
-        description = f"{day.replace('-', '.')} ESG 주요 이슈 {len(rows)}건 · KMBA E-SQUARE"
+        title = f"{TITLE} · {korean_day(day)}"
+        description = f"{INTRO} · 주요 이슈 {len(rows)}건"
         # Scrapers read these static tags. Human visitors follow an in-page JS redirect.
         target = out / "brief" / day / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -184,12 +191,12 @@ def build_social(out: Path, source_html: str, records: list[dict]) -> dict:
     latest_day = next(iter(groups), None)
     if latest_day:
         rows = groups[latest_day]
-        title = f"{TITLE} | {latest_day.replace('-', '.')}"
-        description = f"최근 ESG 브리핑 {latest_day.replace('-', '.')} · 주요 이슈 {len(rows)}건"
+        title = f"{TITLE} · {korean_day(latest_day)}"
+        description = f"{INTRO} · 주요 이슈 {len(rows)}건"
         image_url = base + "share/" + latest_day + ".png"
     else:
         title = TITLE
-        description = "KMBA E-SQUARE ESG Issue Brief · 뉴스 · 규제·기준 · 리포트"
+        description = INTRO
         # Build a generic date-free card when no genuine daily briefing exists.
         generic = out / "share" / "default.png"
         create_card(generic,"—",[])

@@ -611,8 +611,9 @@
   // Static page per day (scripts/social_preview.py) carries that day's preview card.
   function shareBrief(day,button){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return;
-    const title=niceDate(day)+' ESG 브리핑';
-    shareLink(new URL('./brief/'+day+'/',window.location.href).href,title,'KMBA E-SQUARE '+title,button);
+    const d=new Date(day+'T00:00:00Z');
+    const title='KMBA E-SQUARE ESG Issue Brief · '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 ('+'일월화수목금토'[d.getUTCDay()]+')';
+    shareLink(new URL('./brief/'+day+'/',window.location.href).href,title,title,button);
   }
   const shareBriefButton=day=>'<button type="button" class="share-brief-btn" data-share-day="'+esc(day)+'" aria-label="'+esc(niceDate(day))+' 브리핑 전체 공유">↗ 브리핑 공유</button>';
   const json=async path=>{
