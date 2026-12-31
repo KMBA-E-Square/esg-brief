@@ -56,6 +56,34 @@
       ],
       "daily_brief": false,
       "source_group": "국제기구·연구기관"
+    },
+    {
+      "id": "review-2026-kpmg-20260622",
+      "kind": "research",
+      "publisher": "KPMG",
+      "title": "Closing the Sustainability Valuation Gap",
+      "title_ko": "KPMG, 지속가능성 활동과 기업가치 정량화 간극 조사",
+      "date": "2026-06-22",
+      "date_kst": "2026-06-22",
+      "url": "https://kpmg.com/xx/en/media/press-releases/2026/06/sustainability-gap-exposed-only-one-fifth-of-execs-are-quantifying-financial-impact.html",
+      "summary": "KPMG는 19개 국가·지역 경영진 조사에서 72%가 조직의 지속가능성 전략을 이해하지만 그 재무적 영향을 정량화하는 비율은 19%에 그쳤다고 발표했다. EBITDA와 현금흐름 등 재무지표 연계가 중요하다고 제시했다.",
+      "implication": "발행기관의 원문 자료를 참고하여 해당 ESG 이슈의 실무적 시사점을 검토할 수 있다.",
+      "source_group": "컨설팅",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "esg_pillars": [
+        "ESG"
+      ],
+      "esg_topics": [
+        "지속가능경영",
+        "금융",
+        "공시·기준"
+      ],
+      "daily_brief": false
     }
   ]
 }
