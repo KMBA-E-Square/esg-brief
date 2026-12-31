@@ -28,6 +28,36 @@
       ],
       "daily_brief": false,
       "source_group": "국제기구·연구기관"
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-kr-osh-disclosure",
+      "date": "2026-01-29",
+      "publisher": "고용노동부",
+      "policy_category": "law",
+      "title": "「산업안전보건법」 등 고용노동부 소관 5개 법률안 국회 의결",
+      "title_ko": "산업안전보건법 개정안 국회 통과…안전보건 공시제 도입",
+      "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156742089",
+      "summary": "산업안전보건법 개정안이 1월 29일 국회 본회의를 통과했다. 일정 규모 이상 기업은 산업재해 발생 현황, 안전보건 투자, 재발방지대책 등을 공시해야 하며, 공시제는 2026년 8월 1일 시행으로 발표됐다. 위험성평가 미실시에 대한 과태료 규정은 근로자 수에 따라 2027년과 2028년에 차례로 시행된다.",
+      "implication": "안전 성과가 대외 공시 항목이 되므로 인사·안전 부서와 공시 담당 부서가 재해 통계와 투자 실적의 집계 기준을 맞춰 둘 필요가 있다.",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "안전·보건",
+        "공시·기준"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-01-29",
+      "published_at": "2026-01-29T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-kr-osh-disclosure"
     }
   ]
 }

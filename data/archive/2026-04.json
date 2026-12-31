@@ -56,6 +56,36 @@
         "지속가능경영"
       ],
       "daily_brief": false
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-kr-energy-transition",
+      "date": "2026-04-06",
+      "publisher": "기후에너지환경부",
+      "policy_category": "announcement",
+      "title": "에너지 대전환 정책 발표",
+      "title_ko": "정부, 재생에너지 100GW 조기 달성 등 에너지 대전환 계획 발표",
+      "url": "https://m.korea.kr/briefing/policyBriefingView.do?newsId=156753107",
+      "summary": "기후에너지환경부가 2030년 재생에너지 100GW 목표의 조기 달성을 포함한 에너지 대전환 추진계획을 국무회의에 보고했다. 신규 공장 지붕 태양광 의무화 입법, 재생에너지 공급의무화 제도(RPS)의 계약시장 전환, 지역별 전기요금제 도입을 추진한다. 상당수 과제는 입법이나 후속 발표가 필요하다.",
+      "implication": "전력 사용량이 많은 기업은 지역별 요금제와 계약시장 전환이 전력 조달 비용에 미칠 영향을 시나리오로 검토할 수 있다.",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지",
+        "기후·탄소"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-04-06",
+      "published_at": "2026-04-06T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-kr-energy-transition"
     }
   ]
 }

@@ -120,6 +120,37 @@
         "공급망"
       ],
       "daily_brief": false
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-kr-stewardship-code",
+      "date": "2026-07-24",
+      "publisher": "한국ESG기준원",
+      "policy_category": "announcement",
+      "title": "「기관투자자의 수탁자 책임에 관한 원칙」(스튜어드십 코드) 개정 의결",
+      "title_ko": "스튜어드십 코드 10년 만에 개정…ESG 요소와 이행점검 명문화",
+      "url": "https://shinkim.com/kor/media/newsletter/3406",
+      "link_type": "법무법인 해설",
+      "date_note": "발표일은 7월 24일 의결일 기준이며, 내용은 법무법인 세종의 해설(7월 28일)로 확인했습니다. 원문 링크도 이 해설로 연결됩니다.",
+      "summary": "스튜어드십 코드 발전위원회가 7월 24일 개정 코드를 최종 의결했다. 적용 자산을 채권·부동산·해외자산 등으로 넓히고 재무적으로 중대한 ESG 요소를 점검 대상에 포함했으며, 참여 기관투자자는 매년 활동보고서를 제출해야 한다. 법적 구속력은 없고 2027년 1월 1일부터 적용된다.",
+      "implication": "상장사는 2027년 정기주주총회 준비 단계부터 기관투자자의 ESG·이사회 점검 기준을 고려해 안건과 소통 계획을 마련해야 한다.",
+      "esg_pillars": [
+        "G"
+      ],
+      "esg_topics": [
+        "거버넌스",
+        "ESG 투자"
+      ],
+      "date_kst": "2026-07-24",
+      "published_at": "2026-07-24T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "manually_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-kr-stewardship-code"
     }
   ]
 }

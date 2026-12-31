@@ -3596,6 +3596,34 @@
       "summary_type": "curated",
       "summary_basis": "source_checked",
       "daily_brief": false
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-pwc-board-practices",
+      "date": "2026-12-02",
+      "publisher": "PwC",
+      "title": "2026 Board Practices Report",
+      "title_ko": "PwC, 미국 상장사 이사회 운영 5년 추이 분석",
+      "url": "https://www.pwc.com/us/en/about-us/newsroom/press-releases/2026-board-practices-report.html",
+      "summary": "PwC가 미국 대·중·소형 상장사의 5년간 이사회 운영을 비교한 결과, S&P 500의 신규 이사 선임 비율은 2022년 9%에서 2026년 8%로 낮아졌다. 내·외부 이사 교육을 함께 공시한 S&P 500 기업은 34%에서 51%로 늘었고, 이사 개별평가를 하는 기업은 59%였다.",
+      "implication": "국내 기업도 이사 교육과 개별평가 실시 여부를 기업지배구조보고서 작성 시 비교 기준으로 활용할 수 있다.",
+      "esg_pillars": [
+        "G"
+      ],
+      "esg_topics": [
+        "거버넌스"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-12-02",
+      "published_at": "2026-12-02T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-pwc-board-practices"
     }
   ]
 }

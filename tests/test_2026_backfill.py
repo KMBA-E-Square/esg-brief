@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from build_site import load_all
 from publication import select_public
+from taxonomy import enrich_records
 
 class BackfillTests(unittest.TestCase):
  def test_news_from_december_29_and_december_30(self):
@@ -30,5 +31,16 @@ class BackfillTests(unittest.TestCase):
   doc=json.loads((ROOT/'data/regulations.json').read_text(encoding='utf-8'))
   self.assertGreaterEqual(len(doc['regulations']),10)
   self.assertTrue(all(r.get('source') and r.get('status') and r.get('official_url') for r in doc['regulations']))
+ def test_policy_articles_cover_every_month_of_2026(self):
+  published,_=select_public(load_all())
+  months={r['date'][:7] for r in published if r.get('kind')=='regulation' and str(r.get('date','')).startswith('2026')}
+  self.assertEqual(months,{f'2026-{m:02d}' for m in range(1,13)})
+
+ def test_social_and_governance_are_represented(self):
+  # Guard against the archive drifting back to climate/energy only.
+  published,_=select_public(load_all())
+  rows=enrich_records([r for r in published if r.get('kind') in ('regulation','research')])
+  for pillar in ('S','G'):
+   self.assertGreaterEqual(sum(pillar in r['esg_pillars'] for r in rows),8,pillar)
 
 if __name__=='__main__':unittest.main()

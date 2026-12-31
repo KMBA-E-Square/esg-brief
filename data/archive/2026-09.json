@@ -46,6 +46,93 @@
       ],
       "daily_brief": false,
       "source_group": "컨설팅"
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-uk-fca-srs",
+      "date": "2026-09-30",
+      "publisher": "UK FCA",
+      "policy_category": "law",
+      "title": "PS26/19: Aligning listed issuers' sustainability disclosures with international standards",
+      "title_ko": "영국 FCA, 상장사 지속가능성 공시 규칙 확정",
+      "url": "https://www.fca.org.uk/publications/policy-statements/ps26-19-aligning-listed-issuers-sustainability-disclosures-international-standards",
+      "summary": "영국 금융감독청(FCA)이 상장사의 기존 기후 공시 규칙을 ISSB 기준 기반의 영국 지속가능성 보고기준(UK SRS)으로 대체하는 최종 규칙을 발표했다. 모든 요건에 원칙준수·예외설명 방식을 적용한다. 2027년 1월 1일 이후 시작하는 회계연도부터 적용되어 첫 보고는 2028년에 이뤄진다.",
+      "implication": "런던에 상장했거나 영국 투자자 비중이 큰 기업은 국내 공시 준비와 UK SRS 요건의 공통 항목을 함께 정리하면 중복 작업을 줄일 수 있다.",
+      "esg_pillars": [
+        "ESG"
+      ],
+      "esg_topics": [
+        "공시·기준"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-09-30",
+      "published_at": "2026-09-30T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-uk-fca-srs"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-bain-ceo-guide",
+      "date": "2026-09-11",
+      "publisher": "Bain",
+      "title": "The Visionary CEO's Guide to Sustainability 2026",
+      "title_ko": "베인, 지속가능 기술 투자와 성과의 양극화 분석",
+      "url": "https://www.bain.com/about/media-center/press-releases/2026/$17-trillion-invested-in-sustainable-technologies-over-past-decade-but-investments-technology-and-progress-are-diverging/",
+      "summary": "베인은 지난 10년간 지속가능 기술에 17조 달러가 투자됐으나 진전이 고르지 않다고 분석했다. 2025년 투자는 역대 최대인 2조 4천억 달러였지만 90%가 녹색에너지·건물·모빌리티에 몰렸다. 추적한 37개 기술 중 예측을 웃돈 것은 태양광·배터리·전기차 3개였고, 소비자의 85%는 환경 지속가능성을 우려한다고 답했다.",
+      "implication": "전략 부서는 투자 대상을 고를 때 기술 성숙도와 함께 소비자 행동과 정책 여건이 갖춰졌는지 따져볼 필요가 있다.",
+      "esg_pillars": [
+        "ESG"
+      ],
+      "esg_topics": [
+        "지속가능경영",
+        "AI"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-09-11",
+      "published_at": "2026-09-11T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-bain-ceo-guide"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-pwc-directors-survey",
+      "date": "2026-09-23",
+      "publisher": "PwC",
+      "title": "PwC's 2026 Annual Corporate Directors Survey",
+      "title_ko": "PwC, 2026 이사 설문…이사회 전문성 부족 우려 확대",
+      "url": "https://www.pwc.com/us/en/about-us/newsroom/press-releases/pwc-2026-annual-corporate-directors-survey.html",
+      "summary": "PwC의 이사 설문에서 응답자의 55%가 교체가 필요한 동료 이사가 있다고 답했다. 이들 가운데 전문성 부족을 이유로 든 비율은 2025년 21%에서 39%로 늘었다. 71%는 이사회의 AI 역량 강화가 필요하다고 보았고, 73%는 이사회 평가 절차에 개선 여지가 있다고 답했다.",
+      "implication": "이사 후보를 검토할 때 조직 적합성뿐 아니라 이사회 역량 구성표의 공백을 기준으로 승계 계획을 세울 필요가 있다.",
+      "esg_pillars": [
+        "G"
+      ],
+      "esg_topics": [
+        "거버넌스",
+        "AI"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-09-23",
+      "published_at": "2026-09-23T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-pwc-directors-survey"
     }
   ]
 }

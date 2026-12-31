@@ -57,6 +57,186 @@
         "지속가능경영"
       ],
       "daily_brief": false
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-kr-kgx",
+      "date": "2026-10-07",
+      "publisher": "관계부처 합동 (산업통상부)",
+      "policy_category": "announcement",
+      "title": "탄소 감축을 넘어 신성장동력으로, 정부 1,000조원 투자로 K-GX 본격 가동",
+      "title_ko": "정부, 한국형 녹색대전환(K-GX) 전략 발표",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172270/view",
+      "summary": "정부가 2026~2035년 재정 200조 원과 기후금융 790조 원 이상 등 총 1,000조 원 규모의 녹색전환 지원 계획을 발표했다. 철강·석유화학·시멘트·반도체·정유 등 다배출 업종의 공정 전환, 2030년 재생에너지 100GW, 10대 녹색산업 육성이 주요 내용이다. 석탄발전 전환 지역을 위한 정의로운 전환 특구 지정도 추진한다.",
+      "implication": "전략 자체가 기업에 새 의무를 부과하는 것은 아니므로, 업종별 후속 계획과 세제·금융 지원 요건이 나오는 시점에 맞춰 투자계획을 조정할 필요가 있다.",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "기후·탄소",
+        "에너지"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-10-07",
+      "published_at": "2026-10-07T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-kr-kgx"
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-issb-nature-ed",
+      "date": "2026-10-22",
+      "publisher": "IFRS Foundation / ISSB",
+      "policy_category": "international",
+      "title": "ISSB consults on its proposals for nature-related disclosures",
+      "title_ko": "ISSB, 자연 관련 공시 실무서 공개초안 발표",
+      "url": "https://www.ifrs.org/news-and-events/news/2026/10/issb-consults-on-proposals-nature-related-disclosures/",
+      "summary": "국제지속가능성기준위원회(ISSB)가 자연 관련 위험과 기회의 공시 방법을 다룬 실무서(Practice Statement) 공개초안을 내고 2027년 2월 19일까지 의견을 받는다. 자연자본 공시 협의체(TNFD)의 권고를 폭넓게 반영했다. 실무서는 기준서와 달리 ISSB 기준 준수의 필수 요건은 아니며, 최종 형식도 의견수렴 대상이다.",
+      "implication": "물·토지·원재료 의존도가 높은 기업은 확정 전이라도 사업장 위치별 자연 의존도와 영향을 파악해 두면 대응 부담을 줄일 수 있다.",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "생물다양성",
+        "공시·기준"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-10-22",
+      "published_at": "2026-10-22T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-issb-nature-ed"
+    },
+    {
+      "kind": "regulation",
+      "id": "review-2026-kr-osh-penalty",
+      "date": "2026-10-27",
+      "publisher": "고용노동부",
+      "policy_category": "law",
+      "title": "노사정이 함께 만드는 안전한 일터 구축을 위한 제도적 기반 - 산업안전보건법 개정·공포 -",
+      "title_ko": "산업안전보건법 개정 공포…반복 사망사고에 영업이익 5% 이내 과징금",
+      "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20147",
+      "summary": "안전·보건조치 의무를 위반해 1년간 3명 이상이 산업재해로 숨지면 사업주에게 3년 평균 영업이익의 5% 이내에서 과징금을 부과하는 개정 산업안전보건법이 공포됐다. 영업이익이 없거나 그 5%가 30억 원에 못 미치면 30억 원 범위에서 부과한다. 징수액은 산업재해 예방에 쓰인다.",
+      "implication": "중대재해가 손익에 직접 반영될 수 있으므로 재무 부서도 안전 위험을 충당·투자 의사결정에 포함해야 하며, 조항별 시행일은 원문에서 확인해야 한다.",
+      "esg_pillars": [
+        "S"
+      ],
+      "esg_topics": [
+        "안전·보건",
+        "윤리·준법"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-10-27",
+      "published_at": "2026-10-27T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-kr-osh-penalty"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-hbr-business-case",
+      "date": "2026-10-07",
+      "publisher": "Harvard Business Review",
+      "title": "The Politics of Sustainability Have Changed. The Business Case Hasn’t.",
+      "title_ko": "HBR, 정치 환경이 바뀌어도 지속가능경영의 사업적 근거는 유효",
+      "url": "https://hbr.org/2026/10/the-politics-of-sustainability-have-changed-the-business-case-hasnt",
+      "source_group": "경영·학술 매체",
+      "date_note": "유료 기사일 수 있으며, 요약은 저자가 소속된 뉴욕대 스턴 경영대학원의 공식 소개문을 바탕으로 작성했습니다.",
+      "summary": "뉴욕대 스턴 경영대학원의 텐지 웰란 교수는 정치·경제의 우선순위가 바뀌어도 지속가능성이 사업 전략의 일부라고 주장한다. 자원순환, 탈탄소, 지속가능한 조달, 직원 복지를 재무성과를 높일 수 있는 네 영역으로 제시하고, 비용·위험 절감과 매출 효과를 측정하는 데 초점을 둔다.",
+      "implication": "재무·전략 부서는 지속가능경영 과제를 비용 절감, 위험 감소, 매출 기여로 나눠 투자수익을 측정하는 방식을 참고할 수 있다.",
+      "esg_pillars": [
+        "ESG"
+      ],
+      "esg_topics": [
+        "지속가능경영"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-10-07",
+      "published_at": "2026-10-07T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "manually_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-hbr-business-case"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-mit-supply-chain",
+      "date": "2026-10-15",
+      "publisher": "MIT Center for Transportation & Logistics",
+      "title": "2026 State of Supply Chain Sustainability Report",
+      "title_ko": "MIT, 공급망 지속가능성 의지는 최고치…책임 체계는 미흡",
+      "url": "https://news.mit.edu/2026/state-of-supply-chain-sustainability-report-1015",
+      "source_group": "경영·학술 매체",
+      "summary": "MIT가 91개국 공급망 전문가 1,810명을 조사한 결과 83%가 지속가능성을 장기 성과에 중요하다고 답했다. 그러나 공개 목표를 둔 기업 중 전담 협의체를 갖춘 곳은 51%, 이사회 감독을 두는 곳은 33%였다. 68%는 관세 불확실성 때문에 관련 전략을 늦추거나 줄이거나 포기했다고 밝혔다.",
+      "implication": "구매 부서는 공급망 감축 목표와 함께 부서 간 협의체와 이사회 보고 체계를 갖추는 것이 실행력에 중요하다.",
+      "esg_pillars": [
+        "G",
+        "E"
+      ],
+      "esg_topics": [
+        "공급망",
+        "거버넌스"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-10-15",
+      "published_at": "2026-10-15T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-mit-supply-chain"
+    },
+    {
+      "kind": "research",
+      "id": "review-2026-mckinsey-energy",
+      "date": "2026-10-27",
+      "publisher": "McKinsey",
+      "title": "Global Energy Perspective 2026: Key takeaways",
+      "title_ko": "맥킨지, 2026 글로벌 에너지 전망…전환보다 확장 국면",
+      "url": "https://www.mckinsey.com/industries/energy-and-materials/our-insights/blog/global-energy-perspective-2026-key-takeaways",
+      "summary": "맥킨지는 2025년 세계 에너지 수요가 2.7% 늘고 화석연료와 재생에너지가 함께 증가해 에너지 전환이 확장 국면에 들어섰다고 진단했다. 전력망 준비 수준을 모든 시나리오에서 가장 흔한 제약으로 꼽았다. 모든 시나리오가 1.5도 경로와의 격차 확대를 예상한다.",
+      "implication": "단일 전망에 의존하기보다 전력망 연결 시점과 지정학 비용을 변수로 둔 복수 시나리오로 투자계획을 검토할 필요가 있다.",
+      "esg_pillars": [
+        "E"
+      ],
+      "esg_topics": [
+        "에너지",
+        "기후·탄소"
+      ],
+      "link_type": "공식 원문",
+      "date_kst": "2026-10-27",
+      "published_at": "2026-10-27T12:00:00+09:00",
+      "curated": true,
+      "source_checked": true,
+      "review_status": "approved",
+      "verified_at": "2026-12-31",
+      "summary_type": "curated",
+      "summary_basis": "official_source_checked",
+      "daily_brief": false,
+      "issue_group": "review-2026-mckinsey-energy"
     }
   ]
 }
