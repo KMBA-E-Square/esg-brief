@@ -340,5 +340,77 @@
     "limit": 10,
     "allow_ai": false,
     "source_group": "국제기구·연구기관"
+  },
+  {
+    "kind": "research",
+    "publisher": "Accenture",
+    "query": "site:accenture.com (sustainability OR decarbonization OR climate OR ESG OR \"responsible business\")",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 6,
+    "allow_ai": false
+  },
+  {
+    "kind": "research",
+    "publisher": "Oliver Wyman",
+    "query": "site:oliverwyman.com (sustainability OR decarbonization OR climate OR ESG OR \"responsible business\")",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 6,
+    "allow_ai": false
+  },
+  {
+    "kind": "research",
+    "publisher": "Roland Berger",
+    "query": "site:rolandberger.com (sustainability OR decarbonization OR climate OR ESG OR \"responsible business\")",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 6,
+    "allow_ai": false
+  },
+  {
+    "kind": "research",
+    "publisher": "Strategy&",
+    "query": "site:strategyand.pwc.com (sustainability OR decarbonization OR climate OR ESG OR \"responsible business\")",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 6,
+    "allow_ai": false
+  },
+  {
+    "kind": "research",
+    "publisher": "L.E.K. Consulting",
+    "query": "site:lek.com (sustainability OR decarbonization OR climate OR ESG OR \"responsible business\")",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 6,
+    "allow_ai": false
+  },
+  {
+    "kind": "research",
+    "publisher": "Arthur D. Little",
+    "query": "site:adlittle.com (sustainability OR decarbonization OR climate OR ESG OR \"responsible business\")",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 6,
+    "allow_ai": false
+  },
+  {
+    "kind": "research",
+    "publisher": "ERM",
+    "query": "site:erm.com (sustainability OR decarbonization OR climate OR ESG OR \"responsible business\")",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 6,
+    "allow_ai": false
+  },
+  {
+    "kind": "research",
+    "publisher": "Capgemini Invent",
+    "query": "site:capgemini.com (sustainability OR decarbonization OR climate OR ESG OR \"responsible business\")",
+    "locale": "en",
+    "topic": "기타",
+    "limit": 6,
+    "allow_ai": false
   }
 ]
