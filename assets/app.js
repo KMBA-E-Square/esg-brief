@@ -382,7 +382,11 @@
       ['Bain','https://www.bain.com/'],['Deloitte','https://www.deloitte.com/'],
       ['PwC','https://www.pwc.com/'],['KPMG','https://kpmg.com/'],
       ['EY','https://www.ey.com/'],['Kearney','https://www.kearney.com/'],
-      ['Frost & Sullivan','https://www.frost.com/']]],
+      ['Frost & Sullivan','https://www.frost.com/'],
+      ['Accenture','https://www.accenture.com/'],['Oliver Wyman','https://www.oliverwyman.com/'],
+      ['Roland Berger','https://www.rolandberger.com/'],['Strategy&','https://www.strategyand.pwc.com/'],
+      ['L.E.K. Consulting','https://www.lek.com/'],['Arthur D. Little','https://www.adlittle.com/'],
+      ['ERM','https://www.erm.com/'],['Capgemini Invent','https://www.capgemini.com/']]],
     ['경영·학술 매체',[
       ['Harvard Business Review','https://hbr.org/'],
       ['MIT Sloan Management Review','https://sloanreview.mit.edu/'],
@@ -396,7 +400,7 @@
   function aboutPage(){
     const m=state.meta||{};
     const entries=[
-      ['정기 수집','매일 오전 5시(KST) 예약'],
+      ['정기 수집','예약 수집 일시 중단 · 검수 후 재개 예정'],
       ['마지막 수집',metaTime(m.updated_at)],
       ['기준일',niceDate(m.target_date_kst)],
       ['수집 상태',m.collection_state||'확인 전'],
