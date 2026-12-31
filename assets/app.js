@@ -2,7 +2,7 @@
   'use strict';
   const $ = (selector, root=document) => root.querySelector(selector);
   const app = $('#app');
-  const labels = {news:'뉴스',regulation:'규제·기준',research:'인사이트'};
+  const labels = {news:'뉴스',regulation:'정책',research:'인사이트'};
   const groups = {McKinsey:'MBB',BCG:'MBB',Bain:'MBB',Deloitte:'Big4',PwC:'Big4',KPMG:'Big4',EY:'Big4',Kearney:'Other','Frost & Sullivan':'Other',Accenture:'Other','Oliver Wyman':'Other','Roland Berger':'Other','Strategy&':'Other','L.E.K. Consulting':'Other','Arthur D. Little':'Other',ERM:'Other','Capgemini Invent':'Other'};
   const editorialSources=new Set(['Harvard Business Review','MIT Sloan Management Review','Stanford Social Innovation Review']);
   const researchInstitutions=new Set(['IEA','OECD','World Economic Forum','World Bank','World Resources Institute','UN Global Compact']);
@@ -17,7 +17,7 @@
   const state={
     articles:[],regs:[],meta:{},reviewedAt:'',loaded:false,error:'',
     saved:new Set(),lastList:'#/home', visible:12, positions:{}, currentRoute:'',
-    group:'all', consultingSub:'all', consultingFirm:'all', reportYear:'2026', regMode:'tracker', region:'all', selectedRoles:[], newsDay:'', newsWeekAnchor:'',
+    group:'all', consultingSub:'all', consultingFirm:'all', reportYear:'2026', regMode:'all', region:'all', selectedRoles:[], newsDay:'', newsWeekAnchor:'',
     search:{q:'',kind:'all',pillar:'all',period:'all',topic:'all',publisher:'all',from:'',to:'',open:false}
   };
   try { state.saved = new Set(JSON.parse(localStorage.getItem(storeKey)||'[]')); } catch (_) {}
@@ -33,6 +33,10 @@
     const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
     const o=Object.fromEntries(parts.map(p=>[p.type,p.value]));
     return [o.year,o.month,o.day].join('-');
+  };
+  const briefingDate=()=>{
+    const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+    return hour>=6?kstDate():yesterday();
   };
   const yesterday=()=>{
     const d=new Date(kstDate()+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10);
@@ -108,7 +112,7 @@
       (rows.length>state.visible?'<button class="list-more" data-load-more>더 보기 ('+(rows.length-state.visible)+'건 남음)</button>':'');
   }
   function homePage(){
-    const latestAllowed=yesterday();
+    const latestAllowed=briefingDate();
     const eligible=sorted(state.articles.filter(r=>r.daily_brief===true&&/^\d{4}-\d{2}-\d{2}$/.test(recordDay(r))&&recordDay(r)<=latestAllowed));
     const lastDay=eligible.length?recordDay(eligible[0]):'';
     const rows=lastDay?eligible.filter(r=>recordDay(r)===lastDay):[];
@@ -120,8 +124,8 @@
     return roleControls(rows)+
       '<div class="section-heading"><h2>'+esc(niceDate(lastDay||latestAllowed))+' ESG 브리핑</h2>'+
       '<span class="section-actions"><span class="count">'+rows.length+'건</span>'+
-      (lastDay?'<button type="button" class="share-brief-btn" data-share-day="'+esc(lastDay)+'">↗ 공유</button>':'')+'</span></div>'+
-      note+daily+
+      ''+'</span></div>'+
+      '<p class="morning-byline">매일 오전 6시(KST) 기준 · 원문 확인 후 게시</p>'+note+daily+
       '<a class="archive-jump" href="#/briefings"><span><strong>날짜별 브리핑</strong><small>다른 날의 주요 이슈 보기</small></span><b aria-hidden="true">›</b></a>';
   }
   function availableBriefDates(){
@@ -149,7 +153,7 @@
     const intro=manual?'<p class="small-note">이 브리핑은 운영진이 확인한 자료만 게시합니다. 해외 발표는 기사별 원문 현지 날짜와 한국시간 날짜가 다를 수 있습니다.</p>':'';
     return '<a class="detail-back" href="#/briefings">‹ 날짜별 브리핑</a>'+
       sectionTitle('DAILY BRIEF',niceDate(day)+' 브리핑')+roleControls(rows)+
-      '<div class="toolbar"><span class="count">'+rows.length+'건</span><div class="section-actions"><button type="button" class="share-brief-btn" data-share-day="'+esc(day)+'">↗ 공유</button><a class="view-all" href="#/search">전체 검색 ›</a></div></div>'+
+      '<div class="toolbar"><span class="count">'+rows.length+'건</span><div class="section-actions"><a class="view-all" href="#/search">전체 검색 ›</a></div></div>'+
       (rows.length?'<div class="cards">'+ranked.map((r,i)=>articleCard(r,i,{showRole:true})).join('')+'</div>':empty('이 날짜의 브리핑은 없습니다','다른 날짜를 선택해 주세요.'))+
       intro;
   }
@@ -168,7 +172,7 @@
     const firstDay='2026-12-29';
     const today=kstDate();
     const all=sorted(state.articles.filter(r=>r.kind==='news'&&/^\d{4}-\d{2}-\d{2}$/.test(recordDay(r))&&recordDay(r)>=firstDay&&recordDay(r)<=today));
-    const mostRecent=all[0]?recordDay(all[0]):yesterday();
+    const mostRecent=all[0]?recordDay(all[0]):briefingDate();
     if(!state.newsDay||state.newsDay<firstDay||state.newsDay>today)state.newsDay=mostRecent;
     const day=state.newsDay;
     const rows=all.filter(r=>recordDay(r)===day);
@@ -185,7 +189,7 @@
     const navigator='<div class="news-date-nav"><button type="button" data-week-shift="-7" aria-label="지난주 보기"'+(anchor<=firstWeek?' disabled':'')+'>‹</button>'+
       '<span>'+esc(niceDate(anchor))+' ~ '+esc(niceDate(shiftDay(anchor,6)))+'</span>'+
       '<button type="button" data-week-shift="7" aria-label="다음주 보기"'+(anchor>=currentWeek?' disabled':'')+'>›</button></div>';
-    return sectionTitle('NEWS','ESG 뉴스')+navigator+
+    return sectionTitle('NEWS','ESG 뉴스','매일 오전 6시(KST)까지 확인한 소식')+navigator+
       '<div class="news-calendar" aria-label="요일과 날짜 선택">'+dates+'</div>'+
       '<label class="news-direct-date">날짜 직접 선택 <input type="date" id="newsDatePicker" value="'+esc(day)+
       '" min="'+firstDay+'" max="'+esc(today)+'"></label>'+
@@ -193,22 +197,24 @@
       '<a class="view-all" href="#/search">통합 검색 ›</a></div>'+
       (rows.length?shortList(rows):empty('선택한 날짜에 검수된 뉴스가 없습니다','점 표시가 있는 날짜를 선택하거나 다른 주를 살펴보세요.'));
   }
+  const policyClass=r=>{
+    if(r.policy_category)return r.policy_category;
+    if(/^(UN|ILO|UNFCCC|UNEP|UNDP|UNCTAD|OECD|World Bank)/i.test(r.publisher||r.source||''))return 'international';
+    if(r.isRule&&/roadmap|proposal|policy/i.test(r.id||''))return 'announcement';
+    return r.isRule?'law':'announcement';
+  };
   function regulationPage(){
-    const t='<div class="toolbar"><div class="segment" aria-label="규제 화면 전환">'+
-      '<button data-reg-mode="tracker" class="'+(state.regMode==='tracker'?'active':'')+'">규제 현황</button>'+
-      '<button data-reg-mode="feed" class="'+(state.regMode==='feed'?'active':'')+'">관련 발표</button></div></div>';
-    if(state.regMode==='feed'){
-      const rows=sorted(state.articles.filter(r=>r.kind==='regulation'));
-      return sectionTitle('REGULATION','규제·기준')+t+listContent(rows,'공식 발표 자료');
-    }
-    const available=state.regs.filter(r=>state.region==='all'||r.jurisdiction===state.region);
-    const filter='<div class="toolbar"><div class="segment"><button class="'+(state.region==='all'?'active':'')+'" data-region="all">전체</button>'+
-      '<button class="'+(state.region==='한국'?'active':'')+'" data-region="한국">한국</button>'+
-      '<button class="'+(state.region==='EU'?'active':'')+'" data-region="EU">EU</button>'+
-      '<button class="'+(state.region==='미국'?'active':'')+'" data-region="미국">미국</button></div><span class="count">'+available.length+'건</span></div>';
-    return sectionTitle('REGULATION','규제·기준')+t+filter+
-      (available.length?'<div class="cards">'+available.map(ruleCard).join('')+'</div>':empty('등록된 규제 현황이 없습니다','조건을 바꿔 주세요.'))+
-      '<p class="small-note">진행 상태·적용일은 수동 검증된 자료이며 신규 기사만으로 자동 확정하지 않습니다. 최종 검증: '+esc(niceDate(state.reviewedAt))+'</p>';
+    const categories=[['all','전체'],['law','법률·규제'],['announcement','정책·발표'],['international','국제기구']];
+    const tracker=state.regs.map(r=>({...r,isRule:true,kind:'regulation',date:r.published_at||r.verified_at}));
+    const published=state.articles.filter(r=>r.kind==='regulation');
+    const rows=sorted([...tracker,...published].filter(r=>state.regMode==='all'||policyClass(r)===state.regMode));
+    return sectionTitle('POLICY','정책','법률·규제부터 정부 발표와 국제기구의 방향까지')+
+      '<div class="toolbar"><div class="segment policy-tabs" aria-label="정책 자료 분류">'+
+      categories.map(([k,v])=>'<button data-reg-mode="'+k+'" class="'+(state.regMode===k?'active':'')+'" aria-pressed="'+(state.regMode===k)+'">'+v+'</button>').join('')+'</div></div>'+
+      '<div class="toolbar"><span class="count">확인 자료 '+rows.length+'건</span><a class="view-all" href="#/search">통합 검색 ›</a></div>'+
+      (rows.length?'<div class="cards">'+rows.slice(0,state.visible).map((r,i)=>r.isRule?ruleCard(r):articleCard(r,i)).join('')+'</div>':empty('해당 분류의 자료가 없습니다','원문과 날짜를 검증한 자료를 추가하고 있습니다.'))+
+      (rows.length>state.visible?'<button class="list-more" data-load-more>더 보기 ('+(rows.length-state.visible)+'건 남음)</button>':'')+
+      '<p class="small-note policy-note">법적 효력·시행일은 공식 원문으로 검증하며, UN 등 국제기구의 권고·방향은 구속력 있는 법률과 구분합니다.</p>';
   }
   function listContent(rows,type){
     return '<div class="toolbar"><span class="count">'+rows.length+'건</span><a class="view-all" href="#/search">통합 검색 ›</a></div>'+
@@ -241,7 +247,7 @@
       (rows.length?shortList(rows.slice(0,state.visible)):empty('해당 분류의 검수 자료가 없습니다','2026년 전체 발행처의 자료가 모두 확보된 것은 아닙니다.'))+
       (rows.length>state.visible?'<button class="list-more" data-load-more>더 보기 ('+(rows.length-state.visible)+'건 남음)</button>':'');
   }
-  const searchPresets=[['all','전체'],['news','뉴스'],['regulation','규제'],['research','인사이트']];
+  const searchPresets=[['all','전체'],['news','뉴스'],['regulation','정책'],['research','인사이트']];
   const pillarPresets=[['all','전체 분야'],['E','E 환경'],['S','S 사회'],['G','G 지배구조'],['ESG','ESG 공통']];
   const searchable=()=>[
     ...state.articles,
@@ -277,7 +283,7 @@
       if(f.kind!=='all'&&r.kind!==f.kind)return false;
       if(f.pillar!=='all'&&!(r.esg_pillars||[]).includes(f.pillar))return false;
       if(f.topic!=='all'&&!(r.esg_topics||[]).includes(f.topic))return false;
-      if(f.publisher!=='all'&&r.publisher!==f.publisher)return false;
+      if(f.publisher!=='all'&&!String(r.publisher||'').toLocaleLowerCase().includes(f.publisher.toLocaleLowerCase()))return false;
       const text=searchableText(r);
       if(tokens.length&&!tokens.every(t=>text.includes(t)))return false;
       if(ignoreDates)return true;
@@ -300,7 +306,7 @@
     return '<div class="toolbar"><span class="count" id="searchCount">'+rows.length+'건 검색됨</span>'+
       '<button class="text-button export-option" data-export '+(!rows.length?'disabled':'')+'>CSV 저장 ↓</button></div>'+
       (missing?'<p class="filter-notice">발행일 미확인 '+missing+'건은 선택한 기간에서 제외됐습니다. 전체 기간에서 확인할 수 있습니다.</p>':'')+
-      (rows.some(r=>r.isRule)?'<p class="search-explainer">규제 현황은 최근 검증일 기준으로 표시됩니다. 기사 발행일과 다릅니다.</p>':'')+
+      (rows.some(r=>r.isRule)?'<p class="search-explainer">정책 현황은 최근 검증일 기준으로 표시됩니다. 발표·기사 발행일과 다릅니다.</p>':'')+
       '<div id="searchCards">'+cards+'</div>'+
       (rows.length>state.visible?'<button class="list-more" data-load-more>더 보기 ('+(rows.length-state.visible)+'건 남음)</button>':'');
   }
@@ -311,7 +317,8 @@
     const filters='<details id="filterDetails" class="filters" '+(f.open?'open':'')+'><summary class="filter-toggle">세부 필터 · 주제 / 날짜 / 발행처</summary>'+
       '<div class="filter-grid" style="margin-top:13px"><label>기간<select data-filter="period">'+opts(periods,f.period)+'</select></label>'+
       '<label>세부 주제<select data-filter="topic">'+topicOptions()+'</select></label>'+
-      '<label>발행처<select data-filter="publisher">'+filterOptions(searchable(),'publisher','전체 발행처')+'</select></label></div>'+
+      '<label>발행처<input type="search" id="publisherSearch" list="publisherOptions" autocomplete="off" placeholder="발행처 검색 (선택)" value="'+esc(f.publisher==='all'?'':f.publisher)+'" aria-label="발행처 검색">'+
+      '<datalist id="publisherOptions">'+[...new Set(searchable().map(r=>r.publisher).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko')).map(p=>'<option value="'+esc(p)+'"></option>').join('')+'</datalist></label></div>'+
       (f.period==='custom'?'<div class="filter-grid" style="margin-top:11px"><label>시작일<input type="date" data-filter="from" value="'+esc(f.from)+'"></label><label>종료일<input type="date" data-filter="to" value="'+esc(f.to)+'"></label></div>':'')+
       '<div class="filter-actions"><button class="text-button" data-reset>필터 초기화</button><span class="small-note">기사: KST 발행일 · 규제: 검증일</span></div></details>';
     return sectionTitle('ARCHIVE','통합 검색')+
@@ -344,12 +351,13 @@
       (r.implication?'<div class="detail-section"><h2>주요 시사점</h2><p>'+esc(r.implication)+'</p></div>':'')+
       (r.stage?'<div class="detail-section"><h2>관련 단계</h2><p>'+esc(r.stage)+'</p></div>':'')+
       '<div class="detail-actions">'+link(r.url)+
+      '<button type="button" class="outline-link" data-share-article="'+esc(r.id)+'">↗ 기사 공유</button>'+
       '<button class="outline-link" data-bookmark="'+esc(r.id)+'">'+(state.saved.has(r.id)?'★ 저장됨':'☆ 저장하기')+'</button></div>'+
       '<p class="small-note">내용은 참고용입니다. 규제 효력과 적용일은 공식 자료에서 재확인해 주세요.</p>';
   }
   function ruleDetail(id){
     const r=state.regs.find(a=>a.id===id);
-    if(!r)return sectionTitle('REGULATION','규제 항목을 찾을 수 없습니다')+'<a href="#/regulations" class="outline-link">규제 목록</a>';
+    if(!r)return sectionTitle('POLICY','정책 자료를 찾을 수 없습니다')+'<a href="#/regulations" class="outline-link">정책 목록</a>';
     const pairs=[['관할',r.jurisdiction],...(r.jurisdiction_level?[['관할 구분',r.jurisdiction_level]]:[]),['현재 단계',r.status],['진행·시행',r.effective_label],['적용 일정',r.application_label],['적용 대상',r.scope]];
     const history=(r.history||[]).map(x=>'<div class="history-row"><time>'+esc(niceDate(x.date))+'</time><span>'+esc(x.label)+'</span></div>').join('');
     return '<a href="'+esc(state.lastList||'#/regulations')+'" class="detail-back">‹ 목록으로</a>'+
@@ -400,7 +408,7 @@
   function aboutPage(){
     const m=state.meta||{};
     const entries=[
-      ['정기 수집','예약 수집 일시 중단 · 검수 후 재개 예정'],
+      ['정기 수집','매일 오전 6시(KST) 수집 · 검수 후 게시'],
       ['마지막 수집',metaTime(m.updated_at)],
       ['기준일',niceDate(m.target_date_kst)],
       ['수집 상태',m.collection_state||'확인 전'],
@@ -492,7 +500,7 @@
     if(article||rule){if(!['article','rule'].includes(route().page))state.lastList=location.hash||'#/home';}
     const b=e.target.closest('button');
     if(!b)return;
-    if(b.hasAttribute('data-share-day')){shareBrief(b.dataset.shareDay,b);return;}
+    if(b.hasAttribute('data-share-article')){shareArticle(b.dataset.shareArticle,b);return;}
     if(b.hasAttribute('data-open-date')){const v=$('#briefDate')?.value;if(v)go('#/daily/'+v);return;}
     if(b.hasAttribute('data-role-reset')){
       state.selectedRoles=[];try{localStorage.setItem(roleStoreKey,JSON.stringify([]));}catch(_){}
@@ -534,6 +542,7 @@
     if(b.hasAttribute('data-export')){exportResults();return;}
   });
   app.addEventListener('input',e=>{
+    if(e.target.id==='publisherSearch'){state.search.publisher=e.target.value.trim()||'all';state.visible=12;renderSearchResultsOnly();syncSearchHash();return;}
     if(e.target.id==='globalSearch'){
       state.search.q=e.target.value;state.visible=12;const clear=$('[data-clear]');if(clear)clear.hidden=!state.search.q;renderSearchResultsOnly();syncSearchHash();
     }
@@ -579,22 +588,20 @@
     const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=u;a.download='KMBA_ESG_'+kstDate()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
   }
-  function shareBrief(day, button){
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return;
-    const shareUrl=new URL('./brief/'+day+'/',window.location.href).href;
-    const title='E-SQUARE Issue Brief | '+niceDate(day);
+  function shareArticle(id,button){
+    const article=state.articles.find(r=>r.id===id);if(!article)return;
+    const url=new URL(window.location.pathname+window.location.search,window.location.origin);
+    url.hash=articleHref(article);
     const fallback=()=>{
       if(navigator.clipboard?.writeText){
-        navigator.clipboard.writeText(shareUrl).then(()=>{
-          button.textContent='✓ 링크 복사됨';
-          setTimeout(()=>{if(button.isConnected)button.textContent='↗ 공유';},2200);
-        }).catch(()=>window.prompt('공유 링크를 복사해 주세요',shareUrl));
-      }else{
-        window.prompt('공유 링크를 복사해 주세요',shareUrl);
-      }
+        navigator.clipboard.writeText(url.href).then(()=>{
+          const prior=button.textContent;button.textContent='✓ 링크 복사됨';
+          setTimeout(()=>{if(button.isConnected)button.textContent=prior;},2200);
+        }).catch(()=>window.prompt('기사 링크를 복사해 주세요',url.href));
+      }else window.prompt('기사 링크를 복사해 주세요',url.href);
     };
     if(navigator.share){
-      navigator.share({title,text:title,url:shareUrl})
+      navigator.share({title:recordTitle(article),text:'KMBA E-SQUARE ESG Issue Brief',url:url.href})
         .catch(e=>{if(e?.name!=='AbortError')fallback();});
     }else fallback();
   }
