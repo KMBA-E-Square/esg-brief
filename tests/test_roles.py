@@ -78,7 +78,7 @@ const rows=[
  {id:'X',esg_topics:[]}
 ];
 assert.deepEqual(R.normalize(['people','operations','people','bogus']),['people','operations']);
-assert.deepEqual(R.rank(rows,['people','operations']).map(x=>x.id),['S','E','G','X']);
+assert.deepEqual(R.rank(rows,['people','operations']).map(x=>x.id),['E','S','G','X']); // stable order for tied relevance
 assert.equal(R.count(rows,['people','operations']),2);
 assert.deepEqual(R.rank(rows,[]),rows);
 assert.equal(R.match(rows[0],['people','operations']).matched,true);
