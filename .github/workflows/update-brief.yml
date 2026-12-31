@@ -7,10 +7,11 @@ on:
     inputs:
       run_collection:
         type: boolean
-        description: 'Collect new public sources before publishing?'
+        description: 'Discover source materials (unapproved items remain unpublished)?'
         default: false
-  # Automatic collection paused pending source quality and archival QA.
-  # Reactivate only after review workflow is tested.
+  schedule:
+    - cron: '0 21 * * *'  # 06:00 Asia/Seoul daily (GitHub may start late)
+  # Discovery collects raw records only; publication remains editorially gated.
 
 permissions:
   contents: write
@@ -45,7 +46,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Test collector, archiver and builder
         run: python -m unittest discover -s tests -p 'test_*.py'
-      - name: Discover new materials and summarize public article bodies
+      - name: Discover new materials up to 06:00 KST and summarize permitted sources
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_collection)
         id: collector
         continue-on-error: true

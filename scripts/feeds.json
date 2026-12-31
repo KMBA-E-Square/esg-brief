@@ -412,5 +412,82 @@
     "topic": "기타",
     "limit": 6,
     "allow_ai": false
+  },
+  {
+    "kind": "regulation",
+    "publisher": "UNFCCC",
+    "query": "site:unfccc.int (\"policy\" OR \"strategy\" OR \"action plan\" OR \"governance\" OR \"SDG\" OR \"just transition\")",
+    "locale": "en",
+    "topic": "기후·탄소",
+    "limit": 8,
+    "allow_ai": false,
+    "source_group": "국제기구",
+    "policy_category": "international"
+  },
+  {
+    "kind": "regulation",
+    "publisher": "UNEP",
+    "query": "site:unep.org (\"policy\" OR \"strategy\" OR \"action plan\" OR \"governance\" OR \"SDG\" OR \"just transition\")",
+    "locale": "en",
+    "topic": "환경",
+    "limit": 8,
+    "allow_ai": false,
+    "source_group": "국제기구",
+    "policy_category": "international"
+  },
+  {
+    "kind": "regulation",
+    "publisher": "ILO",
+    "query": "site:ilo.org (\"policy\" OR \"strategy\" OR \"action plan\" OR \"governance\" OR \"SDG\" OR \"just transition\")",
+    "locale": "en",
+    "topic": "사회",
+    "limit": 8,
+    "allow_ai": false,
+    "source_group": "국제기구",
+    "policy_category": "international"
+  },
+  {
+    "kind": "regulation",
+    "publisher": "UN DESA / SDGs",
+    "query": "site:un.org (\"policy\" OR \"strategy\" OR \"action plan\" OR \"governance\" OR \"SDG\" OR \"just transition\")",
+    "locale": "en",
+    "topic": "지속가능경영",
+    "limit": 8,
+    "allow_ai": false,
+    "source_group": "국제기구",
+    "policy_category": "international"
+  },
+  {
+    "kind": "regulation",
+    "publisher": "UNDP",
+    "query": "site:undp.org (\"policy\" OR \"strategy\" OR \"action plan\" OR \"governance\" OR \"SDG\" OR \"just transition\")",
+    "locale": "en",
+    "topic": "사회",
+    "limit": 8,
+    "allow_ai": false,
+    "source_group": "국제기구",
+    "policy_category": "international"
+  },
+  {
+    "kind": "regulation",
+    "publisher": "OECD",
+    "query": "site:oecd.org (\"policy\" OR \"strategy\" OR \"action plan\" OR \"governance\" OR \"SDG\" OR \"just transition\")",
+    "locale": "en",
+    "topic": "지배구조",
+    "limit": 8,
+    "allow_ai": false,
+    "source_group": "국제기구",
+    "policy_category": "international"
+  },
+  {
+    "kind": "regulation",
+    "publisher": "World Bank",
+    "query": "site:worldbank.org (\"policy\" OR \"strategy\" OR \"action plan\" OR \"governance\" OR \"SDG\" OR \"just transition\")",
+    "locale": "en",
+    "topic": "사회",
+    "limit": 8,
+    "allow_ai": false,
+    "source_group": "국제기구",
+    "policy_category": "international"
   }
 ]

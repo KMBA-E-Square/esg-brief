@@ -101,14 +101,15 @@ def google_feed_url(config):
     return 'https://news.google.com/rss/search?' + urlencode({'q': query, **loc})
 
 
-def discover(config, session, now):
+def discover(config, session, now, cutoff=None):
     url = config.get('feed_url') or google_feed_url(config)
     res = session.get(url, headers=HEADERS, timeout=(8,20))
     res.raise_for_status()
     root = ET.fromstring(res.content)
     entries = root.findall('.//item')
     out = []
-    earliest = now.astimezone(timezone.utc) - timedelta(days=RECENT_DAYS+1)
+    latest = (cutoff or now).astimezone(timezone.utc)
+    earliest = latest - timedelta(days=RECENT_DAYS+1)
     for e in entries[:int(config.get('limit',12))]:
         raw = clean_text(e.findtext('title'),320)
         source = clean_text(e.findtext('source'),90)
@@ -119,7 +120,9 @@ def discover(config, session, now):
         url = safe_url(e.findtext('link') or '')
         if not url: continue
         published_at, date_kst, original_ts = parse_pubdate(e.findtext('pubDate'))
-        if published_at and datetime.fromisoformat(published_at) < earliest: continue
+        if published_at:
+            published=datetime.fromisoformat(published_at)
+            if published < earliest or published > latest: continue
         # A feed's own publisher may differ from the company cited by a search query.
         publisher = (source or config['publisher']) if config['kind']=='news' else config['publisher']
         out.append({
@@ -132,6 +135,7 @@ def discover(config, session, now):
           'link_type':'검색 피드 경유' if 'news.google.com' in (urlsplit(url).hostname or '') else '원문 링크',
           'curated':False,'discovered_at':now.isoformat(timespec='seconds'),
           'source_group':config.get('source_group',''),
+          'policy_category':config.get('policy_category',''),
           'issue_group':'', 'ai_status':'pending',
           'ai_permitted':bool(config.get('allow_ai',False)),
           'ai_allowed_hosts':config.get('ai_allowed_hosts',[]),
@@ -327,14 +331,21 @@ def write_archive(merged):
         if not path.exists() or path.read_text(encoding='utf-8')!=updated:path.write_text(updated,encoding='utf-8')
 
 
+def morning_cutoff(now):
+    local = now.astimezone(KST)
+    cutoff = local.replace(hour=6,minute=0,second=0,microsecond=0)
+    return cutoff-timedelta(days=1) if local < cutoff else cutoff
+
+
 def collect(now=None, dry_run=False, no_ai=False):
     now=now or datetime.now(KST)
+    cutoff=morning_cutoff(now)
     session=requests.Session()
     feeds=json.loads(FEED_FILE.read_text(encoding='utf-8'))
     old=load_archive(); found=[]; failures=[]; successes=0
     for i,feed in enumerate(feeds,1):
         try:
-            arr=discover(feed,session,now)
+            arr=discover(feed,session,now,cutoff=cutoff)
             successes+=1
             found+=arr
             print(f'[{i}/{len(feeds)}] {feed["publisher"]} {len(arr)}')
@@ -372,13 +383,14 @@ def collect(now=None, dry_run=False, no_ai=False):
                 record['ai_status']='pending'  # retry on next run, budget permitting
             if GAP:time.sleep(GAP)
     assign_clusters(merged)
-    target=(now-timedelta(days=1)).date().isoformat()
+    target=cutoff.date().isoformat()
     status={'updated_at':now.isoformat(timespec='seconds'),'target_date_kst':target,
+      'as_of_kst':cutoff.isoformat(timespec='seconds'), 'review_required':True,
       'collection_state':'정상' if not failures else '일부 출처 오류',
       'feed_success':successes,'feed_total':len(feeds),'new_records':new_count,
       'total_records':len(merged),'ai_summaries_this_run':ai_used,
       'ai_enabled':bool(os.environ.get('GEMINI_API_KEY') and not no_ai),
-      'errors':failures[:40], 'notes':'검색 피드는 원문 발행시각과 무관하게 검색 노출이 늦을 수 있습니다.'}
+      'errors':failures[:40], 'notes':'매일 06:00 KST까지 발행된 자료를 수집 대상으로 삼습니다. GitHub 실행 지연 및 기사 검색 노출 지연 가능. 새 발견 자료는 검수 전까지 공개되지 않습니다.'}
     if dry_run:
         print(json.dumps(status,ensure_ascii=False,indent=2))
     else:

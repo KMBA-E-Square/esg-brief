@@ -11,6 +11,9 @@ class FeedTests(unittest.TestCase):
   dt,kst,orig=collect.parse_pubdate('Mon, 28 Dec 2026 20:30:00 GMT')
   self.assertEqual(kst,'2026-12-29')
   self.assertTrue(dt.startswith('2026-12-28T20:30'))
+ def test_morning_cutoff_kst(self):
+  self.assertEqual(collect.morning_cutoff(datetime(2026,12,31,6,5,tzinfo=collect.KST)).isoformat(),'2026-12-31T06:00:00+09:00')
+  self.assertEqual(collect.morning_cutoff(datetime(2026,12,31,5,59,tzinfo=collect.KST)).isoformat(),'2026-12-30T06:00:00+09:00')
  def test_url_safe(self):
   self.assertEqual(collect.safe_url('javascript:alert(1)'),'')
   self.assertEqual(collect.safe_url('https://a.test/x?utm_source=x&y=2'),'https://a.test/x?y=2')
@@ -38,5 +41,7 @@ class FeedTests(unittest.TestCase):
   result=collect.discover(feed,session,datetime(2026,12,29,5,tzinfo=collect.KST))
   self.assertEqual(result[0]['date_kst'],'2026-12-29')
   self.assertEqual(result[0]['summary_type'],'none')
+  outside=collect.discover(feed,session,datetime(2026,12,29,7,tzinfo=collect.KST),cutoff=datetime(2026,12,29,4,tzinfo=collect.KST))
+  self.assertEqual(outside,[])
 
 if __name__=='__main__':unittest.main()
