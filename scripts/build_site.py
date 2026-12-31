@@ -8,6 +8,7 @@ from pathlib import Path
 from collections import Counter
 from datetime import datetime, timezone
 from taxonomy import enrich_records
+from publication import select_public
 from social_preview import build_social
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -29,13 +30,22 @@ def build(out=None, demo=False, root=ROOT):
     out.mkdir(exist_ok=True,parents=True)
     (out/'assets').mkdir(exist_ok=True)
     (out/'data').mkdir(exist_ok=True)
-    records=enrich_records(load_all(root))
+    raw_records=enrich_records(load_all(root))
+    records,review_stats=select_public(raw_records)
+    # Only human-approved Korean summaries reach the deployed searchable catalog.
+    # Never remove rejected/unreviewed raw records from source archives.
+    print(f"Publication gate: {review_stats['public_count']} published; "
+          f"{review_stats['pending_review_count']} pending editorial review.")
     status_path=root/'data'/'collection_status.json'
     status=(json.loads(status_path.read_text(encoding='utf-8')) if status_path.exists() else {
       'updated_at':'','target_date_kst':'','collection_state':'초기 참고 데이터 · 실제 수집 미실행',
       'feed_success':0,'feed_total':0,'new_records':0,'total_records':len(records),'ai_enabled':False,'errors':[]
     })
-    payload={'meta':status,'articles':records}
+    # Keep raw discovery counts separate from visible, editorially verified articles.
+    public_meta=dict(status)
+    public_meta.update(review_stats)
+    public_meta['total_records']=len(records)
+    payload={'meta':public_meta,'articles':records}
     (out/'data'/'catalog.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     shutil.copyfile(root/'data'/'regulations.json',out/'data'/'regulations.json')
     for f in ['style.css','crimson.css','app.js','roles.js']:

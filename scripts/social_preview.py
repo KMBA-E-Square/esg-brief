@@ -47,7 +47,7 @@ def latest_briefs(records):
         day = brief_day(row)
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
             continue
-        if day > yesterday or not (row.get("daily_brief") is True or not row.get("curated")):
+        if day > yesterday or row.get("daily_brief") is not True:
             continue
         grouped[day].append(row)
     for day in grouped:

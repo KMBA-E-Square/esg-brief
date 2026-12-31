@@ -1,5 +1,16 @@
 # E-SQUARE · ESG Issue Brief 인수인계 체크리스트
 
+## 긴급 운영 정책 (2026-12-31)
+- **매일 자동 수집은 일시 중단.** `.github/workflows/update-brief.yml`의 예약 실행을 임의로 재활성화하지 말 것.
+- 자동 수집으로 발견된 자료는 **검토 대기**이며, 공개용 카탈로그에 포함되지 않음.
+- 운영진이 원문·발행일·발행처·ESG 관련성·한국어 제목·요약을 직접 검토한 뒤에만 게시.
+- 신규 기사 승인에는 `review_status: approved`, `source_checked: true`, `verified_at`, `title_ko`, `summary`, `url`이 필요.
+- 일일 브리핑 대상에 포함하려면 `daily_brief: true`도 지정. 5~7건 선별이 초기 목표.
+- 기존 편집 자료(`curated: true`)는 보존되나 검증 없이 이 값을 자동으로 부여하지 말 것.
+- `data/archive/undated.json`은 **영구 보존 대상**. 월별 JSON과 함께 로딩·병합해야 함.
+- GitHub의 자동 테스트와 공개 사이트 검증 이후 재개 결정.
+
+
 ## 1. 소유권과 보안
 - GitHub Organization Owner 2인 이상 유지(퇴임자 제거 전에 후임자 확인).
 - 2FA를 각자 설정하고 비밀번호를 공유하지 않음.

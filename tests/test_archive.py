@@ -14,4 +14,23 @@ class ArchiveTest(unittest.TestCase):
     self.assertEqual(sum(len(json.loads(p.read_text())['articles']) for p in Path(tmp).glob('*.json')),800)
     self.assertEqual(len(collect.load_archive()),800)
    finally:collect.ARCHIVE=old
+ def test_undated_reports_survive_new_feed_results(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   old=collect.ARCHIVE
+   try:
+    collect.ARCHIVE=Path(tmp)
+    historical={'id':'seed-deloitte','kind':'research','date':'','title':'Deloitte 2026',
+                'curated':True,'summary':'Reviewed Korean summary'}
+    new={'id':'auto-new','kind':'research','date':'','title':'New feed'}
+    collect.write_archive({'seed-deloitte':historical})
+    existing=collect.load_archive()
+    self.assertIn('seed-deloitte',existing)
+    combined,_=collect.merge_records(existing,[new])
+    collect.write_archive(combined)
+    recovered=collect.load_archive()
+    self.assertEqual(len(recovered),2)
+    self.assertEqual(recovered['seed-deloitte']['summary'],'Reviewed Korean summary')
+    self.assertIn('auto-new',recovered)
+   finally:collect.ARCHIVE=old
+
 if __name__=='__main__':unittest.main()

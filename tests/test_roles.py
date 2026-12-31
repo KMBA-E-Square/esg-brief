@@ -76,8 +76,8 @@ assert.equal(R.rank(annotated,'procurement')[0].id,'manual-20261229-in-rare-eart
         self.assertIn("window.ESGRole",script)
         self.assertIn("role-relevant",script)
         self.assertIn("roleControls(rows)",script)
-        self.assertIn('roles.js?v=6.6',html)
-        self.assertLess(html.index('roles.js?v=6.6'),html.index('app.js?v=6.6'))
+        self.assertIn('roles.js?v=6.7',html)
+        self.assertLess(html.index('roles.js?v=6.7'),html.index('app.js?v=6.7'))
         self.assertIn("'roles.js'",build)
         self.assertNotIn('data-role-filter=',script)
 

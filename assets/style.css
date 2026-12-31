@@ -173,3 +173,7 @@
   .role-picker-line{gap:7px}
   .role-picker select{min-width:132px;font-size:12px}
 }
+
+/* v6.7 editorial gate: home is a concise, verified briefing, not raw discovery. */
+.cover-intro{color:#f5e2e9;font-size:12px;line-height:1.55;margin:6px 0 3px;max-width:420px}
+@media(max-width:600px){.cover-intro{font-size:12px!important;line-height:1.5}}

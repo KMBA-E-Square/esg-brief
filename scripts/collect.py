@@ -141,7 +141,16 @@ def discover(config, session, now):
 
 
 def archive_files():
-    return sorted(ARCHIVE.glob('[12][0-9][0-9][0-9]-[01][0-9].json'))
+    """All canonical monthly shards plus the permanent undated research shard.
+
+    Excluding undated.json caused historical verified reports to be overwritten
+    by the next discovery run. Never ignore any existing canonical archive.
+    """
+    dated = list(ARCHIVE.glob('[12][0-9][0-9][0-9]-[01][0-9].json'))
+    undated = ARCHIVE / 'undated.json'
+    if undated.exists():
+        dated.append(undated)
+    return sorted(dated)
 
 
 def load_archive():
